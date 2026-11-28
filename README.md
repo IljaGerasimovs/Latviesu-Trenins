@@ -24,7 +24,7 @@ Windows 10/11, 64-bit. No Python needed. The program is not code-signed yet, so 
 
 - **18 topics in 3 stages** — foundations (cases, agreement, prepositions, conjugation, tenses, negation, basic work language) → B1 to B2 (*vajag* and *jā-*, modal verbs, conditional, *lai*, complex sentences, relative pronouns, numerals) → B2 to C1 (participles, passive, definite adjectives, style, integrated practice).
 - **A textbook before every topic** — the rule, tables, examples with translation, typical mistakes and a step-by-step algorithm.
-- **Hundreds of exercise variants** for every topic: fixed tasks plus a generator built from the dictionary and the rules, so tasks do not repeat.
+- **Hundreds of exercise variants** in most topics: fixed tasks plus a generator built from the dictionary and the rules, so tasks do not repeat.
 - **Every mistake is explained**: your answer, the correct answer, *why*, the rule, how to reason, and the whole correct sentence. Explanations are also shown after correct answers, so you cannot just guess.
 - **Spaced repetition** of your mistakes, a mistake log, statistics per topic and per skill.
 - **"My teacher"** — offline analysis of your error patterns (knowledge map, recurring mistakes, recommendations). It works without AI or any online service; nothing about your learning is sent anywhere.
@@ -65,6 +65,6 @@ License: not specified yet.
 
 **Скачать:** [Releases](../../releases/latest). Портативная версия `LatviesuTrenins-portable-….zip`: распаковал куда угодно (хоть на флешку), запустил `LatviesuTrenins.exe`, прогресс лежит в папке `data` рядом. Или установщик `LatviesuTrenins-Setup-….exe`. Windows 10/11 x64, Python не нужен. Программа пока без цифровой подписи: если SmartScreen предупреждает, нажми «Подробнее → Выполнить в любом случае».
 
-**Что внутри:** 18 тем в 3 этапа; учебник перед каждой темой; сотни вариантов упражнений и генератор заданий; после ошибки: твой ответ, правильный ответ, почему, правило, как рассуждать и фраза целиком; интервальное повторение ошибок; офлайн-модуль «Мой учитель» (без ИИ и интернета); словарь с формами слов; рабочие ситуации и собеседования; светлая и тёмная тема; резервная копия прогресса.
+**Что внутри:** 18 тем в 3 этапа; учебник перед каждой темой; упражнения (в большинстве тем сотни вариантов) и генератор заданий; после ошибки: твой ответ, правильный ответ, почему, правило, как рассуждать и фраза целиком; интервальное повторение ошибок; офлайн-модуль «Мой учитель» (без ИИ и интернета); словарь с формами слов; рабочие ситуации и собеседования; светлая и тёмная тема; резервная копия прогресса.
 
 **Язык:** интерфейс и учебник на русском или английском, переключается в Настройках. Подсказки для русскоговорящих («типичные ошибки», сравнения с русским) включаются отдельной галочкой: в русской версии они включены по умолчанию, в английской выключены.
