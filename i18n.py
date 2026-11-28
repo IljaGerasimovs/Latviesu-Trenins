@@ -138,3 +138,30 @@ def latvianize(text):
     for ru, lv in _LV_TERMS:
         text = text.replace(ru, lv)
     return text
+
+
+# ---------- topic titles ----------
+def _topic_entry(tid):
+    try:
+        from locales.topics import TOPIC_NAMES
+        return TOPIC_NAMES.get(int(tid))
+    except (ImportError, TypeError, ValueError):
+        return None
+
+
+def topic_name(tid, lv: str = '') -> str:
+    """Title of a topic in the interface language ("Падежи существительных"); falls back to the Latvian title."""
+    e = _topic_entry(tid)
+    return (e[1] if LANG == 'en' else e[0]) if e else lv
+
+
+def topic_lv(tid, lv: str = '') -> str:
+    """The Latvian title to show next to the local one, or '' when the local title already contains it."""
+    e = _topic_entry(tid)
+    return lv if (e and e[2]) else ''
+
+
+def topic_label(tid, lv: str = '') -> str:
+    """One-line title: "Падежи существительных (Lietvārdu locījumi)"."""
+    name, extra = topic_name(tid, lv), topic_lv(tid, lv)
+    return f'{name} ({extra})' if extra and extra != name else name

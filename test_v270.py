@@ -123,6 +123,52 @@ class SourceRegression(unittest.TestCase):
         self.assertGreater(len(bat), 500); self.assertIn(b'\r\n', bat); self.assertIn(b'PyInstaller', bat); self.assertIn(b'ISCC', bat)
 
 
+class TopicTitlesAndContrast(Base):
+    def test_every_topic_has_names_in_both_languages(self):
+        from content import TOPICS
+        from locales.topics import TOPIC_NAMES
+        self.assertEqual(sorted(TOPIC_NAMES), [t[0] for t in TOPICS])
+        for tid, lv, *_ in TOPICS:
+            ru, en, show = TOPIC_NAMES[tid]
+            self.assertTrue(CYR.search(ru) or 'jā' in ru or 'Lai' in ru, ru)
+            self.assertFalse(CYR.search(en), en)
+            i18n.set_lang('ru'); self.assertTrue(i18n.topic_label(tid, lv).startswith(ru))
+            i18n.set_lang('en'); lab = i18n.topic_label(tid, lv); self.assertFalse(CYR.search(lab), lab)
+            self.assertEqual(lv in lab, show or lv in en, (tid, lab))
+
+    def test_label_formats(self):
+        i18n.set_lang('ru'); self.assertEqual(i18n.topic_label(1, 'Lietvārdu locījumi'), 'Падежи существительных (Lietvārdu locījumi)')
+        i18n.set_lang('en'); self.assertEqual(i18n.topic_label(1, 'Lietvārdu locījumi'), 'Noun cases (Lietvārdu locījumi)')
+        self.assertEqual(i18n.topic_label(10, 'Lai'), 'Lai: purpose, wish, command')       # the Latvian word is already in the name
+        self.assertEqual(i18n.topic_label(99, 'Nezināma'), 'Nezināma')                      # unknown topic: falls back to the stored title
+
+    def test_secondary_text_is_readable(self):
+        def lum(c):
+            r = [(v / 255 / 12.92 if v / 255 <= 0.03928 else ((v / 255 + 0.055) / 1.055) ** 2.4) for v in c]
+            return .2126 * r[0] + .7152 * r[1] + .0722 * r[2]
+        def ratio(a, b):
+            hi, lo = sorted([lum(a), lum(b)], reverse=True); return (hi + .05) / (lo + .05)
+        import app
+        self.assertGreaterEqual(ratio(app.MUTED_LIGHT, (239, 239, 239)), 7)            # light theme window background
+        self.assertGreaterEqual(ratio(app.MUTED_DARK, (32, 33, 36)), 7)                # dark theme window background
+        src = open(os.path.join(HERE, 'app.py'), encoding='utf-8').read()
+        self.assertIsNone(re.search(r"(?<![-\w])color:\s*palette\(mid\)", src)); self.assertNotIn('color:gray', src)
+
+    def test_topic_list_in_the_window(self):
+        from PySide6.QtWidgets import QApplication
+        from PySide6.QtCore import Qt
+        import tempfile, app
+        qa = QApplication.instance() or QApplication([])
+        app.DB_PATH = os.path.join(tempfile.mkdtemp(), 's.db'); w = app.App()
+        try:
+            self.assertEqual([w.topic_list.item(i).data(Qt.UserRole) for i in range(w.topic_list.count())], list(range(1, 19)))
+            w.topic_list.setCurrentRow(2); self.assertIn('Предлоги и падежи', w.topic_view.toPlainText()); self.assertIn('Prievārdi + locījumi', w.topic_view.toPlainText())
+            self.assertIn('Prievārdi + locījumi', w.topic_list.item(2).data(Qt.UserRole + 1))
+            self.assertIn('Предлоги и падежи (Prievārdi + locījumi)', w.topic_combo.itemText(3))
+        finally:
+            w.close()
+
+
 class PortableMode(unittest.TestCase):
     def test_data_dir_rules(self):
         import app, tempfile, pathlib

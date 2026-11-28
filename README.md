@@ -52,7 +52,7 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s . -p "test_*.py"   # te
 
 ## Status and credits
 
-Version 2.7.0. Latvian examples and English/Russian wording have not been reviewed by a native Latvian or English speaker yet; corrections are welcome (open an issue).
+Version 2.7.1. Latvian examples and English/Russian wording have not been reviewed by a native Latvian or English speaker yet; corrections are welcome (open an issue).
 Tēzaurs and Letonika are independent services; this project is not affiliated with them.
 License: not specified yet.
 

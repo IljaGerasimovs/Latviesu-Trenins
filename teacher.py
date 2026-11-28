@@ -10,6 +10,7 @@ from dataclasses import dataclass
 from datetime import datetime, timedelta
 import math
 import re
+import i18n
 from i18n import L
 
 
@@ -120,7 +121,7 @@ class TeacherEngine:
             if n:
                 result.append({
                     'id': tid,
-                    'name': items[0]['topic_name'] or f'Tēma {tid}',
+                    'name': i18n.topic_label(tid, items[0]['topic_name'] or f'Tēma {tid}'),
                     'attempts': n,
                     'correct': c,
                     'wrong': n-c,

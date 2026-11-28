@@ -1,5 +1,10 @@
 # Changelog
 
+## 2.7.1 — topic titles and contrast
+- **Topic titles in the interface language** (`locales/topics.py`, `i18n.topic_name/topic_lv/topic_label`): "Падежи существительных (Lietvārdu locījumi)" / "Noun cases (Lietvārdu locījumi)". The topic list in *Learn* shows two lines (title, then the Latvian term and stage); home tiles, practice, statistics, mistakes, teacher and the textbook heading use the same names. Topics 8 (*Vajag and jā-*) and 10 (*Lai*) are Latvian words and are not repeated in brackets. The database keeps the Latvian titles.
+- **Readable secondary text**: subtitles, hints in the work/interview pages and input placeholders are dark grey (`#333333`, contrast about 11:1) in the light theme and light grey in the dark theme (before: `palette(mid)`, about 2.3:1). `.muted` class in the textbook CSS.
+- Home page scrolls instead of squeezing; topic tiles in two columns; long labels wrap; statistics table: the topic column stretches, the table is read-only; mistakes table: wider topic column.
+
 ## 2.7.0 — English edition (one build, two languages)
 - **Interface language** (Settings → «Язык интерфейса»): Russian or English; the first start asks which one. One program, one save file: exercises and the database stay canonical (Russian rule keys, Latvian text), only what is *shown* is translated, so progress works in both languages.
 - **Three i18n layers** (`i18n.py`): `tr as _` for interface strings (Russian text is the key; Russian mode returns it unchanged), `L(ru, en)` for text with variables, `theory_ru.py` / `theory_en.py` for the textbook. English catalogue: `locales/en.py`; vocabulary glosses `locales/gloss_en.py`; explanation tables `locales/explain_en.py`. A test fails if a wrapped string has no English version.

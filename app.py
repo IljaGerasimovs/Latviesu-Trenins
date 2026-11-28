@@ -7,14 +7,15 @@ from datetime import datetime
 from pathlib import Path
 
 from PySide6.QtCore import Qt, QThread, Signal, QUrl, QSettings, QTimer
-from PySide6.QtGui import QIcon, QDesktopServices, QPalette, QColor
+from PySide6.QtGui import QIcon, QDesktopServices, QPalette, QColor, QFont, QFontMetrics
+from PySide6.QtCore import QSize
 from PySide6.QtWidgets import (
     QApplication, QComboBox, QFileDialog, QFormLayout, QFrame, QGridLayout,
     QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QListWidget,
     QListWidgetItem, QMainWindow, QMessageBox, QPlainTextEdit, QProgressBar,
     QPushButton, QScrollArea, QSplitter, QStackedWidget, QTableWidget,
     QTableWidgetItem, QTextBrowser, QVBoxLayout, QWidget, QCheckBox, QSpinBox,
-    QDoubleSpinBox, QTabBar
+    QDoubleSpinBox, QTabBar, QStyledItemDelegate, QStyle, QStyleOptionViewItem
 )
 
 HERE=Path(__file__).resolve().parent
@@ -44,7 +45,7 @@ from teacher import TeacherEngine
 from services import morpho_analyze, morpho_inflect, tezaurs_word, tezaurs_examples, HttpError, fetch_letonika
 from letonika_api import last_html
 
-APP_VERSION='2.7.0'
+APP_VERSION='2.7.1'
 
 ERROR_LOG=APP_DIR/'error.log'
 _ERR_SEEN=set()
@@ -117,20 +118,44 @@ def grade_from(pct, attempts=None):
 
 def open_url(url): QDesktopServices.openUrl(QUrl(url))
 
+MUTED_LIGHT=(51,51,51)      # вторичный текст в светлой теме: тёмно-серый (контраст ~11:1 вместо ~2,3:1 у palette(mid))
+MUTED_DARK=(196,199,204)    # то же в тёмной теме
+
+
+def muted_css(dark): return 'rgb(%d,%d,%d)'%(MUTED_DARK if dark else MUTED_LIGHT)
+
+
+class TopicDelegate(QStyledItemDelegate):
+    """Тема в списке: сверху название на языке интерфейса, ниже мелко латышское название и этап."""
+    def __init__(self,parent,dark_getter): super().__init__(parent); self._dark=dark_getter
+    def sizeHint(self,option,index):
+        f=QFont(option.font); fm=QFontMetrics(f); return QSize(120,fm.height()*2+16)
+    def paint(self,painter,option,index):
+        opt=QStyleOptionViewItem(option); self.initStyleOption(opt,index); main=opt.text; sub=index.data(Qt.UserRole+1) or ''; opt.text=''
+        style=opt.widget.style() if opt.widget else QApplication.style(); style.drawControl(QStyle.CE_ItemViewItem,opt,painter,opt.widget)
+        selected=bool(opt.state & QStyle.State_Selected); r=opt.rect.adjusted(8,4,-6,-4)
+        painter.save(); f1=QFont(opt.font); f2=QFont(opt.font); f2.setPointSizeF(max(7.0,f1.pointSizeF()*0.85)) if f1.pointSizeF()>0 else None
+        col=opt.palette.highlightedText().color() if selected else opt.palette.text().color()
+        painter.setPen(col); painter.setFont(f1); h1=QFontMetrics(f1).height()
+        painter.drawText(r.adjusted(0,0,0,0),Qt.AlignLeft|Qt.AlignTop,QFontMetrics(f1).elidedText(main,Qt.ElideRight,r.width()))
+        painter.setFont(f2); painter.setPen(col if selected else QColor(*(MUTED_DARK if self._dark() else MUTED_LIGHT)))
+        painter.drawText(r.adjusted(0,h1+1,0,0),Qt.AlignLeft|Qt.AlignTop,QFontMetrics(f2).elidedText(sub,Qt.ElideRight,r.width()))
+        painter.restore()
+
 def dark_palette():
     p=QPalette(); c=QColor
     roles={QPalette.Window:(32,33,36),QPalette.WindowText:(232,234,237),QPalette.Base:(24,25,28),QPalette.AlternateBase:(40,42,46),
            QPalette.ToolTipBase:(50,52,56),QPalette.ToolTipText:(232,234,237),QPalette.Text:(232,234,237),QPalette.Button:(48,50,54),
            QPalette.ButtonText:(232,234,237),QPalette.BrightText:(255,90,90),QPalette.Link:(110,170,255),QPalette.Highlight:(76,125,220),
-           QPalette.HighlightedText:(255,255,255),QPalette.PlaceholderText:(140,144,150),QPalette.Mid:(95,99,106),QPalette.Light:(70,73,78),
+           QPalette.HighlightedText:(255,255,255),QPalette.PlaceholderText:(172,176,182),QPalette.Mid:(95,99,106),QPalette.Light:(70,73,78),
            QPalette.Dark:(20,21,23),QPalette.Midlight:(60,63,68),QPalette.Shadow:(0,0,0)}
     for r,v in roles.items(): p.setColor(r,c(*v))
     for r in (QPalette.Text,QPalette.WindowText,QPalette.ButtonText): p.setColor(QPalette.Disabled,r,c(120,124,130))
     return p
 
 def doc_css(dark):
-    if dark: return 'h2,h3{color:#8ab4f8} th{background-color:#3a3d44;color:#e8eaed} td{color:#e8eaed} a{color:#8ab4f8} table{border-color:#6b7078}'
-    return 'h2,h3{color:#1a4d8f} th{background-color:#e9edf5} a{color:#1a5fb4} table{border-color:#9aa3b2}'
+    if dark: return 'h2,h3{color:#8ab4f8} th{background-color:#3a3d44;color:#e8eaed} td{color:#e8eaed} a{color:#8ab4f8} .muted{color:#c4c7cc} table{border-color:#6b7078}'
+    return 'h2,h3{color:#1a4d8f} th{background-color:#e9edf5} a{color:#1a5fb4} .muted{color:#333333} table{border-color:#9aa3b2}'
 
 def theory_page(tid):
     """Textbook page in the interface language; comparisons with Russian only for people who asked for them (i18n.l1())."""
@@ -242,6 +267,7 @@ class App(QMainWindow):
     def styles(self):
         return '''
         QWidget{font-size:14px}
+        QLabel[class="subtitle"]{color:__MUTED__}
         QPushButton{padding:8px 12px;border:1px solid palette(mid);border-radius:6px}
         QPushButton:hover{border:1px solid palette(highlight)}
         QLineEdit,QPlainTextEdit,QComboBox{padding:6px;border:1px solid palette(mid);border-radius:5px}
@@ -255,7 +281,7 @@ class App(QMainWindow):
         QTableWidget{gridline-color:palette(mid);alternate-background-color:palette(alternate-base)}
         QHeaderView::section{padding:7px;font-weight:600}
         .title{font-size:28px;font-weight:700}
-        '''
+        '''.replace('__MUTED__',muted_css(self.dark))
 
     def build(self):
         central=QWidget(); root=QHBoxLayout(central); self.setCentralWidget(central)
@@ -272,9 +298,11 @@ class App(QMainWindow):
     def apply_theme(self,name=None):
         name=name or self.theme; app=QApplication.instance()
         dark = name=='dark' or (name=='system' and app.styleHints().colorScheme()==Qt.ColorScheme.Dark)
-        app.setStyle('Fusion'); app.setPalette(dark_palette() if dark else app.style().standardPalette())
-        self.setStyleSheet(''); self.setStyleSheet(self.styles())      # force re-polish: QSS-styled widgets cache the old palette
+        app.setStyle('Fusion'); pal=dark_palette() if dark else app.style().standardPalette()
+        if not dark: pal.setColor(QPalette.PlaceholderText,QColor(*MUTED_LIGHT))      # подсказки в полях ввода: тёмно-серые, читаемые на белом
+        app.setPalette(pal)
         self.theme=name; self.dark=dark; css=doc_css(dark)
+        self.setStyleSheet(''); self.setStyleSheet(self.styles())      # force re-polish: QSS-styled widgets cache the old palette
         for b in self.findChildren(QTextBrowser): b.document().setDefaultStyleSheet(css)
         if hasattr(self,'theme_btn'): self.theme_btn.setText(_('☀ Светлая тема') if dark else _('🌙 Тёмная тема'))
         if hasattr(self,'theme_combo'):
@@ -313,7 +341,7 @@ class App(QMainWindow):
 
     def head(self,title,subtitle=''):
         w=QWidget(); l=QVBoxLayout(w); h=QLabel(title); h.setProperty('class','title'); l.addWidget(h)
-        if subtitle:s=QLabel(subtitle); s.setStyleSheet('color:palette(mid)'); s.setWordWrap(True); l.addWidget(s)
+        if subtitle:s=QLabel(subtitle); s.setProperty('class','subtitle'); s.setWordWrap(True); l.addWidget(s)
         return w
 
     def page_home(self):
@@ -322,15 +350,20 @@ class App(QMainWindow):
         self.home_stats=QLabel(); self.home_stats.setStyleSheet('padding:15px;border:1px solid palette(mid);border-radius:8px;font-size:16px'); l.addWidget(self.home_stats)
         grid=QGridLayout()
         for i,(tid,n,s,d) in enumerate(TOPICS):
-            b=QPushButton(f'{tid:02d}. {n}\n{stage_short(_(s))}'); b.setMinimumHeight(58); b.clicked.connect(lambda _,x=tid:self.open_topic_by_id(x)); grid.addWidget(b,i//3,i%3)
+            lvt=i18n.topic_lv(tid,n); b=QPushButton(f'{tid:02d}. {i18n.topic_name(tid,n)}\n'+(f'{lvt} · ' if lvt else '')+stage_short(_(s))); b.setMinimumHeight(62); b.clicked.connect(lambda _,x=tid:self.open_topic_by_id(x)); grid.addWidget(b,i//2,i%2)
         g=QGroupBox(_('Все темы')); gl=QVBoxLayout(g); gl.addLayout(grid); l.addWidget(g)
         sbox=QGroupBox(_('Этапы обучения — что это такое?')); sl=QVBoxLayout(sbox)
         for k,(nm,rng,desc) in STAGES.items():
             lab=QLabel(f'<b>{_(nm)}</b> — {_(rng)}<br>{_(desc)}'); lab.setTextFormat(Qt.RichText); lab.setWordWrap(True); sl.addWidget(lab)
         l.addWidget(sbox)
-        box=QGroupBox(_('Как учимся')); bl=QVBoxLayout(box); bl.addWidget(QLabel(_('Теория → упражнение → проверка → “почему?” → похожее задание → интервальное повторение.')))
-        bl.addWidget(QLabel(_('Можно работать полностью офлайн. При наличии интернета доступны Tēzaurs, морфологический API и Letonika. Свободные ответы можно бесплатно проверить в чате: кнопка «📋 Скопировать запрос».')))
-        l.addWidget(box); l.addStretch(); return w
+        box=QGroupBox(_('Как учимся')); bl=QVBoxLayout(box); bl.addWidget(self._wrapped(_('Теория → упражнение → проверка → “почему?” → похожее задание → интервальное повторение.')))
+        bl.addWidget(self._wrapped(_('Можно работать полностью офлайн. При наличии интернета доступны Tēzaurs, морфологический API и Letonika. Свободные ответы можно бесплатно проверить в чате: кнопка «📋 Скопировать запрос».')))
+        l.addWidget(box); l.addStretch()
+        sc=QScrollArea(); sc.setWidgetResizable(True); sc.setFrameShape(QFrame.NoFrame); sc.setHorizontalScrollBarPolicy(Qt.ScrollBarAlwaysOff); sc.setWidget(w); return sc      # на невысоком окне главная прокручивается, а не сжимается
+
+    @staticmethod
+    def _wrapped(text):
+        lab=QLabel(text); lab.setWordWrap(True); return lab
 
     def open_topic_by_id(self,tid):
         self.nav.setCurrentRow(1); self.topic_list.setCurrentRow(tid-1); self.show_topic(self.topic_list.currentItem())
@@ -352,7 +385,10 @@ class App(QMainWindow):
     def page_learning(self):
         w=QWidget(); l=QVBoxLayout(w); l.addWidget(self.head(_('Обучение'),_('Учебник по каждой теме: правило, таблицы, примеры с переводом, типичные ошибки и алгоритм решения. Темы сгруппированы по этапам (см. «Главная»).')))
         sp=QSplitter(Qt.Horizontal); self.topic_list=QListWidget();
-        for tid,n,s,d in TOPICS:self.topic_list.addItem(f'{tid:02d}. {n}  ·  {stage_short(_(s))}')
+        self.topic_list.setItemDelegate(TopicDelegate(self.topic_list,lambda:self.dark)); self.topic_list.setUniformItemSizes(True)
+        for tid,n,s,d in TOPICS:
+            it=QListWidgetItem(f'{tid:02d}. {i18n.topic_name(tid,n)}'); it.setData(Qt.UserRole,tid)
+            lvt=i18n.topic_lv(tid,n); it.setData(Qt.UserRole+1,(f'{lvt} · ' if lvt else '')+stage_short(_(s))); it.setToolTip(f'{tid:02d}. {i18n.topic_label(tid,n)}\n{_(s)}'); self.topic_list.addItem(it)
         self.topic_list.currentItemChanged.connect(lambda cur,prev:self.show_topic(cur)); sp.addWidget(self.topic_list)
         self.topic_view=QTextBrowser(); self.topic_view.setOpenExternalLinks(True); sp.addWidget(self.topic_view); sp.setSizes([390,900]); l.addWidget(sp,1)
         row=QHBoxLayout(); b=QPushButton(_('🎯 Практика темы')); b.clicked.connect(self.practice_topic_from_learning); row.addWidget(b)
@@ -360,21 +396,21 @@ class App(QMainWindow):
 
     def show_topic(self,item):
         if not item:return
-        tid=int(item.text().split('.',1)[0]); data=THEORY[tid]
+        tid=int(item.data(Qt.UserRole)); data=THEORY[tid]
         ts=[r for r in self.db.topic_stats() if r['id']==tid][0]; pct=(ts['correct']/ts['attempts']*100 if ts['attempts'] else 0); grade=grade_from(pct,ts['attempts'])
         stage=_(next(x[2] for x in TOPICS if x[0]==tid))
-        doc=f'<h2>{tid:02d}. {data["title"]}</h2><p><b>{stage}</b></p>'+theory_page(tid)
+        lvt=i18n.topic_lv(tid,data["title"]); doc=f'<h2>{tid:02d}. {html.escape(i18n.topic_name(tid,data["title"]))}</h2>'+(f'<p class="muted">{html.escape(lvt)}</p>' if lvt else '')+f'<p><b>{stage}</b></p>'+theory_page(tid)
         doc+=_('<hr><p><b>Твоя статистика:</b> {n} попыток, {pct:.1f}% → оценка <b>{grade}</b>.</p>').format(n=ts["attempts"],pct=pct,grade=grade)
         self.topic_view.document().setDefaultStyleSheet(doc_css(self.dark)); self.topic_view.setHtml(doc)
 
     def practice_topic_from_learning(self):
         if self.topic_list.currentItem():
-            tid=int(self.topic_list.currentItem().text().split('.',1)[0]); self.nav.setCurrentRow(2); self.topic_combo.setCurrentIndex(tid); self.start_practice(tid)
+            tid=int(self.topic_list.currentItem().data(Qt.UserRole)); self.nav.setCurrentRow(2); self.topic_combo.setCurrentIndex(tid); self.start_practice(tid)
 
     def page_practice(self):
         w=QWidget(); l=QVBoxLayout(w); l.addWidget(self.head(_('Практика'),_('Есть фиксированные задания и генератор дополнительных вариантов из словаря и правил.')))
         top=QHBoxLayout(); self.topic_combo=QComboBox(); self.topic_combo.addItem(_('Все темы'),None)
-        for tid,n,s,d in TOPICS:self.topic_combo.addItem(f'{tid:02d}. {n}',tid)
+        for tid,n,s,d in TOPICS:self.topic_combo.addItem(f'{tid:02d}. {i18n.topic_label(tid,n)}',tid)
         top.addWidget(self.topic_combo); b=QPushButton(_('Новое задание')); b.clicked.connect(self.new_task); top.addWidget(b)
         self.generator_check=QCheckBox(_('Использовать генератор')); self.generator_check.setChecked(True); top.addWidget(self.generator_check); l.addLayout(top)
         self.practice_title=QLabel(''); self.practice_title.setStyleSheet('font-size:18px;font-weight:600'); l.addWidget(self.practice_title)
@@ -418,7 +454,7 @@ class App(QMainWindow):
         self.feedback.setVisible(False); self.feedback.clear(); self.feedback_base_html=''; self.answer_edit.clear(); self.answer_edit.setVisible(False); self.submit_btn.setVisible(False); self.clear_answer_box()
         if not self.current_ex:
             self.question.setText(_('Повторение завершено: на сейчас всё. Загляни позже или нажми «Новое задание».') if due else _('Пока нет заданий для этого режима.')); return
-        self.exercise_started=time.monotonic(); self.practice_title.setText(_('Тема: {name}').format(name=next(n for i,n,s,d in TOPICS if i==self.current_ex["topic_id"])))
+        self.exercise_started=time.monotonic(); self.practice_title.setText(_('Тема: {name}').format(name=next(i18n.topic_label(i,n) for i,n,s,d in TOPICS if i==self.current_ex["topic_id"])))
         self.question.setText(i18n.localize_question(self.current_ex['question']))
         if self.current_ex['etype']=='choice':
             opts=json.loads(self.current_ex['options_json'] or '[]')
@@ -665,14 +701,14 @@ class App(QMainWindow):
         w=QWidget(); l=QVBoxLayout(w); l.addWidget(self.head(_('Журнал ошибок'),_('Ошибка остаётся видимой вместе с правилом и следующим повторением.')))
         self.mistake_table=QTableWidget(0,7); self.mistake_table.setHorizontalHeaderLabels([_('Тема'),_('Вопрос'),_('Твой ответ'),_('Правильный'),_('Почему'),_('Повторить'),_('Интервал')])
         self.mistake_table.setWordWrap(True); self.mistake_table.setAlternatingRowColors(True)
-        h=self.mistake_table.horizontalHeader(); h.setSectionResizeMode(0,QHeaderView.Fixed); h.resizeSection(0,170); h.setSectionResizeMode(1,QHeaderView.Stretch); h.setSectionResizeMode(2,QHeaderView.ResizeToContents); h.setSectionResizeMode(3,QHeaderView.ResizeToContents); h.setSectionResizeMode(4,QHeaderView.Stretch); h.setSectionResizeMode(5,QHeaderView.ResizeToContents); h.setSectionResizeMode(6,QHeaderView.ResizeToContents)
+        h=self.mistake_table.horizontalHeader(); h.setSectionResizeMode(0,QHeaderView.Fixed); h.resizeSection(0,240); h.setSectionResizeMode(1,QHeaderView.Stretch); h.setSectionResizeMode(2,QHeaderView.ResizeToContents); h.setSectionResizeMode(3,QHeaderView.ResizeToContents); h.setSectionResizeMode(4,QHeaderView.Stretch); h.setSectionResizeMode(5,QHeaderView.ResizeToContents); h.setSectionResizeMode(6,QHeaderView.ResizeToContents)
         l.addWidget(self.mistake_table,1)
         b=QPushButton(_('Обновить')); b.clicked.connect(self.refresh_mistakes); l.addWidget(b); return w
 
     def refresh_mistakes(self):
         rows=self.db.mistakes(); self.mistake_table.setRowCount(len(rows))
         for i,r in enumerate(rows):
-            vals=[r['topic'],i18n.localize_question(r['question']),r['user_answer'] or '—',r['correct'],(explain.explain(dict(r))['why'] if i18n.lang()=='en' else '') or r['why'],r['due_at'],f"{r['interval_days']:.1f}{_(' дн.')}"]
+            vals=[i18n.topic_label(r['topic_id'],r['topic']),i18n.localize_question(r['question']),r['user_answer'] or '—',r['correct'],(explain.explain(dict(r))['why'] if i18n.lang()=='en' else '') or r['why'],r['due_at'],f"{r['interval_days']:.1f}{_(' дн.')}"]
             for c,v in enumerate(vals):self.mistake_table.setItem(i,c,QTableWidgetItem(str(v)))
         self.mistake_table.resizeRowsToContents()
 
@@ -742,7 +778,7 @@ class App(QMainWindow):
 
         plan=self.teacher.daily_plan(snap,15)
         if plan:
-            ph=_('<h3>План на сегодня · 15 минут</h3><ol>')+''.join(f'<li><b>{esc(x["title"])}</b> — {esc(x["reason"])} <span style="color:gray">({x["minutes"]}{_(" мин.)</span></li>")}' for x in plan)+'</ol>'
+            ph=_('<h3>План на сегодня · 15 минут</h3><ol>')+''.join(f'<li><b>{esc(x["title"])}</b> — {esc(x["reason"])} <span class="muted">({x["minutes"]}{_(" мин.)</span></li>")}' for x in plan)+'</ol>'
         else:
             ph=_('<h3>План на сегодня</h3><p>Сделай несколько заданий, чтобы учитель смог сформировать персональный план.</p>')
         self.teacher_plan.setHtml(ph)
@@ -750,7 +786,7 @@ class App(QMainWindow):
     def page_work(self):
         w=QWidget(); l=QVBoxLayout(w); l.addWidget(self.head(_('Рабочие ситуации'),_('Напиши ответ по-латышски, затем скопируй готовый запрос и вставь его в чат (ChatGPT, Claude, Gemini) — бесплатно получишь разбор в формате «Твой вариант / Лучше / Почему».')))
         self.work_combo=QComboBox(); self.work_combo.addItems([x[0] for x in WORK_SITUATIONS]); self.work_combo.currentIndexChanged.connect(self.refresh_work); l.addWidget(self.work_combo)
-        self.work_prompt=QLabel(); self.work_prompt.setWordWrap(True); l.addWidget(self.work_prompt); self.work_hint=QLabel(); self.work_hint.setWordWrap(True); self.work_hint.setStyleSheet('color:palette(mid)'); l.addWidget(self.work_hint)
+        self.work_prompt=QLabel(); self.work_prompt.setWordWrap(True); l.addWidget(self.work_prompt); self.work_hint=QLabel(); self.work_hint.setWordWrap(True); self.work_hint.setProperty('class','subtitle'); l.addWidget(self.work_hint)
         self.work_answer=QPlainTextEdit(); self.work_answer.setPlaceholderText('Uzraksti atbildi latviski…'); l.addWidget(self.work_answer,1)
         row=QHBoxLayout(); b=QPushButton(_('📋 Копировать ответ')); b.clicked.connect(lambda: QApplication.clipboard().setText(self.work_answer.toPlainText())); row.addWidget(b)
         b2=QPushButton(_('📋 Скопировать запрос для проверки в чате')); b2.clicked.connect(lambda:self.copy_check_prompt('work')); row.addWidget(b2); l.addLayout(row)
@@ -784,7 +820,7 @@ class App(QMainWindow):
     def page_stats(self):
         w=QWidget(); l=QVBoxLayout(w); l.addWidget(self.head(_('Статистика'),_('После каждой темы приложение считает процент и условную оценку A–E.')))
         self.stats_label=QLabel(); l.addWidget(self.stats_label)
-        self.stats_table=QTableWidget(0,6); self.stats_table.setHorizontalHeaderLabels(['№',_('Тема'),_('Попытки'),_('Правильно'),_('Точность'),_('Оценка')]); self.stats_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch); l.addWidget(self.stats_table,1)
+        self.stats_table=QTableWidget(0,6); self.stats_table.setHorizontalHeaderLabels(['№',_('Тема'),_('Попытки'),_('Правильно'),_('Точность'),_('Оценка')]); sh=self.stats_table.horizontalHeader(); sh.setSectionResizeMode(QHeaderView.ResizeToContents); sh.setSectionResizeMode(1,QHeaderView.Stretch); self.stats_table.setEditTriggers(QTableWidget.NoEditTriggers); l.addWidget(self.stats_table,1)
         self.skill_table=QTableWidget(0,3); self.skill_table.setHorizontalHeaderLabels([_('Навык'),_('Попытки'),_('Точность')]); self.skill_table.horizontalHeader().setSectionResizeMode(QHeaderView.Stretch); l.addWidget(self.skill_table,1); return w
 
     def refresh_stats(self):
@@ -792,7 +828,7 @@ class App(QMainWindow):
         rows=self.db.topic_stats(); self.stats_table.setRowCount(len(rows))
         for i,r in enumerate(rows):
             pct=r['correct']/r['attempts']*100 if r['attempts'] else 0
-            vals=[r['id'],r['name'],r['attempts'],r['correct'],f'{pct:.1f}%',grade_from(pct,r['attempts'])]
+            vals=[r['id'],i18n.topic_label(r['id'],r['name']),r['attempts'],r['correct'],f'{pct:.1f}%',grade_from(pct,r['attempts'])]
             for c,v in enumerate(vals):self.stats_table.setItem(i,c,QTableWidgetItem(str(v)))
         sk=self.db.skill_stats(); self.skill_table.setRowCount(len(sk))
         for i,r in enumerate(sk):
@@ -814,7 +850,7 @@ class App(QMainWindow):
         self.explain_ok_check=QCheckBox(_('Показывать разбор «почему так» и после правильного ответа (чтобы понимать, а не угадывать)')); self.explain_ok_check.setChecked(True); form.addRow(_('Разбор'),self.explain_ok_check)
         self.updates_check=QCheckBox(_('Проверять новую версию при запуске (обычный запрос к странице релизов, ничего о тебе не отправляется)')); self.updates_check.setChecked(True); form.addRow(_('Обновления'),self.updates_check)
         l.addLayout(form)
-        info=QLabel(_('AI-проверка через API временно отключена. Бесплатная проверка свободных ответов: в «Рабочих ситуациях» и «Собеседовании» нажми «Скопировать запрос» и вставь его в чат.')); info.setWordWrap(True); info.setStyleSheet('color:palette(mid)'); l.addWidget(info)
+        info=QLabel(_('AI-проверка через API временно отключена. Бесплатная проверка свободных ответов: в «Рабочих ситуациях» и «Собеседовании» нажми «Скопировать запрос» и вставь его в чат.')); info.setWordWrap(True); info.setProperty('class','subtitle'); l.addWidget(info)
         row=QHBoxLayout(); s=QPushButton(_('Сохранить')); s.clicked.connect(self.save_settings); row.addWidget(s); ex=QPushButton(_('Экспорт прогресса JSON')); ex.clicked.connect(self.export_all); row.addWidget(ex); im=QPushButton(_('Импорт прогресса JSON')); im.clicked.connect(self.import_progress); row.addWidget(im); l.addLayout(row)
         row2=QHBoxLayout(); csv=QPushButton(_('Импорт слов CSV')); csv.clicked.connect(self.import_csv); row2.addWidget(csv); sample=QPushButton(_('Создать пример CSV')); sample.clicked.connect(self.create_sample_csv); row2.addWidget(sample); l.addLayout(row2)
         danger=QPushButton(_('🗑 Сбросить статистику…')); danger.setToolTip(_('Удаляет ответы, ошибки и карточки повторения. Словарь и настройки остаются.')); danger.clicked.connect(self.reset_stats); l.addWidget(danger)
