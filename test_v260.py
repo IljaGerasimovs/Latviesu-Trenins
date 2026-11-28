@@ -93,7 +93,8 @@ class PackagingFiles(unittest.TestCase):
         self.assertIn('APP_VERSION', rd('.github', 'workflows', 'release.yml')); self.assertIn('AppVersion', rd('packaging', 'installer.iss'))
 
     def test_icon_assets_are_real_images(self):
-        from PIL import Image
+        try: from PIL import Image
+        except ImportError: self.skipTest('Pillow is not installed')
         ico = Image.open(os.path.join(HERE, 'assets', 'icon.ico')); self.assertIn((256, 256), ico.info.get('sizes', {(256, 256)})); self.assertEqual(Image.open(os.path.join(HERE, 'assets', 'icon.png')).size, (256, 256))
 
     def test_spec_references_existing_files_and_every_module(self):
@@ -110,7 +111,8 @@ class PackagingFiles(unittest.TestCase):
         self.assertEqual(open(os.path.join(HERE, 'packaging', 'installer.iss'), 'rb').read(3), b'\xef\xbb\xbf')      # BOM: Inno Setup читает кириллицу и š
 
     def test_workflow_structure(self):
-        import yaml
+        try: import yaml
+        except ImportError: self.skipTest('PyYAML is not installed')
         wf = yaml.safe_load(rd('.github', 'workflows', 'release.yml')); on = wf.get('on', wf.get(True))
         self.assertEqual(on['push']['tags'], ['v*']); self.assertIn('workflow_dispatch', on); self.assertEqual(wf['permissions']['contents'], 'write')
         self.assertEqual(wf['jobs']['build']['needs'], 'test'); self.assertEqual(wf['jobs']['build']['runs-on'], 'windows-latest')
