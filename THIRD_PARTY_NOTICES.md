@@ -17,5 +17,4 @@ This is a plain description, not legal advice.
   blanked in the exercise and spacing before punctuation is normalised. Also used to cross-check the generated forms (`tools/verify_vocab.py`).
 
 ## Not reviewed
-The Latvian tasks, example sentences and the English wording have not been reviewed by a native speaker. In the program, "⚑ I doubt this task" keeps a local list
-(nothing is sent anywhere) that can be shown to someone who knows Latvian.
+The Latvian tasks, example sentences and the English wording have not been reviewed by a native speaker.

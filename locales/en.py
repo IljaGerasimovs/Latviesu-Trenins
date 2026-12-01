@@ -257,21 +257,7 @@ MESSAGES.update({
         'Check for a new version at start-up (an ordinary request to the releases page; nothing about you is sent)',
     'Обновления': 'Updates',
 })
-
 MESSAGES.update({
-    '⚑ Сомневаюсь в этом задании': '⚑ I doubt this task',
-    '⚑ Задание отмечено': '⚑ Task marked',
-    'Запомнить задание в списке сомнительных (только на этом компьютере, ничего никуда не отправляется)': 'Remember the task in the list of doubtful ones (on this computer only, nothing is sent anywhere)',
-    'Задание добавлено в список сомнительных (Настройки → Сомнительные задания).': 'Task added to the doubtful list (Settings → Doubtful tasks).',
-    'Это задание уже в списке сомнительных.': 'This task is already in the doubtful list.',
-    'Отмечено заданий: {n}': 'Tasks marked: {n}',
-    'Список скопирован — покажи его человеку, который знает латышский, или вставь в чат.': 'List copied — show it to someone who knows Latvian, or paste it into a chat.',
-    'Очистить список': 'Clear the list',
-    'Удалить все отметки «сомневаюсь»?': 'Delete all “I doubt” marks?',
     'Источники и лицензии': 'Sources and licences',
     'ℹ Источники и лицензии': 'ℹ Sources and licences',
-    'Сомнительные задания': 'Doubtful tasks',
-    'Если в задании сомневаешься (латышский, неоднозначный ответ), нажми «⚑ Сомневаюсь» после ответа. Список хранится только на этом компьютере; ты можешь скопировать его и показать знающему человеку.':
-        'If you are unsure about a task (the Latvian, an ambiguous answer), press “⚑ I doubt this task” after answering. The list is stored on this computer only; you can copy it and show it to someone who knows Latvian.',
-    '📋 Скопировать список': '📋 Copy the list',
 })

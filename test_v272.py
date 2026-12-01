@@ -90,28 +90,12 @@ class StyleTopic(unittest.TestCase):
         self.assertEqual(len({q for q, o in generators.STYLE_POOL}), len(generators.STYLE_POOL))
 
 
-class DoubtListAndSources(unittest.TestCase):
+class SourcesWindow(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         import app, tempfile
         from PySide6.QtWidgets import QApplication
         cls.app = app; cls.qa = QApplication.instance() or QApplication([]); app.DB_PATH = os.path.join(tempfile.mkdtemp(), 'v272.db'); cls.w = app.App(); cls.w.show()
-
-    def test_doubt_is_stored_locally_deduplicated_and_copyable(self):
-        w = self.w; e = generators.generate(3, random.Random(1), False); e = dict(e); e['id'] = -1
-        self.assertEqual(w.db.list_doubts(), []); w.mark_doubt(e, 'xx'); w.mark_doubt(e, 'yy')
-        items = w.db.list_doubts(); self.assertEqual(len(items), 1); self.assertEqual(items[0]['topic_id'], 3); self.assertIn('1', w.doubt_label.text())
-        w.copy_doubts(); txt = self.qa.clipboard().text(); self.assertIn(e['question'].split('(')[0].strip()[:10], txt); self.assertIn('2.7.2', txt)
-        orig = self.app.QMessageBox.question; self.app.QMessageBox.question = staticmethod(lambda *a, **k: self.app.QMessageBox.StandardButton.Yes)
-        try: w.clear_doubts()
-        finally: self.app.QMessageBox.question = orig
-        self.assertEqual(w.db.list_doubts(), []); self.assertFalse(w.doubt_copy.isEnabled())
-
-    def test_every_answered_task_offers_the_doubt_button(self):
-        w = self.w; w.topic_combo.setCurrentIndex(max(0, w.topic_combo.findData(3))); w.new_task()
-        w.finish_exercise('x') if w.current_ex and w.current_ex.get('etype') == 'choice' else w.submit_answer()
-        labels = [w.answer_box.itemAt(i).widget().text() for i in range(w.answer_box.count()) if w.answer_box.itemAt(i).widget()]
-        self.assertTrue(any('⚑' in t for t in labels), labels)
 
     def test_sources_text_names_both_sources_and_the_licence_in_both_languages(self):
         import licenses
