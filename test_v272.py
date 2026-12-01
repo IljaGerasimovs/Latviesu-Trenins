@@ -142,6 +142,13 @@ class FirstOpenScreens(unittest.TestCase):
         for r in range(t.rowCount()): self.assertLessEqual(t.rowHeight(r), 96)
         for c in range(t.columnCount()): self.assertGreaterEqual(t.columnWidth(c), 70)
 
+    def test_theme_switch_rerenders_open_word_card(self):
+        w = self.w; w.nav.setCurrentRow(4); self.assertGreater(w.dict_table.rowCount(), 0); w.dict_table.selectRow(0); w._dict_row_clicked(0)
+        calls = []; orig = w.show_word_row; w.show_word_row = lambda r: (calls.append(r['lemma']), orig(r))
+        try: w.apply_theme('dark'); w.apply_theme('light')
+        finally: w.show_word_row = orig
+        self.assertEqual(len(calls), 2)
+
     def test_settings_checkbox_labels_wrap(self):
         w = self.w; w.nav.setCurrentRow(11); self.qa.processEvents()
         row = w.updates_check.parentWidget(); self.assertLessEqual(row.sizeHint().width(), 2000)

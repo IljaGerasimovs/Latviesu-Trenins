@@ -325,6 +325,9 @@ class App(QMainWindow):
         if hasattr(self,'theme_combo'):
             self.theme_combo.blockSignals(True); self.theme_combo.setCurrentIndex(max(0,self.theme_combo.findData(name))); self.theme_combo.blockSignals(False)
         if hasattr(self,'topic_list') and self.topic_list.currentItem(): self.show_topic(self.topic_list.currentItem())
+        if hasattr(self,'dict_table') and self.dict_table.currentRow()>=0:      # открытая карточка слова иначе остаётся в цветах прежней темы (светлый заголовок таблицы со светлым текстом)
+            r=self.dict_table.currentRow(); it=self.dict_table.item(r,0)
+            if it is not None and it.text() and it.text() in self.dict_detail.document().toPlainText()[:60]: self._dict_row_clicked(r)
 
     def refresh_topic_page(self):
         if hasattr(self,'topic_list') and self.topic_list.currentItem(): self.show_topic(self.topic_list.currentItem())
