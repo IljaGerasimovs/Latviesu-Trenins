@@ -1,4 +1,4 @@
-Gen.java - small driver around the Tezaurs/LUMII morphology library (https://github.com/PeterisP/morphology, Apache-2.0).
+Gen.java - small driver around the Tezaurs/LUMII morphology library (https://github.com/PeterisP/morphology, GPL-3.0; used only as a build-time tool, not shipped with the program).
 It reads lines "lemma" or "lemma<TAB>paradigm[<TAB>stem1<TAB>stem2<TAB>stem3]" from stdin and prints one JSON object per line with all generated word forms.
 Paradigm numbers and stems come from Tezaurs wordlists/entries.txt (https://github.com/LUMII-AILab/Tezaurs).
 
