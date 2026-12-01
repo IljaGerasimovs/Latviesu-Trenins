@@ -53,6 +53,31 @@ jobs:
           if (Test-Path selfcheck.txt) { Get-Content selfcheck.txt }
           if ($p.ExitCode -ne 0) { throw "Self-check of the built exe failed (exit code $($p.ExitCode))" }
 
+      - name: Screenshots of the built exe (native Windows Qt platform)
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          $p = Start-Process -FilePath "dist\LatviesuTrenins\LatviesuTrenins.exe" -ArgumentList "--screenshots=shots" -Wait -PassThru -RedirectStandardOutput shots_log.txt
+          if (Test-Path shots_log.txt) { Get-Content shots_log.txt }
+          Get-ChildItem shots -ErrorAction SilentlyContinue | Measure-Object | ForEach-Object { "screenshots: $($_.Count)" }
+          if ($p.ExitCode -ne 0) { Write-Host "screenshots exit code $($p.ExitCode)" }
+
+      - name: Publish screenshots to branch ci-screenshots
+        if: github.event_name == 'workflow_dispatch'
+        shell: pwsh
+        continue-on-error: true
+        run: |
+          if (-not (Test-Path shots)) { Write-Host "no screenshots"; exit 0 }
+          if (Test-Path shots_log.txt) { Copy-Item shots_log.txt shots\log.txt }
+          $url = "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git"
+          git config --global user.name "github-actions"; git config --global user.email "actions@github.com"
+          Remove-Item -Recurse -Force pub -ErrorAction SilentlyContinue
+          git init pub; Copy-Item shots\* pub\ -Recurse
+          Set-Location pub
+          "commit ${{ github.sha }}" | Set-Content COMMIT.txt
+          git checkout -b ci-screenshots; git add -A; git commit -m "screenshots for ${{ github.sha }}"
+          git push --force $url ci-screenshots
+
       - name: Build installer (Inno Setup)
         shell: pwsh
         run: |

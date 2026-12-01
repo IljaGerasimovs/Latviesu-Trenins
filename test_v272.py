@@ -110,3 +110,19 @@ class SourcesWindow(unittest.TestCase):
 
 
 if __name__ == '__main__': unittest.main()
+
+
+class ScreenshotsTool(unittest.TestCase):
+    def test_shots_runs_offscreen(self):
+        import tempfile, shots
+        d = tempfile.mkdtemp(); keep = {k: os.environ.get(k) for k in ('APPDATA', 'LATVIESU_DATA')}; lang = i18n.lang()
+        try: log = []; rc = shots.run(d, offscreen=True, out=lambda s='': log.append(s), langs=('en',), themes=('dark',))
+        finally:
+            i18n.set_lang(lang)
+            for k, v in keep.items():
+                if v is None: os.environ.pop(k, None)
+                else: os.environ[k] = v
+        files = sorted(os.listdir(d))
+        self.assertEqual(rc, 0, '\n'.join(map(str, log)))
+        for n in ('en_dark_page00.png', 'en_dark_ex_lvtb_feedback.png', 'en_dark_ex_topic17_question.png', 'en_dark_word_card.png', 'en_dark_sources.png'):
+            self.assertIn(n, files)

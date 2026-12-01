@@ -17,7 +17,7 @@ a = Analysis(
     [str(ROOT / 'launch.py')],
     pathex=[str(ROOT)],
     datas=[(str(ROOT / 'assets' / 'icon.png'), 'assets'), (str(ROOT / 'assets' / 'icon.ico'), 'assets')],
-    hiddenimports=['app', 'selfcheck', 'updater', 'content', 'database', 'explain', 'generators', 'letonika_api', 'lexicon', 'vocab_x', 'semantics', 'data_lvtb', 'licenses', 'prompts', 'secret_store', 'services', 'teacher', 'theory_ru', 'theory_en', 'i18n', 'wordview', 'locales', 'locales.en', 'locales.gloss_en', 'locales.explain_en', 'locales.topics'],
+    hiddenimports=['app', 'selfcheck', 'shots', 'updater', 'content', 'database', 'explain', 'generators', 'letonika_api', 'lexicon', 'vocab_x', 'semantics', 'data_lvtb', 'licenses', 'prompts', 'secret_store', 'services', 'teacher', 'theory_ru', 'theory_en', 'i18n', 'wordview', 'locales', 'locales.en', 'locales.gloss_en', 'locales.explain_en', 'locales.topics'],
     excludes=excludes,
     noarchive=False,
 )
