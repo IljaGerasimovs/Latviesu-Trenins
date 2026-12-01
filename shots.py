@@ -14,6 +14,10 @@ NEW_WORD = 'klēpjdators'
 
 def run(outdir, offscreen=False, out=print, langs=('ru', 'en'), themes=('light', 'dark')):
     outdir = Path(outdir); outdir.mkdir(parents=True, exist_ok=True)
+    import faulthandler
+    logf = open(outdir / 'log.txt', 'w', encoding='utf-8', buffering=1)
+    _out = out; out = lambda s='': (_out(s) if sys.stdout else None, logf.write(str(s) + '\n'))     # у exe без консоли stdout пуст — пишем и в файл
+    faulthandler.dump_traceback_later(420, exit=True, file=logf)       # сторожевой таймер: при зависании сбросить стек в log.txt и выйти
     tmp = tempfile.mkdtemp(prefix='lt_shots_')
     os.environ['APPDATA'] = tmp; os.environ['LATVIESU_DATA'] = str(Path(tmp) / 'LatviesuTrenins')
     if offscreen: os.environ['QT_QPA_PLATFORM'] = 'offscreen'
@@ -27,6 +31,7 @@ def run(outdir, offscreen=False, out=print, langs=('ru', 'en'), themes=('light',
     w.resize(1180, 820); w.show()
 
     def snap(name, widget=None):
+        logf.write(f'snap {name}\n')
         for _ in range(4): qa.processEvents()
         p = outdir / f'{name}.png'
         ok = (widget or w).grab().save(str(p))
@@ -72,6 +77,7 @@ def run(outdir, offscreen=False, out=print, langs=('ru', 'en'), themes=('light',
                 box = QMessageBox(w); box.setWindowTitle(i18n.tr('Источники и лицензии')); box.setTextFormat(A.Qt.TextFormat.RichText)
                 box.setText(licenses.sources_html()); box.setModal(False); box.show(); snap(f'{tag}_sources', box); box.close()
             step(f'{tag} sources', src)
+    faulthandler.cancel_dump_traceback_later()
     out(f'Сохранено файлов: {len(saved)} в {outdir}')
     for e in errors: out('ОШИБКА: ' + e)
     return 1 if errors else 0
