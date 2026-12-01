@@ -16,5 +16,12 @@ This is a plain description, not legal advice.
 - Used for: 64 example sentences in topic 3 (`data_lvtb.py`, selected with `tools/extract_lvtb_prep.py` + `tools/lvtb_selection.txt`); sentences are unchanged, one preposition is
   blanked in the exercise and spacing before punctuation is normalised. Also used to cross-check the generated forms (`tools/verify_vocab.py`).
 
+## Software shipped inside the Windows build
+The installer and the portable zip contain these components (each stays under its own licence):
+- **Qt 6 / PySide6** (The Qt Company / Qt for Python) — LGPL-3.0, <https://doc.qt.io/qtforpython-6/>. The program uses Qt as dynamic libraries (DLLs) that sit next to the exe in the portable folder, so you can replace them with your own build of Qt. Licence texts: <https://www.gnu.org/licenses/lgpl-3.0.html>. Qt WebEngine (Chromium) is not included.
+- **Python** — PSF License, <https://docs.python.org/3/license.html>.
+- **PyInstaller** (packages the program) — GPL-2.0 with the bootloader exception, which allows distributing the result under any licence, <https://github.com/pyinstaller/pyinstaller>.
+- **Inno Setup** (builds the installer) — Inno Setup licence, <https://jrsoftware.org/files/is/license.txt>.
+
 ## Not reviewed
 The Latvian tasks, example sentences and the English wording have not been reviewed by a native speaker.
