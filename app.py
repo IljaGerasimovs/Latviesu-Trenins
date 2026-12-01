@@ -1,6 +1,6 @@
 # -*- coding: utf-8 -*-
 """Latviešu treniņš 2.0 — полноценный офлайн-first тренажёр латышского языка.
-PySide6 + SQLite. Online: Tēzaurs morphology API, Letonika. AI-проверка через API временно отключена (бесплатные запросы для чата: prompts.py).
+PySide6 + SQLite. Online: Tēzaurs morphology API, Letonika. Проверка свободных ответов — через готовые запросы для чата (prompts.py).
 """
 import faulthandler, html, json, os, random, re, sys, time, traceback, urllib.parse
 from datetime import datetime
@@ -870,7 +870,7 @@ class App(QMainWindow):
         self.explain_ok_check,_row=wrap_check(_('Показывать разбор «почему так» и после правильного ответа (чтобы понимать, а не угадывать)')); self.explain_ok_check.setChecked(True); form.addRow(_('Разбор'),_row)
         self.updates_check,_row=wrap_check(_('Проверять новую версию при запуске (обычный запрос к странице релизов, ничего о тебе не отправляется)')); self.updates_check.setChecked(True); form.addRow(_('Обновления'),_row)
         l.addLayout(form)
-        info=QLabel(_('AI-проверка через API временно отключена. Бесплатная проверка свободных ответов: в «Рабочих ситуациях» и «Собеседовании» нажми «Скопировать запрос» и вставь его в чат.')); info.setWordWrap(True); info.setProperty('class','subtitle'); l.addWidget(info)
+        info=QLabel(_('Проверка свободных ответов (бесплатно): в «Рабочих ситуациях» и «Собеседовании» нажми «Скопировать запрос» и вставь его в чат.')); info.setWordWrap(True); info.setProperty('class','subtitle'); l.addWidget(info)
         row=QHBoxLayout(); s=QPushButton(_('Сохранить')); s.clicked.connect(self.save_settings); row.addWidget(s); ex=QPushButton(_('Экспорт прогресса JSON')); ex.clicked.connect(self.export_all); row.addWidget(ex); im=QPushButton(_('Импорт прогресса JSON')); im.clicked.connect(self.import_progress); row.addWidget(im); l.addLayout(row)
         row2=QHBoxLayout(); csv=QPushButton(_('Импорт слов CSV')); csv.clicked.connect(self.import_csv); row2.addWidget(csv); sample=QPushButton(_('Создать пример CSV')); sample.clicked.connect(self.create_sample_csv); row2.addWidget(sample); l.addLayout(row2)
         danger=QPushButton(_('🗑 Сбросить статистику…')); danger.setToolTip(_('Удаляет ответы, ошибки и карточки повторения. Словарь и настройки остаются.')); danger.clicked.connect(self.reset_stats); l.addWidget(danger)

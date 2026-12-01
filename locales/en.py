@@ -66,7 +66,7 @@ MESSAGES = {
     'Язык объяснений': 'Explanation language',
     'Показывать разбор «почему так» и после правильного ответа (чтобы понимать, а не угадывать)': 'Also show the “why” explanation after a correct answer (to understand, not to guess)',
     'Разбор': 'Explanation',
-    'AI-проверка через API временно отключена. Бесплатная проверка свободных ответов: в «Рабочих ситуациях» и «Собеседовании» нажми «Скопировать запрос» и вставь его в чат.': 'AI checking via API is temporarily disabled. Free checking of free-form answers: in “Work situations” and “Interview” press “Copy the prompt” and paste it into a chat.',
+    'Проверка свободных ответов (бесплатно): в «Рабочих ситуациях» и «Собеседовании» нажми «Скопировать запрос» и вставь его в чат.': 'Checking free-form answers (free): in “Work situations” and “Interview” press “Copy the prompt” and paste it into a chat.',
     'Сохранить': 'Save',
     'Экспорт прогресса JSON': 'Export progress (JSON)',
     'Импорт прогресса JSON': 'Import progress (JSON)',
