@@ -6,8 +6,12 @@
 - **Real sentences** (`data_lvtb.py`, CC BY-SA 4.0): 64 hand-picked LVTB sentences with the preposition blanked; the three wrong options always govern a *different case* than the noun in the sentence, so they are impossible by grammar alone (tested).
 - **Topic 17**: 49 business-style situations instead of 14 (written by the author, not reviewed by a native speaker).
 - **Sources and licences** window (`licenses.py`) and `THIRD_PARTY_NOTICES.md`.
-- Tests: `test_v272.py`; all 178 tests pass; Russian golden files unchanged.
-- Not verified: Windows build of 2.7.1/2.7.2 (needs "Run workflow" on GitHub); no native-speaker review of any Latvian text.
+- **Windows screenshots in CI**: `LatviesuTrenins.exe --screenshots=DIR` (`shots.py`) opens the real window and saves every page (ru/en x light/dark), an LVTB task, a topic-17 task, a new word card and the Sources window; the GitHub workflow publishes them to the branch `ci-screenshots`. The first look at the built exe on real Windows found and fixed: clipped settings checkboxes and home topic buttons on narrow windows (long labels now wrap), the mistake log with a one-pixel-wide "Why" column (fixed column widths, horizontal scroll, row height capped, full text in the tooltip), an empty dictionary table and an empty topic pane on first open (now pre-filled).
+- Settings no longer says "AI check temporarily disabled"; free checking is the "Copy the prompt" button. No AI/API is integrated by decision.
+- **Licence fix**: the Tēzaurs morphology library is GPL-3.0 (it was noted as Apache-2.0 by mistake). It is a developer-machine tool only and is not shipped; the shipped data derives from Tēzaurs (CC BY-SA 4.0).
+- Docs: README_RU rewritten, old audit reports moved to `docs/archive/`, manual Windows checklist `TESTING_RU.md`.
+- Tests: `test_v272.py`; all 181 tests pass; Russian golden files unchanged.
+- Not verified: no native-speaker review of any Latvian text; no human click-through on Windows yet (see `TESTING_RU.md`).
 
 ## 2.7.1 — topic titles and contrast
 - **Topic titles in the interface language** (`locales/topics.py`, `i18n.topic_name/topic_lv/topic_label`): "Падежи существительных (Lietvārdu locījumi)" / "Noun cases (Lietvārdu locījumi)". The topic list in *Learn* shows two lines (title, then the Latvian term and stage); home tiles, practice, statistics, mistakes, teacher and the textbook heading use the same names. Topics 8 (*Vajag and jā-*) and 10 (*Lai*) are Latvian words and are not repeated in brackets. The database keeps the Latvian titles.

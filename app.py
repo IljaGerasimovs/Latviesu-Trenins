@@ -9,7 +9,7 @@ from pathlib import Path
 from PySide6.QtCore import Qt, QThread, Signal, QUrl, QSettings, QTimer
 from PySide6.QtGui import QIcon, QDesktopServices, QPalette, QColor, QFont, QFontMetrics
 from PySide6.QtCore import QSize
-from PySide6.QtWidgets import (
+from PySide6.QtWidgets import (QAbstractItemView, 
     QApplication, QComboBox, QFileDialog, QFormLayout, QFrame, QGridLayout,
     QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QListWidget,
     QListWidgetItem, QMainWindow, QMessageBox, QPlainTextEdit, QProgressBar,
@@ -721,7 +721,9 @@ class App(QMainWindow):
         w=QWidget(); l=QVBoxLayout(w); l.addWidget(self.head(_('Журнал ошибок'),_('Ошибка остаётся видимой вместе с правилом и следующим повторением.')))
         self.mistake_table=QTableWidget(0,7); self.mistake_table.setHorizontalHeaderLabels([_('Тема'),_('Вопрос'),_('Твой ответ'),_('Правильный'),_('Почему'),_('Повторить'),_('Интервал')])
         self.mistake_table.setWordWrap(True); self.mistake_table.setAlternatingRowColors(True)
-        h=self.mistake_table.horizontalHeader(); h.setSectionResizeMode(0,QHeaderView.Fixed); h.resizeSection(0,240); h.setSectionResizeMode(1,QHeaderView.Stretch); h.setSectionResizeMode(2,QHeaderView.ResizeToContents); h.setSectionResizeMode(3,QHeaderView.ResizeToContents); h.setSectionResizeMode(4,QHeaderView.Stretch); h.setSectionResizeMode(5,QHeaderView.ResizeToContents); h.setSectionResizeMode(6,QHeaderView.ResizeToContents)
+        h=self.mistake_table.horizontalHeader(); h.setStretchLastSection(False)
+        for c,wd in enumerate((170,210,120,170,300,120,80)): h.setSectionResizeMode(c,QHeaderView.Interactive); h.resizeSection(c,wd)      # фиксированные ширины + горизонтальная прокрутка: на узком окне колонки не схлопываются
+        self.mistake_table.setHorizontalScrollMode(QAbstractItemView.ScrollPerPixel); self.mistake_table.setVerticalScrollMode(QAbstractItemView.ScrollPerPixel)
         l.addWidget(self.mistake_table,1)
         b=QPushButton(_('Обновить')); b.clicked.connect(self.refresh_mistakes); l.addWidget(b); return w
 
@@ -729,8 +731,10 @@ class App(QMainWindow):
         rows=self.db.mistakes(); self.mistake_table.setRowCount(len(rows))
         for i,r in enumerate(rows):
             vals=[i18n.topic_label(r['topic_id'],r['topic']),i18n.localize_question(r['question']),r['user_answer'] or '—',r['correct'],(explain.explain(dict(r))['why'] if i18n.lang()=='en' else '') or r['why'],r['due_at'],f"{r['interval_days']:.1f}{_(' дн.')}"]
-            for c,v in enumerate(vals):self.mistake_table.setItem(i,c,QTableWidgetItem(str(v)))
+            for c,v in enumerate(vals):
+                it=QTableWidgetItem(str(v)); it.setToolTip(str(v)); self.mistake_table.setItem(i,c,it)
         self.mistake_table.resizeRowsToContents()
+        for i in range(self.mistake_table.rowCount()): self.mistake_table.setRowHeight(i,min(self.mistake_table.rowHeight(i),96))      # длинное «Почему» не раздувает строку: полный текст — во всплывающей подсказке
 
     def page_teacher(self):
         w=QWidget(); l=QVBoxLayout(w)
@@ -917,6 +921,8 @@ class App(QMainWindow):
     def switch_page(self,row):
         self.pages.setCurrentIndex(row)
         if row==0:self.refresh_home()
+        elif row==1 and self.topic_list.currentRow()<0:self.topic_list.setCurrentRow(0)      # пустая панель при первом открытии — неудобно
+        elif row==4 and self.dict_table.rowCount()==0 and not self.dict_search.text().strip():self.search_dictionary()
         elif row==3:self.refresh_review()
         elif row==6:self.refresh_mistakes()
         elif row==7:self.refresh_teacher()

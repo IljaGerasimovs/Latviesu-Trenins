@@ -107,6 +107,35 @@ class SourcesWindow(unittest.TestCase):
     def test_third_party_notices_file(self):
         t = open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'THIRD_PARTY_NOTICES.md'), encoding='utf-8').read()
         for x in ('LUMII-AILab/Tezaurs', 'PeterisP/morphology', 'UD_Latvian-LVTB', 'CC BY-SA 4.0', 'native speaker'): self.assertIn(x, t)
+        self.assertIn('GPL-3.0', t); self.assertNotIn('Apache', t)        # the morphology library is GPL-3.0 (build-time tool only)
+
+
+class FirstOpenScreens(unittest.TestCase):
+    """Found on real Windows screenshots: empty panes on first open, a squeezed mistake log, clipped long labels."""
+    @classmethod
+    def setUpClass(cls):
+        import app, tempfile
+        from PySide6.QtWidgets import QApplication
+        cls.qa = QApplication.instance() or QApplication([]); app.DB_PATH = os.path.join(tempfile.mkdtemp(), 'v272b.db'); cls.w = app.App(); cls.w.resize(1028, 749); cls.w.show()
+
+    def test_learn_and_dictionary_are_prefilled(self):
+        w = self.w; w.nav.setCurrentRow(1); self.assertGreaterEqual(w.topic_list.currentRow(), 0); self.assertIn('01.', w.topic_view.toPlainText())
+        w.nav.setCurrentRow(4); self.assertGreater(w.dict_table.rowCount(), 100)
+
+    def test_mistake_log_rows_are_not_huge_and_columns_not_squeezed(self):
+        w = self.w
+        for tid in (3, 5, 17): w.start_practice(tid); w.finish_exercise('x')
+        w.nav.setCurrentRow(6); self.qa.processEvents(); t = w.mistake_table
+        self.assertGreater(t.rowCount(), 0)
+        for r in range(t.rowCount()): self.assertLessEqual(t.rowHeight(r), 96)
+        for c in range(t.columnCount()): self.assertGreaterEqual(t.columnWidth(c), 70)
+
+    def test_settings_checkbox_labels_wrap(self):
+        w = self.w; w.nav.setCurrentRow(11); self.qa.processEvents()
+        row = w.updates_check.parentWidget(); self.assertLessEqual(row.sizeHint().width(), 2000)
+        from PySide6.QtWidgets import QLabel
+        labs = row.findChildren(QLabel); self.assertTrue(labs and labs[0].wordWrap())
+        w.updates_check.setChecked(False); self.assertFalse(w.updates_check.isChecked())
 
 
 if __name__ == '__main__': unittest.main()
