@@ -36,3 +36,15 @@ def mistake_prompt(question, user_answer, correct, rule='', why=''):
               'give the rule, 3 short examples from the work topic and one similar exercise (without the answer).\n\n')
             + L(f'Задание: {question}\nМой ответ: {user_answer}\nПравильно: {correct}\n', f'Task: {question}\nMy answer: {user_answer}\nCorrect: {correct}\n')
             + (L(f'Правило: {rule}\n', f'Rule: {rule}\n') if rule else '') + (L(f'Пояснение приложения: {why}\n', f'The app’s explanation: {why}\n') if why else ''))
+
+
+def doubt_text(version, items):
+    """Text of the tasks the learner marked as doubtful: for checking by a Latvian speaker / teacher, or for a chat. Built locally, sent nowhere."""
+    head = L(f'Латышский тренажёр {version}: задания, в которых я сомневаюсь. Проверь, пожалуйста: правилен ли латышский, один ли правильный ответ, '
+             'нет ли более естественного варианта.\n\n', f'Latvian trainer {version}: tasks I am unsure about. Please check: is the Latvian correct, is there exactly one correct answer, '
+             'is there a more natural variant?\n\n')
+    rows = []
+    for i, x in enumerate(items, 1):
+        rows.append(L(f"{i}. [тема {x['topic_id']}] {x['question']}\n   Ответ программы: {x['correct']}" + (f"\n   Мой ответ: {x['answer']}" if x.get('answer') else ''),
+                      f"{i}. [topic {x['topic_id']}] {x['question']}\n   The app’s answer: {x['correct']}" + (f"\n   My answer: {x['answer']}" if x.get('answer') else '')))
+    return head + '\n'.join(rows) + '\n'

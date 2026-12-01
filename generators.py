@@ -5,6 +5,8 @@ generate(tid) -> dict(question, correct, why, rule, example, skill, difficulty, 
 import random, re
 from content import NOUNS, ADJ, VERBS
 import lexicon as L
+import semantics as SEM
+from data_lvtb import LVTB_PREP
 
 G = L.GROUPS
 PERSONS = ['es', 'tu', 'viņš/viņa', 'mēs', 'jūs', 'viņi/viņas']
@@ -35,7 +37,12 @@ def mk(tid, q, c, why, rule, ex, skill, diff=1, etype='text', options=None):
 
 PREP_POOL = [('Es eju ___ biroju.', 'uz', 'в'), ('Es saņēmu informāciju ___ klienta.', 'no', 'от'), ('Mēs runājām ___ projektu.', 'par', 'о'),
  ('Es runāju ___ klientu.', 'ar', 'с'), ('Dokumenti ir ___ galda.', 'uz', 'на'), ('Es sēžu ___ galda.', 'pie', 'у, за'),
- ('Mēs sākam sapulci ___ klienta.', 'bez', 'без'), ('Es piezvanīšu ___ sapulces.', 'pēc', 'после'), ('Es atbildēšu ___ sapulces.', 'pirms', 'до')]
+ ('Mēs sākam sapulci ___ klienta.', 'bez', 'без'), ('Es piezvanīšu ___ sapulces.', 'pēc', 'после'), ('Es atbildēšu ___ sapulces.', 'pirms', 'до'),
+ ('Es atgriezos ___ darba.', 'no', 'с, из'), ('Kafija ___ pienu ir garšīga.', 'ar', 'с'), ('Es dzeru tēju ___ cukura.', 'bez', 'без'),
+ ('Mēs runājām ___ tālruni.', 'pa', 'по (телефону)'), ('Es šeit strādāju ___ 2020. gada.', 'kopš', 'с (какого времени)'),
+ ('Es palikšu birojā ___ sešiem.', 'līdz', 'до'), ('Es ceru ___ labu rezultātu.', 'uz', 'надеяться на'), ('Es gaidu atbildi ___ klienta.', 'no', 'от'),
+ ('Es maksāju ___ karti.', 'ar', 'картой, чем'), ('Es interesējos ___ jūsu piedāvājumu.', 'par', 'интересоваться чем'), ('Es rūpējos ___ klientu.', 'par', 'заботиться о'),
+ ('Paldies ___ atbildi.', 'par', 'за'), ('Es atvainojos ___ kavēšanos.', 'par', 'за'), ('Es esmu sapulcē ___ klientu.', 'ar', 'с')]
 PREP_FRAMES = [('ar', 'acc', 'Es runāju ar ___ ({l}).', 'pers', 'ar + instrumentālis (ед. ч. = форма акузатива)'),
  ('bez', 'gen', 'Mēs sākam sapulci bez ___ ({l}).', 'pers', 'bez + ģenitīvs'), ('no', 'gen', 'Es saņēmu ziņu no ___ ({l}).', 'pers', 'no + ģenitīvs'),
  ('par', 'acc', 'Mēs runājām par ___ ({l}).', ['projekts', 'cena', 'problēma', 'termiņš', 'pasūtījums', 'piedāvājums', 'garantija'], 'par + akuzatīvs'),
@@ -74,6 +81,44 @@ STYLE_POOL = [('Pieklājīgs lūgums klientam:', ['Lūdzu, atsūtiet failu.', 'A
  ('Atgādinājums par termiņu:', ['Atgādinu, ka termiņš ir rīt.', 'Kur tad ir fails?!', 'Ātrāk!', 'Termiņš beidzies, kāpēc nav?']),
  ('Jautājums par pasūtījuma statusu:', ['Vai varat pateikt, kāds ir pasūtījuma statuss?', 'Kur mans pasūtījums?!', 'Kāpēc tik ilgi?', 'Nu kur tas ir?']),
  ('E-pasta noslēgums klientam:', ['Ja ir jautājumi, lūdzu, sazinieties ar mums.', 'Ja kas, rakstiet.', 'Nu, tas arī viss.', 'Čau!'])]
+STYLE_EXTRA = [
+ ('Sākums e-pastam no rīta:', ['Labrīt!', 'Čau, kā iet?', 'Ei, klau!', 'Sveikulīt!']),
+ ('Sākums e-pastam vakarā klientam:', ['Labvakar!', 'Čau!', 'Nu sveiks!', 'Ei!']),
+ ('Pieklājīgs jautājums klientam telefonā:', ['Kā es varu Jums palīdzēt?', 'Ko vajag?', 'Nu, runā!', 'Ko tu gribi?']),
+ ('Zvana sākums uzņēmumā:', ['Labdien, runā Ilja no uzņēmuma.', 'Nu, jā?', 'Klausos.', 'Kas tur?']),
+ ('Pateicība par ātru atbildi:', ['Paldies par ātro atbildi.', 'Beidzot atbildējāt.', 'Nu ok.', 'Tā jau varēja.']),
+ ('Pielikuma pieminēšana e-pastā:', ['Pielikumā atradīsiet piedāvājumu.', 'Skaties pielikumā.', 'Viss tur ir.', 'Atver failu.']),
+ ('Atteikums, ja prece nav pieejama:', ['Diemžēl šī prece pašlaik nav pieejama.', 'Nav.', 'Neko nevaru darīt.', 'Nopērc citur.']),
+ ('Solījums sazināties vēlāk:', ['Mēs sazināsimies ar Jums tuvākajā laikā.', 'Vēlāk uzzvanīsim.', 'Gaidiet.', 'Kad būs, tad būs.']),
+ ('Atvainošanās par neērtībām:', ['Atvainojiet par sagādātajām neērtībām.', 'Nu sorry.', 'Tur nekas liels nav.', 'Tā gadās.']),
+ ('Lūgums apstiprināt saņemšanu:', ['Lūdzu, apstipriniet, ka saņēmāt šo e-pastu.', 'Atbildi, ka dabūji.', 'Apstiprini!', 'Vai tu to redzēji?']),
+ ('Piekrišana priekšlikumam:', ['Piekrītu Jūsu priekšlikumam.', 'Nu labi.', 'Lai nu ir.', 'Ok, lai būtu.']),
+ ('Sanāksmes laika saskaņošana:', ['Kad Jums būtu ērti tikties?', 'Kad tu vari?', 'Nāc, kad gribi.', 'Pasaki laiku.']),
+ ('Lūgums atkārtot informāciju:', ['Vai varat, lūdzu, atkārtot šo informāciju?', 'Ko?', 'Nesapratu, atkārto.', 'Vēlreiz!']),
+ ('Uzmanīgs jautājums par kļūdu rēķinā:', ['Šķiet, rēķinā ir neprecizitāte. Vai varat to pārbaudīt?', 'Rēķins ir nepareizs!', 'Jūs kļūdījāties.', 'Kas tas par rēķinu?!']),
+ ('Pieteikšanās vakancei:', ['Vēlos pieteikties vakancei.', 'Es gribu to darbu.', 'Man vajag darbu.', 'Ņemiet mani.']),
+ ('Pateicība par uzaicinājumu uz interviju:', ['Paldies par uzaicinājumu uz interviju.', 'Ok, būšu.', 'Nu labi, atnākšu.', 'Interesanti.']),
+ ('Jautājums par termiņu pēc piedāvājuma:', ['Līdz kuram datumam piedāvājums ir spēkā?', 'Cik ilgi tas der?', 'Kad beigsies?', 'Termiņš?']),
+ ('Atbilde, ja nav informācijas:', ['Šobrīd man nav šīs informācijas, noskaidrošu un atbildēšu.', 'Nezinu.', 'Tas nav mans darbs.', 'Jautā citam.']),
+ ('Lūgums atsūtīt rēķinu:', ['Lūdzu, nosūtiet rēķinu uz šo e-pasta adresi.', 'Sūtiet rēķinu!', 'Man vajag rēķinu tūlīt.', 'Kur ir rēķins?!']),
+ ('Atgādinājums par neatbildētu e-pastu:', ['Atgādinu par savu iepriekšējo e-pastu.', 'Kāpēc neatbildat?', 'Atbildiet beidzot.', 'Vai jūs mani ignorējat?']),
+ ('Piekrišana pārcelt sapulci:', ['Sapulces pārcelšana man ir pieņemama.', 'Okei, pārceļ.', 'Man vienalga.', 'Dari, kā gribi.']),
+ ('Atteikums pieklājīgi:', ['Diemžēl šis piedāvājums mums neder.', 'Nē, tas ir slikts.', 'Tas ir bezjēdzīgi.', 'Nevajag.']),
+ ('Informācija par pasūtījumu:', ['Jūsu pasūtījums ir nodots piegādei.', 'Pasūtījums aizgāja.', 'Tas jau ir ceļā, nu.', 'Nu tā, nosūtīts.']),
+ ('Lūgums atbildēt līdz noteiktam laikam:', ['Lūdzu, atbildiet līdz piektdienai.', 'Atbildi ātrāk!', 'Gaidu tūlīt.', 'Neievilcini.']),
+ ('Pateicība par sadarbību:', ['Paldies par sadarbību.', 'Nu viss, paldies.', 'Ok, čau.', 'Tad jau tiksimies.']),
+ ('Oficiāls e-pasta noslēgums:', ['Ar cieņu,', 'Visu labu, čau!', 'Atā!', 'Nu pagaidām!']),
+ ('Pieklājīgs jautājums kolēģim:', ['Vai drīkstu pajautāt, kā noritējusi sapulce?', 'Nu, kā tur bija?', 'Ko jūs tur darījāt?', 'Stāsti!']),
+ ('Pārskata iesniegšana vadītājam:', ['Pārskats ir sagatavots un pievienots e-pastam.', 'Te ir tas pārskats.', 'Nu, pārskats.', 'Pārskats gatavs, skaties.']),
+ ('Atbilde par kļūdu jūsu pusē:', ['Atvainojamies par kļūdu, mēs to izlabosim.', 'Nu kļūda, gadās.', 'Tas nav mūsu vaina.', 'Sakārtosim vēlāk.']),
+ ('Lūgums precizēt pasūtījuma adresi:', ['Lūdzu, precizējiet piegādes adresi.', 'Kur sūtīt?', 'Uzrakstiet adresi!', 'Adrese kāda?']),
+ ('Sapulces uzsākšana:', ['Labdien, sāksim sapulci.', 'Nu, ko, sākam?', 'Tā, klusu!', 'Nu tad, kas tur.']),
+ ('Atbilde klientam, kas jautā par garantiju:', ['Garantijas termiņš ir norādīts līgumā.', 'Tur jau rakstīts.', 'Garantijas nav.', 'Lasi līgumu.']),
+ ('Pieklājīgs atgādinājums par maksājumu:', ['Pieklājīgi atgādinām par neapmaksāto rēķinu.', 'Samaksājiet beidzot!', 'Kad būs nauda?', 'Jūs esat parādā.']),
+ ('Piedāvājums palīdzēt:', ['Ja nepieciešams, esmu gatavs palīdzēt.', 'Ja gribi, palīdzēšu.', 'Vari jautāt.', 'Nu, ja kas.']),
+ ('Atbilde uz pateicību:', ['Lūdzu! Priecājamies palīdzēt.', 'Nav par ko.', 'Nu, ok.', 'Tā jau darbs.']),
+]
+STYLE_POOL += STYLE_EXTRA
 TIMES = {'p': ['Vakar', 'Pagājušajā nedēļā', 'Pirms divām dienām', 'Pērn'], 'n': ['Šobrīd', 'Katru dienu', 'Tagad'], 'f': ['Rīt', 'Nākamajā nedēļā', 'Pēc stundas', 'Nākamgad']}
 IMP_PAIRS = [('nosūtīt', ['dokuments', 'rēķins', 'piedāvājums', 'fails', 'pārskats']), ('atsūtīt', ['dokuments', 'fails', 'rēķins', 'piedāvājums', 'pārskats']),
  ('pārbaudīt', ['dokuments', 'rēķins', 'pasūtījums', 'piedāvājums', 'pārskats', 'tabula']), ('sagatavot', ['dokuments', 'piedāvājums', 'pārskats', 'apraksts', 'rēķins']),
@@ -133,13 +178,28 @@ def g2(r):
     a = r.choice(L.ADJ_PERS); l = r.choice(G['pers'] + G['place']); n = nf(l, 'gen'); c = af(a, l, 'gen'); fr = r.choice(['Šodien nav ___ {n}.', 'Mums nav ___ {n}.'])
     return mk(2, fr.format(n=n) + f' ({a})', c, f'{n} — ģenitīvs (pēc nav): īpašības vārdam jābūt ģenitīvā.', 'saskaņa', fr.format(n=n).replace('___', c), 'saskaņa')
 
+CASE_LV = {'Gen': 'ģenitīvs', 'Acc': 'akuzatīvs'}; CASE_LOC = {'Gen': 'ģenitīvā', 'Acc': 'akuzatīvā'}
+PREP_CASE = {'bez': 'Gen', 'no': 'Gen', 'pie': 'Gen', 'pēc': 'Gen', 'pirms': 'Gen', 'kopš': 'Gen', 'par': 'Acc', 'pret': 'Acc', 'caur': 'Acc'}
+
+def g3_lvtb(r):
+    """A real sentence from the LVTB treebank with the preposition blanked. The three wrong options all govern a DIFFERENT case than the
+    noun that stands in the sentence, so they are ungrammatical by case alone and cannot be defended as 'also fine'."""
+    sid, text, prep, case, noun = r.choice(LVTB_PREP)
+    wrong = r.sample([p for p, c in sorted(PREP_CASE.items()) if c != case], 3); opts = r.sample([prep] + wrong, 4)
+    q = text.replace(f' {prep} ', ' ___ ', 1) if f' {prep} ' in text else text
+    return mk(3, q + ' (prievārds)', prep, f'«{prep}» + {CASE_LV[case]}: «{noun}» ir {CASE_LOC[case]}.',
+              f'{prep} + {CASE_LV[case]} · LVTB (CC BY-SA 4.0)', text, 'prievārds+locījums', 2, 'choice', opts)
+
 def g3(r):
-    if r.random() < .3:
+    x = r.random()
+    if x < .2: return g3_lvtb(r)
+    if x < .4:
         s, p, h = r.choice(PREP_POOL)
         return mk(3, f'{s} ({h})', p, 'Prievārds nosaka nozīmi un locījumu.', f'{p} + locījums', s.replace('___', p), 'prievārds+locījums')
-    p, case, tpl, pool, hint = r.choice(PREP_FRAMES + [('ar', 'dat', 'Es runāju ar ___ ({l}, daudzskaitlis).', 'pers', 'ar + daudzskaitļa datīva forma')])
-    l = r.choice(G[pool] if isinstance(pool, str) else pool); c = nf(l, case, pl='daudzskaitlis' in tpl)
-    return mk(3, tpl.format(l=l), c, hint + '.', hint, tpl.format(l=l).replace('___', c).split(' (')[0] + '.', 'prievārds+locījums')
+    p, case, tpl, pool, hint, plural = r.choice(SEM.FRAMES)      # typed-slot frames: the blank only receives nouns of a fitting semantic class
+    l = r.choice([w for w in pool if NOUNS[w][3][0]] if plural else pool); c = nf(l, case, pl=plural)
+    q = tpl.format(l=l)
+    return mk(3, q, c, hint + '.', hint, ex_of(q, c), 'prievārds+locījums')
 
 def g4(r):
     v = _verbs(r); s, i = r.choice(SUBJ); t = tail(v, r); c = VERBS[v]['present'][i]

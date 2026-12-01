@@ -84,6 +84,10 @@ Copy-Item (Join-Path $root 'services.py') $portable -Force
 Copy-Item (Join-Path $root 'letonika_api.py') $portable -Force
 Copy-Item (Join-Path $root 'generators.py') $portable -Force
 Copy-Item (Join-Path $root 'lexicon.py') $portable -Force
+Copy-Item (Join-Path $root 'vocab_x.py') $portable -Force
+Copy-Item (Join-Path $root 'semantics.py') $portable -Force
+Copy-Item (Join-Path $root 'data_lvtb.py') $portable -Force
+Copy-Item (Join-Path $root 'licenses.py') $portable -Force
 Copy-Item (Join-Path $root 'secret_store.py') $portable -Force
 Copy-Item (Join-Path $root 'teacher.py') $portable -Force
 Copy-Item (Join-Path $root 'prompts.py') $portable -Force

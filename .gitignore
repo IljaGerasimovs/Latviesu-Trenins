@@ -6,3 +6,5 @@ dist/
 dist_installer/
 dist_portable/
 build/
+
+tools/vocab_raw.jsonl

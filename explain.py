@@ -69,6 +69,12 @@ PREP_RU = {
     'pie': ('«у, возле, при»', 'Предлог pie («у, возле, при») требует родительного падежа: pie galda, pie klienta.'),
     'pēc': ('«после»', 'Предлог pēc («после») требует родительного падежа: pēc sapulces.'),
     'pirms': ('«до, перед»', 'Предлог pirms («до, перед») требует родительного падежа: pirms sapulces.'),
+    'kopš': ('«с (какого времени)»', 'Предлог kopš («с, с тех пор как») требует родительного падежа: kopš pirmdienas, kopš marta.'),
+    'dēļ': ('«из-за»', 'Предлог dēļ («из-за») требует родительного падежа и стоит ПОСЛЕ слова: slimības dēļ, remonta dēļ.'),
+    'pa': ('«по»', 'Предлог pa («по») в ед. числе стоит с формой винительного падежа (pa tālruni, pa ielu), во мн. числе — с дательным (pa ielām).'),
+    'līdz': ('«до»', 'Предлог līdz («до») со временем и числами стоит с формой дательного падежа: līdz sešiem, līdz piektdienai.'),
+    'pret': ('«к, против, по отношению к»', 'Предлог pret требует винительного падежа: attieksme pret valsti, pret spēli.'),
+    'caur': ('«через, сквозь»', 'Предлог caur требует винительного падежа: caur pieri.'),
 }
 CONJ_RU = {
     'jo': ('«потому что»', 'причину', 'Придаточное отвечает на вопрос «почему?».'),
@@ -185,6 +191,12 @@ def _t3(e):
     q, c, rule = e['question'], _first(e['correct']), e['rule']; p = rule.split(' ')[0]
     if p not in PREP_RU: return None
     meaning, info = _tbl(PREP_RU, EN.PREP_EN, p)
+    if 'LVTB' in rule:                                           # real corpus sentence: the case of the following noun decides
+        from data_lvtb import LVTB_PREP
+        w = next((x[4] for x in LVTB_PREP if x[1] == e['example']), '')
+        acc = 'akuzatīvs' in rule; cru, cen = ('винительном', 'accusative') if acc else ('родительном', 'genitive')
+        return info, L(f'После пропуска стоит «{w}» — слово в {cru} падеже. Предлог «{p}» управляет именно этим падежом: «{p} {w}». Предлоги, требующие другого падежа, здесь грамматически невозможны.',
+                       f'The word after the gap is “{w}”, in the {cen}. The preposition “{p}” governs exactly this case: “{p} {w}”. Prepositions that take a different case are grammatically impossible here.')
     if _first(e['correct']) == p and re.search(r'\([^()]*[А-Яа-я][^()]*\)', q):
         return info, L(f'По смыслу нужен предлог {meaning}: «{e["example"]}».', f'The meaning calls for the preposition {meaning}: “{e["example"]}”.')
     base = _hint(q).split(',')[0].strip(); base_ru = _with_ru(base) if base in NOUNS else base
@@ -194,7 +206,7 @@ def _t3(e):
     elif p == 'uz': how = L('положение «на чём?» → родительный падеж', 'position “on what?” → genitive')
     else:
         g, a = L('родительный падеж', 'genitive'), L('винительный падеж', 'accusative')
-        how = {'bez': g, 'no': g, 'par': a, 'pie': g, 'pēc': g, 'pirms': g}[p]
+        how = {'bez': g, 'no': g, 'par': a, 'pie': g, 'pēc': g, 'pirms': g, 'kopš': g, 'dēļ': g, 'pret': a, 'caur': a, 'pa': a, 'līdz': L('дательный падеж', 'dative')}[p]
     return info, L(f'Предлог «{p}» ({meaning.strip("«»")}): {how}. «{base_ru}» → «{c}».', f'The preposition “{p}” ({meaning.strip("“”")}): {how}. “{base_ru}” → “{c}”.')
 
 def _t4(e):

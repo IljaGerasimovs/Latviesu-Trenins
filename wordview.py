@@ -31,7 +31,7 @@ def noun_html(lemma):
     # NOUNS order: nom, gen, dat, acc, loc, voc
     order = ['Nominatīvs', 'Ģenitīvs', 'Datīvs', 'Akuzatīvs', 'Lokatīvs', 'Vokatīvs']
     forms = {o: (sg[i], pl[i]) for i, o in enumerate(order)}
-    forms['Instrumentālis'] = ('ar ' + sg[3], 'ar ' + pl[2])
+    forms['Instrumentālis'] = ('ar ' + sg[3], ('ar ' + pl[2]) if pl[2] else '')
     rows = [[f'<b>{lv}</b> — {ru_}<br><small>{q} · {qr}</small>', forms[lv][0], forms[lv][1]] for lv, ru_, q, qr in case_rows()]
     return (pick('<h3>Склонение (lietvārda locīšana)</h3>', '<h3>Declension (lietvārda locīšana)</h3>')
             + table(pick(['Падеж (locījums)', 'Единственное (vienskaitlis)', 'Множественное (daudzskaitlis)'], ['Case (locījums)', 'Singular (vienskaitlis)', 'Plural (daudzskaitlis)']), rows)

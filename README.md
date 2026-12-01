@@ -52,8 +52,11 @@ QT_QPA_PLATFORM=offscreen python -m unittest discover -s . -p "test_*.py"   # te
 
 ## Status and credits
 
-Version 2.7.1. Latvian examples and English/Russian wording have not been reviewed by a native Latvian or English speaker yet; corrections are welcome (open an issue).
+Version 2.7.2. Latvian examples and English/Russian wording have not been reviewed by a native Latvian or English speaker yet; corrections are welcome (open an issue).
 Tēzaurs and Letonika are independent services; this project is not affiliated with them.
+
+### Sources and licences
+Word forms of the extended dictionary are generated with the Tēzaurs morphology (LUMII AiLab, CC BY-SA 4.0) and cross-checked against the Latvian UD treebank LVTB (CC BY-SA 4.0), which also supplies 64 example sentences. Details, attribution and what was changed: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and Settings → «Источники и лицензии».
 License: not specified yet.
 
 ---

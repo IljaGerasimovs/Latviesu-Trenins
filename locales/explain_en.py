@@ -57,6 +57,12 @@ PREP_EN = {
     'pie': ('“at, near, by”', 'The preposition pie (“at, near, by”) requires the genitive: pie galda, pie klienta.'),
     'pēc': ('“after”', 'The preposition pēc (“after”) requires the genitive: pēc sapulces.'),
     'pirms': ('“before”', 'The preposition pirms (“before”) requires the genitive: pirms sapulces.'),
+    'kopš': ('“since”', 'The preposition kopš (“since”) requires the genitive: kopš pirmdienas, kopš marta.'),
+    'dēļ': ('“because of”', 'The preposition dēļ (“because of”) requires the genitive and stands AFTER the word: slimības dēļ, remonta dēļ.'),
+    'pa': ('“by, along”', 'The preposition pa (“by, along”) takes the accusative form in the singular (pa tālruni, pa ielu) and the dative in the plural (pa ielām).'),
+    'līdz': ('“until, up to”', 'With times and numbers the preposition līdz (“until, up to”) takes the dative form: līdz sešiem, līdz piektdienai.'),
+    'pret': ('“towards, against”', 'The preposition pret requires the accusative: attieksme pret valsti, pret spēli.'),
+    'caur': ('“through”', 'The preposition caur requires the accusative: caur pieri.'),
 }
 CONJ_EN = {
     'jo': ('“because”', 'reason', 'The clause answers the question “why?”.'),

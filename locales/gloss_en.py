@@ -30,3 +30,6 @@ GLOSS = {
     'piezvanīt': 'to call (once)', 'atsūtīt': 'to send over', 'palīdzēt': 'to help', 'atbildēt': 'to answer', 'redzēt': 'to see', 'dzirdēt': 'to hear',
     'gribēt': 'to want', 'varēt': 'can, to be able', 'būt': 'to be', 'iet': 'to go', 'zināt': 'to know', 'pirkt': 'to buy',
 }
+
+from vocab_x import GLOSS_X  # noqa: E402  (extended dictionary, v2.7.2)
+for _k, _v in GLOSS_X.items(): GLOSS.setdefault(_k, _v)

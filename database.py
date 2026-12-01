@@ -84,6 +84,15 @@ CREATE TABLE IF NOT EXISTS ai_checks(
     task TEXT,
     result_json TEXT
 );
+CREATE TABLE IF NOT EXISTS doubts(
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    created_at TEXT,
+    topic_id INTEGER,
+    question TEXT,
+    correct TEXT,
+    answer TEXT,
+    note TEXT
+);
 CREATE TABLE IF NOT EXISTS user_words(
     word_id INTEGER PRIMARY KEY,
     status TEXT,
@@ -354,6 +363,19 @@ class DB:
             'SELECT * FROM examples WHERE word_id=? ORDER BY id',
             (word_id,),
         ).fetchall()
+
+    # Tasks the learner marked as doubtful. Stored ONLY on this computer; nothing is sent anywhere.
+    def add_doubt(self, topic_id, question, correct, answer='', note=''):
+        row = self.conn.execute('SELECT id FROM doubts WHERE topic_id=? AND question=? AND correct=?', (topic_id, question, correct)).fetchone()
+        if row: return False
+        self.conn.execute('INSERT INTO doubts(created_at,topic_id,question,correct,answer,note) VALUES(?,?,?,?,?,?)',
+                          (datetime.now().isoformat(timespec='seconds'), topic_id, question, correct, answer, note)); self.conn.commit(); return True
+
+    def list_doubts(self):
+        return [dict(r) for r in self.conn.execute('SELECT * FROM doubts ORDER BY id').fetchall()]
+
+    def clear_doubts(self):
+        self.conn.execute('DELETE FROM doubts'); self.conn.commit()
 
     def record_attempt(self, exercise, ok, answer, duration_ms=0):
         now = datetime.now().isoformat(timespec='seconds')

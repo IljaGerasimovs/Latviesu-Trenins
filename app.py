@@ -37,7 +37,7 @@ DB_PATH=APP_DIR/'latviesu_trenins.sqlite3'
 # Local source modules are next to this file in the project.
 sys.path.insert(0,str(HERE))
 from content import TOPICS, THEORY, NOUNS, ADJ, VERBS, WORK_SITUATIONS, INTERVIEW, SEEDS, CASES, STAGES, stage_short
-import theory_ru, theory_en, prompts, wordview, explain, updater
+import theory_ru, theory_en, prompts, wordview, explain, updater, licenses
 import i18n
 from i18n import tr as _
 from database import DB
@@ -45,7 +45,7 @@ from teacher import TeacherEngine
 from services import morpho_analyze, morpho_inflect, tezaurs_word, tezaurs_examples, HttpError, fetch_letonika
 from letonika_api import last_html
 
-APP_VERSION='2.7.1'
+APP_VERSION='2.7.2'
 
 ERROR_LOG=APP_DIR/'error.log'
 _ERR_SEEN=set()
@@ -481,6 +481,7 @@ class App(QMainWindow):
         else:
             if self.explain_ok_check.isChecked(): out+=self.explanation_html(e,True)
             out+=_('<p><b>Молодец.</b> Следующая проверка этого навыка будет реже, пока ответы остаются правильными.</p>')
+        dq=QPushButton(_('⚑ Сомневаюсь в этом задании')); dq.setToolTip(_('Запомнить задание в списке сомнительных (только на этом компьютере, ничего никуда не отправляется)')); dq.clicked.connect(lambda:self.mark_doubt(e,answer,dq)); self.answer_box.addWidget(dq)
         nxt=QPushButton(_('Следующая карточка повторения') if self.review_mode else _('Следующее задание')); nxt.clicked.connect(self.next_task); self.answer_box.addWidget(nxt)
         self.feedback_base_html=out
         self.feedback.setHtml(out); self.feedback.setVisible(True); self.refresh_all()
@@ -523,6 +524,24 @@ class App(QMainWindow):
     def next_task(self):
         if self.review_mode: self.start_practice(None,True)
         else: self.start_practice(self.topic_combo.currentData())
+
+    def mark_doubt(self,e,answer,button=None):
+        q=i18n.localize_question(e['question']); new=self.db.add_doubt(int(e.get('topic_id') or 0),q,' / '.join(answer_options(e['correct'])),str(answer or ''))
+        if button is not None: button.setEnabled(False); button.setText(_('⚑ Задание отмечено'))
+        self.statusBar().showMessage(_('Задание добавлено в список сомнительных (Настройки → Сомнительные задания).') if new else _('Это задание уже в списке сомнительных.'),6000)
+        if hasattr(self,'doubt_label'): self.refresh_doubts()
+
+    def refresh_doubts(self):
+        n=len(self.db.list_doubts()); self.doubt_label.setText(_('Отмечено заданий: {n}').format(n=n)); self.doubt_copy.setEnabled(n>0); self.doubt_clear.setEnabled(n>0)
+
+    def copy_doubts(self):
+        QApplication.clipboard().setText(prompts.doubt_text(APP_VERSION,self.db.list_doubts())); self.statusBar().showMessage(_('Список скопирован — покажи его человеку, который знает латышский, или вставь в чат.'),7000)
+
+    def clear_doubts(self):
+        if QMessageBox.question(self,_('Очистить список'),_('Удалить все отметки «сомневаюсь»?'))==QMessageBox.StandardButton.Yes: self.db.clear_doubts(); self.refresh_doubts()
+
+    def show_sources(self):
+        box=QMessageBox(self); box.setWindowTitle(_('Источники и лицензии')); box.setTextFormat(Qt.TextFormat.RichText); box.setText(licenses.sources_html()); box.exec()
 
     def copy_mistake(self,e,answer):
         x=explain.explain(e); QApplication.clipboard().setText(prompts.mistake_prompt(i18n.localize_question(e['question']),answer,' / '.join(answer_options(e['correct'])),x['rule'] or e['rule'],x['why'] or e['why']))
@@ -854,6 +873,10 @@ class App(QMainWindow):
         row=QHBoxLayout(); s=QPushButton(_('Сохранить')); s.clicked.connect(self.save_settings); row.addWidget(s); ex=QPushButton(_('Экспорт прогресса JSON')); ex.clicked.connect(self.export_all); row.addWidget(ex); im=QPushButton(_('Импорт прогресса JSON')); im.clicked.connect(self.import_progress); row.addWidget(im); l.addLayout(row)
         row2=QHBoxLayout(); csv=QPushButton(_('Импорт слов CSV')); csv.clicked.connect(self.import_csv); row2.addWidget(csv); sample=QPushButton(_('Создать пример CSV')); sample.clicked.connect(self.create_sample_csv); row2.addWidget(sample); l.addLayout(row2)
         danger=QPushButton(_('🗑 Сбросить статистику…')); danger.setToolTip(_('Удаляет ответы, ошибки и карточки повторения. Словарь и настройки остаются.')); danger.clicked.connect(self.reset_stats); l.addWidget(danger)
+        dg=QGroupBox(_('Сомнительные задания')); dl=QVBoxLayout(dg); dd=QLabel(_('Если в задании сомневаешься (латышский, неоднозначный ответ), нажми «⚑ Сомневаюсь» после ответа. Список хранится только на этом компьютере; ты можешь скопировать его и показать знающему человеку.')); dd.setWordWrap(True); dl.addWidget(dd)
+        self.doubt_label=QLabel(''); dl.addWidget(self.doubt_label); dr=QHBoxLayout(); self.doubt_copy=QPushButton(_('📋 Скопировать список')); self.doubt_copy.clicked.connect(self.copy_doubts); dr.addWidget(self.doubt_copy)
+        self.doubt_clear=QPushButton(_('Очистить список')); self.doubt_clear.clicked.connect(self.clear_doubts); dr.addWidget(self.doubt_clear); dl.addLayout(dr); l.addWidget(dg); self.refresh_doubts()
+        sb=QPushButton(_('ℹ Источники и лицензии')); sb.clicked.connect(self.show_sources); l.addWidget(sb)
         g=QGroupBox(_('Онлайн-источники')); gl=QVBoxLayout(g)
         for label,url in [('Tēzaurs','https://tezaurs.lv/'),('Latvian morphology API','https://morpho-api.tezaurs.lv/'),('Letonika — Valoda','https://www.letonika.lv/groups/default.aspx?g=5')]:
             b=QPushButton(label); b.clicked.connect(lambda _,u=url:open_url(u)); gl.addWidget(b)
