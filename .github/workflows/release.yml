@@ -46,6 +46,11 @@ jobs:
       - name: Build exe (PyInstaller)
         run: python -m PyInstaller packaging/latviesu.spec --noconfirm --clean
 
+      - name: Put licence files next to the exe (installer and portable zip)
+        shell: pwsh
+        run: |
+          Copy-Item LICENSE, LICENSE-CONTENT.md, THIRD_PARTY_NOTICES.md "dist\LatviesuTrenins\" -Force
+
       - name: Smoke test of the built exe (opens every page offscreen)
         shell: pwsh
         run: |

@@ -98,6 +98,7 @@ Copy-Item (Join-Path $root 'explain.py') $portable -Force
 Copy-Item (Join-Path $root 'updater.py') $portable -Force
 Copy-Item (Join-Path $root 'selfcheck.py') $portable -Force
 Copy-Item (Join-Path $root 'shots.py') $portable -Force
+foreach ($f in 'LICENSE','LICENSE-CONTENT.md','THIRD_PARTY_NOTICES.md') { Copy-Item (Join-Path $root $f) $portable -Force }
 Copy-Item (Join-Path $root 'i18n.py') $portable -Force
 Copy-Item (Join-Path $root 'locales') $portable -Recurse -Force
 

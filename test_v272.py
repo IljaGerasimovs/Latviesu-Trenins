@@ -110,6 +110,18 @@ class SourcesWindow(unittest.TestCase):
         self.assertIn('GPL-3.0', t); self.assertNotIn('Apache', t)        # the morphology library is GPL-3.0 (build-time tool only)
 
 
+class ProjectLicence(unittest.TestCase):
+    def test_licence_files_and_mentions(self):
+        d = os.path.dirname(os.path.abspath(__file__)); rd = lambda n: open(os.path.join(d, n), encoding='utf-8').read()
+        self.assertIn('MIT License', rd('LICENSE')); self.assertIn('Iļja Gerasimovs', rd('LICENSE'))
+        self.assertIn('CC BY-SA 4.0', rd('LICENSE-CONTENT.md'))
+        for n in ('README.md', 'README_RU.md', 'THIRD_PARTY_NOTICES.md'): self.assertIn('LICENSE', rd(n)); self.assertNotIn('not specified', rd(n))
+        import licenses
+        for lang in ('ru', 'en'):
+            i18n.set_lang(lang); self.assertIn('MIT', licenses.sources_html()); self.assertIn('LGPL-3.0', licenses.sources_html())
+        i18n.set_lang('ru')
+
+
 class FirstOpenScreens(unittest.TestCase):
     """Found on real Windows screenshots: empty panes on first open, a squeezed mistake log, clipped long labels."""
     @classmethod

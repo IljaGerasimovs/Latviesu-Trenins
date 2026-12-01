@@ -57,7 +57,7 @@ Tēzaurs and Letonika are independent services; this project is not affiliated w
 
 ### Sources and licences
 Word forms of the extended dictionary are generated with the Tēzaurs morphology (LUMII AiLab, CC BY-SA 4.0) and cross-checked against the Latvian UD treebank LVTB (CC BY-SA 4.0), which also supplies 64 example sentences. Details, attribution and what was changed: [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) and Settings → «Источники и лицензии».
-License: not specified yet.
+**Licence:** program code — MIT (`LICENSE`); texts and data — CC BY-SA 4.0 (`LICENSE-CONTENT.md`). Free to use, change and share with attribution. © 2026 Iļja Gerasimovs.
 
 ---
 

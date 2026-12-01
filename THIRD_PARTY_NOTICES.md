@@ -23,5 +23,8 @@ The installer and the portable zip contain these components (each stays under it
 - **PyInstaller** (packages the program) — GPL-2.0 with the bootloader exception, which allows distributing the result under any licence, <https://github.com/pyinstaller/pyinstaller>.
 - **Inno Setup** (builds the installer) — Inno Setup licence, <https://jrsoftware.org/files/is/license.txt>.
 
+## This project
+Code: MIT, texts and data: CC BY-SA 4.0, © 2026 Iļja Gerasimovs — see `LICENSE` and `LICENSE-CONTENT.md`.
+
 ## Not reviewed
 The Latvian tasks, example sentences and the English wording have not been reviewed by a native speaker.

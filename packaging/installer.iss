@@ -7,7 +7,8 @@
 AppId={{B5E3F6C2-6A0D-4F57-9C63-4D1A7E2B9A11}
 AppName=Latviešu trenīnš
 AppVersion={#AppVersion}
-AppPublisher=Latviesu trenins
+AppPublisher=Iļja Gerasimovs
+AppCopyright=© 2026 Iļja Gerasimovs (MIT / CC BY-SA 4.0)
 DefaultDirName={autopf}\LatviesuTrenins
 DefaultGroupName=Latviesu trenins
 DisableProgramGroupPage=yes
