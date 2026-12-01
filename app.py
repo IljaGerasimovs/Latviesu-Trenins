@@ -13,7 +13,7 @@ from PySide6.QtWidgets import (
     QApplication, QComboBox, QFileDialog, QFormLayout, QFrame, QGridLayout,
     QGroupBox, QHBoxLayout, QHeaderView, QLabel, QLineEdit, QListWidget,
     QListWidgetItem, QMainWindow, QMessageBox, QPlainTextEdit, QProgressBar,
-    QPushButton, QScrollArea, QSplitter, QStackedWidget, QTableWidget,
+    QPushButton, QScrollArea, QSizePolicy, QSplitter, QStackedWidget, QTableWidget,
     QTableWidgetItem, QTextBrowser, QVBoxLayout, QWidget, QCheckBox, QSpinBox,
     QDoubleSpinBox, QTabBar, QStyledItemDelegate, QStyle, QStyleOptionViewItem
 )
@@ -209,6 +209,23 @@ class Worker(QThread):
         try:self.done.emit(self.fn(*self.args,**self.kwargs))
         except Exception as e:self.failed.emit(str(e))
 
+def topic_button(text):
+    """Кнопка темы с переносимой по строкам подписью (QPushButton сам не переносит и на узком окне вылезает за край)."""
+    b=QPushButton(); b.setMinimumHeight(72); b.setSizePolicy(QSizePolicy.Ignored,QSizePolicy.Preferred)
+    h=QVBoxLayout(b); h.setContentsMargins(6,4,6,4)
+    lab=QLabel(text); lab.setWordWrap(True); lab.setAlignment(Qt.AlignCenter); lab.setAttribute(Qt.WA_TransparentForMouseEvents); lab.setStyleSheet('background:transparent;border:none')
+    h.addWidget(lab); b.setToolTip(text.replace('\n',' — '))
+    return b
+
+
+def wrap_check(text):
+    """Чекбокс с длинной подписью, которая переносится по строкам (обычный QCheckBox обрезает текст на узком окне). Возвращает (чекбокс, строка-виджет)."""
+    row=QWidget(); h=QHBoxLayout(row); h.setContentsMargins(0,0,0,0); h.setSpacing(6)
+    cb=QCheckBox(); lab=QLabel(text); lab.setWordWrap(True)
+    lab.mousePressEvent=lambda e,cb=cb:cb.toggle()
+    h.addWidget(cb,0,Qt.AlignTop); h.addWidget(lab,1)
+    return cb,row
+
 class App(QMainWindow):
     def __init__(self):
         super().__init__(); self.setWindowTitle(f'Latviešu treniņš {APP_VERSION}'); self.upd_worker=None
@@ -350,7 +367,7 @@ class App(QMainWindow):
         self.home_stats=QLabel(); self.home_stats.setStyleSheet('padding:15px;border:1px solid palette(mid);border-radius:8px;font-size:16px'); l.addWidget(self.home_stats)
         grid=QGridLayout()
         for i,(tid,n,s,d) in enumerate(TOPICS):
-            lvt=i18n.topic_lv(tid,n); b=QPushButton(f'{tid:02d}. {i18n.topic_name(tid,n)}\n'+(f'{lvt} · ' if lvt else '')+stage_short(_(s))); b.setMinimumHeight(62); b.clicked.connect(lambda _,x=tid:self.open_topic_by_id(x)); grid.addWidget(b,i//2,i%2)
+            lvt=i18n.topic_lv(tid,n); b=topic_button(f'{tid:02d}. {i18n.topic_name(tid,n)}\n'+(f'{lvt} · ' if lvt else '')+stage_short(_(s))); b.clicked.connect(lambda _,x=tid:self.open_topic_by_id(x)); grid.addWidget(b,i//2,i%2)
         g=QGroupBox(_('Все темы')); gl=QVBoxLayout(g); gl.addLayout(grid); l.addWidget(g)
         sbox=QGroupBox(_('Этапы обучения — что это такое?')); sl=QVBoxLayout(sbox)
         for k,(nm,rng,desc) in STAGES.items():
@@ -848,10 +865,10 @@ class App(QMainWindow):
         self.theme_combo=QComboBox()
         for label,val in ((_('Как в системе'),'system'),(_('Светлая'),'light'),(_('Тёмная'),'dark')): self.theme_combo.addItem(label,val)
         self.theme_combo.setCurrentIndex(max(0,self.theme_combo.findData(self.theme))); self.theme_combo.currentIndexChanged.connect(self.on_theme_combo); form.addRow(_('Тема оформления'),self.theme_combo)
-        self.ru_checkbox=QCheckBox(_('Показывать объяснения ошибок на русском (выкл. — больше латышских терминов)')); self.ru_checkbox.setChecked(True); form.addRow(_('Язык объяснений'),self.ru_checkbox)
-        self.l1_check=QCheckBox(_('Подсказки для русскоговорящих: сравнения с русским и «типичные ошибки русскоговорящих» в теории')); self.l1_check.setChecked(i18n.l1()); form.addRow(_('Родной язык'),self.l1_check)
-        self.explain_ok_check=QCheckBox(_('Показывать разбор «почему так» и после правильного ответа (чтобы понимать, а не угадывать)')); self.explain_ok_check.setChecked(True); form.addRow(_('Разбор'),self.explain_ok_check)
-        self.updates_check=QCheckBox(_('Проверять новую версию при запуске (обычный запрос к странице релизов, ничего о тебе не отправляется)')); self.updates_check.setChecked(True); form.addRow(_('Обновления'),self.updates_check)
+        self.ru_checkbox,_row=wrap_check(_('Показывать объяснения ошибок на русском (выкл. — больше латышских терминов)')); self.ru_checkbox.setChecked(True); form.addRow(_('Язык объяснений'),_row)
+        self.l1_check,_row=wrap_check(_('Подсказки для русскоговорящих: сравнения с русским и «типичные ошибки русскоговорящих» в теории')); self.l1_check.setChecked(i18n.l1()); form.addRow(_('Родной язык'),_row)
+        self.explain_ok_check,_row=wrap_check(_('Показывать разбор «почему так» и после правильного ответа (чтобы понимать, а не угадывать)')); self.explain_ok_check.setChecked(True); form.addRow(_('Разбор'),_row)
+        self.updates_check,_row=wrap_check(_('Проверять новую версию при запуске (обычный запрос к странице релизов, ничего о тебе не отправляется)')); self.updates_check.setChecked(True); form.addRow(_('Обновления'),_row)
         l.addLayout(form)
         info=QLabel(_('AI-проверка через API временно отключена. Бесплатная проверка свободных ответов: в «Рабочих ситуациях» и «Собеседовании» нажми «Скопировать запрос» и вставь его в чат.')); info.setWordWrap(True); info.setProperty('class','subtitle'); l.addWidget(info)
         row=QHBoxLayout(); s=QPushButton(_('Сохранить')); s.clicked.connect(self.save_settings); row.addWidget(s); ex=QPushButton(_('Экспорт прогресса JSON')); ex.clicked.connect(self.export_all); row.addWidget(ex); im=QPushButton(_('Импорт прогресса JSON')); im.clicked.connect(self.import_progress); row.addWidget(im); l.addLayout(row)
