@@ -98,7 +98,7 @@ MESSAGES = {
     'Правило: правильный ответ увеличивает интервал, ошибка возвращает карточку раньше. Карточки создаются из твоих ошибок в практике.': 'Rule: a correct answer increases the interval, a mistake brings the card back sooner. Cards are created from your mistakes in practice.',
     'Сейчас нечего повторять.\nКарточки появляются, когда ты ошибаешься в «Практике», и возвращаются через интервал. Сделай несколько заданий — и приходи сюда.': 'Nothing to review right now.\nCards appear when you make a mistake in “Practice” and come back after an interval. Do a few tasks and come back here.',
     'Словарь': 'Dictionary',
-    'Локальная рабочая лексика + онлайн Tēzaurs. Поиск работает и по переводу.': 'Local working vocabulary + online Tēzaurs. You can also search by translation.',
+    'Локальный словарь (~1900 слов) + онлайн Tēzaurs. Поиск работает и по переводу.': 'Local dictionary (~1900 words) + online Tēzaurs. You can also search by translation.',
     'Импорт CSV': 'Import CSV',
     'Экспорт JSON': 'Export JSON',
     'Лемма': 'Lemma',

@@ -31,7 +31,8 @@ def members(classes, only=None, exclude=()):
 
 WEEKDAYS = ['pirmdiena', 'otrdiena', 'trešdiena', 'ceturtdiena', 'piektdiena', 'sestdiena', 'svētdiena']
 MONTHS = ['janvāris', 'februāris', 'marts', 'aprīlis', 'maijs', 'jūnijs', 'jūlijs', 'augusts', 'septembris', 'oktobris', 'novembris', 'decembris']
-_NOT_TO_GO = ('valsts', 'stāvs', 'ceļš', 'gals', 'ražotājs', 'pagrabs', 'vieta')
+_NOT_TO_GO = ('valsts', 'stāvs', 'ceļš', 'gals', 'ražotājs', 'pagrabs', 'vieta', 'tilts', 'kolektīvs', 'komanda')
+_NOT_AFTER = ('filma', 'akcija', 'karš', 'krīze', 'nelaime', 'sankcija', 'avārija')
 
 # (preposition, case, template, member words, rule shown to the learner, plural?)
 FRAMES = [
@@ -49,8 +50,8 @@ FRAMES = [
     ('bez', 'gen', 'Es dzeru kafiju bez ___ ({l}).', members(0, only=['piens', 'cukurs']), 'bez + ģenitīvs', False),
     ('bez', 'gen', 'Zupa ir bez ___ ({l}).', members(0, only=['gaļa', 'sāls', 'kartupelis', 'zivs', 'siers']), 'bez + ģenitīvs', False),
     ('bez', 'gen', 'Mēs sākam sapulci bez ___ ({l}).', members(['PERSON']), 'bez + ģenitīvs', False),
-    ('pēc', 'gen', 'Es piezvanīšu pēc ___ ({l}).', members(['EVENT'], exclude=('filma', 'akcija')) + WEEKDAYS[:5], 'pēc + ģenitīvs', False),
-    ('pirms', 'gen', 'Es atbildēšu pirms ___ ({l}).', members(['EVENT'], exclude=('filma', 'akcija')) + WEEKDAYS[:5], 'pirms + ģenitīvs', False),
+    ('pēc', 'gen', 'Es piezvanīšu pēc ___ ({l}).', members(['EVENT'], exclude=_NOT_AFTER) + WEEKDAYS[:5], 'pēc + ģenitīvs', False),
+    ('pirms', 'gen', 'Es atbildēšu pirms ___ ({l}).', members(['EVENT'], exclude=_NOT_AFTER) + WEEKDAYS[:5], 'pirms + ģenitīvs', False),
     ('kopš', 'gen', 'Es šeit strādāju kopš ___ ({l}).', WEEKDAYS[:5] + MONTHS, 'kopš + ģenitīvs', False),
     ('dēļ', 'gen', 'Pasākums tika atcelts ___ dēļ. ({l})', members(0, only=['slimība', 'kļūda', 'problēma', 'bojājums', 'defekts', 'lietus', 'vējš', 'sniegs', 'remonts']), 'dēļ + ģenitīvs (prievārds stāv PĒC vārda: «из-за»)', False),
     ('par', 'acc', 'Mēs runājām par ___ ({l}).', members(['ABSTRACT', 'MONEY', 'PROCESS', 'MESSAGE', 'EVENT', 'DOCUMENT'], exclude=('filma', 'akcija')), 'par + akuzatīvs', False),

@@ -15,11 +15,13 @@ CASES = ['Nominatīvs', 'Ģenitīvs', 'Datīvs', 'Akuzatīvs', 'Lokatīvs', 'Vok
 
 def read_src():
     rows = []
-    for ln in open(os.path.join(HERE, 'vocab_src.tsv'), encoding='utf-8'):
-        if not ln.strip() or ln.startswith('#'): continue
-        p = [x.strip() for x in ln.rstrip('\n').split('\t')]
-        if len(p) < 6 or p[1] not in ('n', 'v', 'a'): continue
-        rows.append(dict(lemma=p[0], pos=p[1], ru=p[2], en=p[3], cls=p[4], dom=p[5]))
+    import glob
+    for fn in sorted(glob.glob(os.path.join(HERE, 'vocab_src*.tsv'))):         # vocab_src.tsv, then vocab_src_2_8a.tsv ... (earlier rows win)
+        for ln in open(fn, encoding='utf-8'):
+            if not ln.strip() or ln.startswith('#'): continue
+            p = [x.strip() for x in ln.rstrip('\n').split('\t')]
+            if len(p) < 6 or p[1] not in ('n', 'v', 'a'): continue
+            rows.append(dict(lemma=p[0], pos=p[1], ru=p[2], en=p[3], cls=p[4], dom=p[5]))
     return rows
 
 def read_entries(path):
@@ -82,6 +84,7 @@ def pick(forms, lemma, pos_name):
 def noun(forms, lemma, cls=''):
     f, note = pick(forms, lemma, 'Lietvārds')
     if not f: return None, note
+    if any('Skaitlis' not in x or 'Locījums' not in x for x in f): return None, 'indeclinable noun (no case/number forms), skipped'
     g = {x.get('Dzimte') for x in f}
     if len(g) != 1: return None, 'gender unclear %s' % g
     gender = 'vīriešu' if g == {'Vīriešu'} else 'sieviešu'

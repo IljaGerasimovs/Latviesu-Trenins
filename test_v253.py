@@ -234,7 +234,7 @@ class PatchInstallerBehaviour(unittest.TestCase):
         d = self._extract(); root, base, port = self._fake_portable()
         r = self._run(d, base); self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertIn('PATCH APPLIED', r.stdout)
         for f in (base, port):
-            self.assertIn("APP_VERSION='2.7.2'", open(os.path.join(f, 'app.py'), encoding='utf-8').read(), f); self.assertTrue(os.path.isfile(os.path.join(f, 'explain.py'))); self.assertTrue(os.path.isfile(os.path.join(f, 'selfcheck.py')))
+            self.assertIn("APP_VERSION='2.8.0'", open(os.path.join(f, 'app.py'), encoding='utf-8').read(), f); self.assertTrue(os.path.isfile(os.path.join(f, 'explain.py'))); self.assertTrue(os.path.isfile(os.path.join(f, 'selfcheck.py')))
             self.assertTrue(os.path.isfile(os.path.join(f, 'locales', 'en.py')), f)
             self.assertTrue(glob.glob(os.path.join(f, '_backup_before_patch_*', 'app.py')))
         self.assertTrue(os.path.isfile(os.path.join(port, 'LatviesuTrenins.bat'))); self.assertTrue(os.path.isfile(os.path.join(port, 'Diagnose.bat'))); self.assertFalse(os.path.exists(os.path.join(base, 'Diagnose.bat')))
@@ -271,12 +271,12 @@ class PatchInstallerBehaviour(unittest.TestCase):
 
     def test_subfolder_layout_from_zip_is_found(self):
         d = self._extract(); root, base, port = self._fake_portable(outer=False)
-        r = self._run(d, root); self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertIn("APP_VERSION='2.7.2'", open(os.path.join(port, 'app.py'), encoding='utf-8').read())
+        r = self._run(d, root); self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertIn("APP_VERSION='2.8.0'", open(os.path.join(port, 'app.py'), encoding='utf-8').read())
 
     def test_relative_target_path_works(self):
         d = self._extract(); root, base, port = self._fake_portable(outer=False)
         r = subprocess.run([sys.executable, '-I', os.path.join(d, 'apply_patch.py'), 'proj/portable'], cwd=root, capture_output=True, text=True, timeout=900, env={**os.environ, 'APPDATA': tempfile.mkdtemp(dir=self.tmp)})
-        self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertNotIn('пропущена', r.stdout); self.assertIn("APP_VERSION='2.7.2'", open(os.path.join(port, 'app.py'), encoding='utf-8').read())
+        self.assertEqual(r.returncode, 0, r.stdout + r.stderr); self.assertNotIn('пропущена', r.stdout); self.assertIn("APP_VERSION='2.8.0'", open(os.path.join(port, 'app.py'), encoding='utf-8').read())
 
     def test_a_check_that_cannot_even_start_is_a_failure_not_a_skip(self):
         d = self._extract(lambda x: os.remove(os.path.join(x, 'files', 'selfcheck.py'))); root, base, port = self._fake_portable(outer=False)
@@ -310,7 +310,7 @@ class PatchFiles(unittest.TestCase):
                 self.assertIn('files/' + os.path.relpath(f, HERE).replace(os.sep, '/'), names)
         self.assertIn('files/locales/en.py', names)
         for need in ('Apply_Patch.bat', 'apply_patch.py', 'README_PATCH.txt', 'files/LatviesuTrenins.bat', 'files/Diagnose.bat', 'VERSION.txt'): self.assertIn(need, names)
-        self.assertEqual(z.read('VERSION.txt').decode(), '2.7.2'); self.assertIn('2.7.2', z.read('README_PATCH.txt').decode('utf-8-sig')); self.assertLess(sum(i.compress_size for i in z.infolist()), 400_000)
+        self.assertEqual(z.read('VERSION.txt').decode(), '2.8.0'); self.assertIn('2.8.0', z.read('README_PATCH.txt').decode('utf-8-sig')); self.assertLess(sum(i.compress_size for i in z.infolist()), 400_000)
 
 
 if __name__ == '__main__': unittest.main()

@@ -1,0 +1,179 @@
+# 2.8 extension, part B: IT, office, web, e-commerce platform, work and HR, management.
+# ---------- IT / WEB ----------
+pārlūkprogramma	n	браузер	browser	SOFTWARE	it
+meklētājprogramma	n	поисковая система	search engine	SOFTWARE	it
+meklēšana	n	поиск	search	PROCESS	it
+atslēgvārds	n	ключевое слово	keyword	DATA	it
+saturs	n	содержание, контент	content	DATA	it
+virsraksts	n	заголовок	heading, title	DATA	it
+teksts	n	текст	text	DATA	it
+fotogrāfija	n	фотография	photograph	DATA	it
+tulkojums	n	перевод	translation	DATA	work
+tulks	n	переводчик	translator	PERSON	work
+redaktors	n	редактор	editor	PERSON	work
+korektūra	n	корректура	proofreading	PROCESS	work
+domēns	n	домен	domain	DATA	it
+programmatūra	n	программное обеспечение	software	SOFTWARE	it
+aparatūra	n	аппаратное обеспечение	hardware	DEVICE	it
+operētājsistēma	n	операционная система	operating system	SOFTWARE	it
+sistēma	n	система	system	ABSTRACT	it
+savienojums	n	соединение	connection	ABSTRACT	it
+pieslēgums	n	подключение	connection, login	ABSTRACT	it
+reģistrācija	n	регистрация	registration	PROCESS	it
+lietotājvārds	n	имя пользователя	username	DATA	it
+opcija	n	опция	option	ABSTRACT	it
+funkcija	n	функция	function	ABSTRACT	it
+režīms	n	режим	mode	ABSTRACT	it
+ikona	n	значок	icon	DATA	it
+cilne	n	вкладка	tab	PART	it
+ekrānuzņēmums	n	снимок экрана	screenshot	DATA	it
+monitors	n	монитор	monitor	DEVICE	it
+skaļrunis	n	динамик	loudspeaker	DEVICE	it
+kamera	n	камера	camera	DEVICE	it
+mikrofons	n	микрофон	microphone	DEVICE	it
+planšetdators	n	планшет	tablet	DEVICE	it
+viedtālrunis	n	смартфон	smartphone	DEVICE	it
+lādētājs	n	зарядное устройство	charger	DEVICE	it
+akumulators	n	аккумулятор	battery pack	DEVICE	it
+baterija	n	батарейка	battery	DEVICE	it
+kabelis	n	кабель	cable	PART	it
+atmiņa	n	память	memory	DEVICE	it
+disks	n	диск	disk	DEVICE	it
+zibatmiņa	n	флешка	flash drive	DEVICE	it
+kopija	n	копия	copy	DATA	it
+vīruss	n	вирус	virus	SOFTWARE	it
+drošība	n	безопасность	security, safety	ABSTRACT	it
+aizsardzība	n	защита	protection	ABSTRACT	it
+kļūme	n	сбой	failure, glitch	EVENT	it
+avārija	n	авария	accident, breakdown	EVENT	it
+dokumentācija	n	документация	documentation	DOCUMENT	it
+rokasgrāmata	n	руководство, справочник	manual, handbook	DOCUMENT	it
+pamācība	n	инструкция, пособие	guide, tutorial	DOCUMENT	it
+atbalsts	n	поддержка	support	ABSTRACT	it
+palīdzība	n	помощь	help	ABSTRACT	it
+pieteikums	n	заявка, заявление	application, request	DOCUMENT	work
+ziņojums	n	сообщение, доклад	message, report	MESSAGE	it
+formāts	n	формат	format	DATA	it
+lielums	n	величина, размер	size	MEASURE	it
+datne	n	файл	file	DATA	it
+ieraksts	n	запись	record, entry	DATA	it
+dublikāts	n	дубликат	duplicate	DATA	it
+kārtošana	n	сортировка	sorting	PROCESS	it
+šablons	n	шаблон	template	DATA	it
+izklājlapa	n	электронная таблица	spreadsheet	DOCUMENT	office
+integrācija	n	интеграция	integration	PROCESS	it
+sinhronizācija	n	синхронизация	synchronisation	PROCESS	it
+automatizācija	n	автоматизация	automation	PROCESS	it
+skripts	n	скрипт	script	SOFTWARE	it
+makro	n	макрос	macro	SOFTWARE	it
+ievade	n	ввод	input	DATA	it
+izvade	n	вывод	output	DATA	it
+pārsūtīšana	n	пересылка	forwarding, transfer	PROCESS	it
+instalēšana	n	установка (ПО)	installation	PROCESS	it
+dublēšana	n	резервное копирование	backup	PROCESS	it
+glabātuve	n	хранилище	storage, repository	PLACE	it
+mākonis	n	облако	cloud	NATURE	it
+platforma	n	платформа	platform	SOFTWARE	it
+spraudnis	n	плагин, вилка	plug-in, plug	SOFTWARE	it
+modulis	n	модуль	module	PART	it
+sertifikāts	n	сертификат	certificate	DOCUMENT	it
+šifrēšana	n	шифрование	encryption	PROCESS	it
+piekļuve	n	доступ	access	ABSTRACT	it
+administrators	n	администратор	administrator	PERSON	it
+programmētājs	n	программист	programmer	PERSON	it
+izstrādātājs	n	разработчик	developer	PERSON	it
+dizaineris	n	дизайнер	designer	PERSON	it
+analītiķis	n	аналитик	analyst	PERSON	work
+projekts	n	проект	project	ABSTRACT	work
+iesaiņojums	n	упаковка	package	GOODS	shop
+tīmeklis	n	сеть, веб	web	DATA	it
+reklāmkarogs	n	баннер	banner	DATA	it
+lejupielāde	n	загрузка (скачивание)	download	PROCESS	it
+augšupielāde	n	выгрузка (загрузка на сервер)	upload	PROCESS	it
+atslēgšana	n	отключение	disconnection	PROCESS	it
+ieslēgšana	n	включение	switching on	PROCESS	it
+izslēgšana	n	выключение	switching off	PROCESS	it
+atkārtošana	n	повторение	repetition	PROCESS	general
+# ---------- OFFICE / WORK / HR ----------
+pieteikšanās	n	вход, подача заявки	login, application	PROCESS	work
+atlase	n	отбор	selection	PROCESS	work
+personāls	n	персонал	staff	PERSON	work
+amats	n	должность	position, post	ABSTRACT	work
+profesija	n	профессия	profession	ABSTRACT	work
+kvalifikācija	n	квалификация	qualification	ABSTRACT	work
+diploms	n	диплом	diploma	DOCUMENT	work
+kurss	n	курс	course	EVENT	work
+apmācība	n	обучение	training	PROCESS	work
+slodze	n	нагрузка, ставка	workload	MEASURE	work
+maiņa	n	смена	shift	TIME	work
+nodarbinātība	n	занятость	employment	STATE	work
+bezdarbs	n	безработица	unemployment	STATE	work
+bezdarbnieks	n	безработный	unemployed person	PERSON	work
+uzņēmējs	n	предприниматель	entrepreneur	PERSON	work
+kolektīvs	n	коллектив	team, staff	ORGANIZATION	work
+komanda	n	команда	team	ORGANIZATION	work
+vadība	n	руководство	management	ORGANIZATION	work
+priekšnieks	n	начальник	boss	PERSON	work
+padotais	n	подчинённый	subordinate	PERSON	work
+sanāksme	n	совещание	meeting	EVENT	work
+protokols	n	протокол	minutes, protocol	DOCUMENT	work
+vienošanās	n	соглашение	agreement	DOCUMENT	work
+atlaišana	n	увольнение	dismissal	EVENT	work
+uzteikums	n	уведомление об увольнении	notice of termination	DOCUMENT	work
+darbavieta	n	рабочее место	workplace	PLACE	work
+darbalaiks	n	рабочее время	working time	TIME	work
+konsultācija	n	консультация	consultation	EVENT	work
+uzņēmējdarbība	n	предпринимательство	business activity	ACTIVITY	work
+nozare	n	отрасль	sector, branch	ABSTRACT	work
+tirgus	n	рынок	market	PLACE	work
+pārstāvniecība	n	представительство	representative office	ORGANIZATION	work
+filiāle	n	филиал	branch	ORGANIZATION	work
+nodaļa	n	отдел, глава	department, chapter	ORGANIZATION	work
+departaments	n	департамент	department	ORGANIZATION	work
+valde	n	правление	board	ORGANIZATION	work
+īpašums	n	имущество, собственность	property	ABSTRACT	work
+nomnieks	n	арендатор	tenant	PERSON	work
+noma	n	аренда	rent, lease	PROCESS	work
+īre	n	аренда жилья	rent	PROCESS	daily
+īrnieks	n	наниматель	renter	PERSON	daily
+saimnieks	n	хозяин	host, owner	PERSON	daily
+birojs	n	офис	office	BUILDING	office
+kabinets	n	кабинет	office room	PLACE	office
+sekretārs	n	секретарь	secretary	PERSON	office
+sekretāre	n	секретарша	secretary (f.)	PERSON	office
+administrācija	n	администрация	administration	ORGANIZATION	office
+reģistratūra	n	регистратура	reception desk	PLACE	office
+pārtraukums	n	перерыв	break	TIME	office
+tikšanās	n	встреча	meeting	EVENT	office
+pieraksts	n	запись (на приём)	appointment	EVENT	office
+paraksts	n	подпись	signature	DATA	office
+zīmogs	n	печать	stamp	DATA	office
+veidlapa	n	бланк	form	DOCUMENT	office
+anketa	n	анкета	questionnaire	DOCUMENT	office
+iesniegums	n	заявление	application	DOCUMENT	office
+apliecība	n	удостоверение	certificate, ID	DOCUMENT	office
+izraksts	n	выписка	extract, statement	DOCUMENT	office
+lietvedība	n	делопроизводство	records management	PROCESS	office
+mape	n	папка	folder	DATA	office
+printēšana	n	печать (принтером)	printing	PROCESS	office
+kopētājs	n	копир	copier	DEVICE	office
+skeneris	n	сканер	scanner	DEVICE	office
+papīrs	n	бумага	paper	MATERIAL	office
+pildspalva	n	ручка	pen	DEVICE	office
+zīmulis	n	карандаш	pencil	DEVICE	office
+piezīme	n	заметка, примечание	note	DATA	office
+prioritāte	n	приоритет	priority	ABSTRACT	work
+progress	n	прогресс	progress	ABSTRACT	work
+sasniegums	n	достижение	achievement	ABSTRACT	work
+izaicinājums	n	вызов	challenge	ABSTRACT	work
+risks	n	риск	risk	ABSTRACT	work
+iespēja	n	возможность	possibility	ABSTRACT	work
+vajadzība	n	потребность	need	ABSTRACT	work
+atbalstītājs	n	сторонник	supporter	PERSON	work
+sadarbība	n	сотрудничество	cooperation	ABSTRACT	work
+kontakts	n	контакт	contact	DATA	work
+kontaktpersona	n	контактное лицо	contact person	PERSON	work
+vizītkarte	n	визитная карточка	business card	DOCUMENT	work
+prezidents	n	президент	president	PERSON	work
+īpašnieks	n	владелец	owner	PERSON	work
+līdzīpašnieks	n	совладелец	co-owner	PERSON	work

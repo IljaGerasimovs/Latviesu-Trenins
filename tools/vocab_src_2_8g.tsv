@@ -1,0 +1,96 @@
+# 2.8 extension, part G: frequent everyday words found missing by comparing the dictionary with the LVTB corpus frequency list. Columns as before.
+reize	n	раз	time (occasion)	ABSTRACT	general
+lieta	n	вещь, дело	thing, matter	ABSTRACT	general
+grupa	n	группа	group	ABSTRACT	general
+persona	n	лицо, персона	person (individual)	PERSON	people
+pasākums	n	мероприятие	event	EVENT	general
+līdzeklis	n	средство	means, remedy	ABSTRACT	general
+vecums	n	возраст	age	ABSTRACT	people
+mamma	n	мама	mum	FAMILY	people
+tētis	n	папа	dad	FAMILY	people
+punkts	n	пункт, точка	point, dot	ABSTRACT	general
+atkritums	n	отход (мусора)	piece of rubbish	GOODS	daily
+balss	n	голос	voice	ABSTRACT	people
+nams	n	дом	house, building	BUILDING	daily
+uzmanība	n	внимание	attention	ABSTRACT	general
+sajūta	n	ощущение	feeling, sensation	STATE	people
+spēja	n	способность	ability	SKILL	general
+bizness	n	бизнес	business	ABSTRACT	work
+prāts	n	ум, разум	mind	ABSTRACT	people
+mats	n	волос	hair (single)	BODY	health
+mirklis	n	миг, момент	moment	TIME	general
+ikdiena	n	будни, повседневность	everyday life	TIME	daily
+solis	n	шаг	step	MEASURE	general
+nāve	n	смерть	death	STATE	people
+raksts	n	статья, надпись	article, text	DOCUMENT	general
+kārta	n	очередь, слой	turn, layer	ABSTRACT	general
+deja	n	танец	dance	ACTIVITY	daily
+krasts	n	берег	shore, bank	NATURE	nature
+runa	n	речь	speech	MESSAGE	general
+zīme	n	знак	sign	ABSTRACT	general
+jēga	n	смысл	sense, point	ABSTRACT	general
+dzīvība	n	жизнь (биол.)	life (vitality)	ABSTRACT	people
+televīzija	n	телевидение	television (broadcasting)	ABSTRACT	daily
+zelts	n	золото	gold	MATERIAL	general
+kilometrs	n	километр	kilometre	MEASURE	general
+laulība	n	брак	marriage	STATE	people
+pāris	n	пара	pair, couple	MEASURE	general
+loma	n	роль	role	ABSTRACT	general
+interese	n	интерес	interest	ABSTRACT	general
+fakts	n	факт	fact	ABSTRACT	general
+aktieris	n	актёр	actor	PERSON	people
+aktrise	n	актриса	actress	PERSON	people
+jaunietis	n	юноша, молодой человек	young man	PERSON	people
+dziedātāja	n	певица	singer (f.)	PERSON	people
+skolotāja	n	учительница	teacher (f.)	PERSON	people
+izrāde	n	спектакль, представление	show, performance	EVENT	daily
+konkurss	n	конкурс	contest	EVENT	general
+tēma	n	тема	topic	ABSTRACT	general
+pieredze	n	опыт	experience	ABSTRACT	general
+vēlme	n	желание	wish	ABSTRACT	people
+rīkot	v	организовывать	to organise	-	WORK
+radīt	v	создавать, порождать	to create	-	CHANGE
+noteikt	v	определять	to determine	-	COGNITION
+doties	v	отправляться	to head off	-	MOVEMENT
+atzīt	v	признавать	to admit	-	COGNITION
+ļaut	v	позволять	to allow	-	COMMUNICATION
+paiet	v	пройти	to pass, walk past	-	MOVEMENT
+ievērot	v	соблюдать, замечать	to observe, notice	-	COGNITION
+sekot	v	следовать, следить	to follow	-	MOVEMENT
+izdarīt	v	сделать	to do, carry out	-	WORK
+tikt	v	попадать, успевать	to get (to)	-	CHANGE
+dzimt	v	рождаться	to be born	-	STATE
+skaidrot	v	объяснять	to explain	-	COMMUNICATION
+prasīt	v	требовать, спрашивать	to demand, ask for	-	COMMUNICATION
+atstāt	v	оставлять	to leave (behind)	-	MOVEMENT
+ziņot	v	сообщать	to report, inform	-	COMMUNICATION
+pavadīt	v	проводить (время)	to spend (time)	-	DAILY
+ciest	v	страдать, терпеть	to suffer	-	STATE
+mirt	v	умирать	to die	-	STATE
+piedzīvot	v	пережить	to experience	-	STATE
+prast	v	уметь, знать как	to know how	-	COGNITION
+apmeklēt	v	посещать	to visit, attend	-	MOVEMENT
+dabūt	v	получать, достать	to get	-	DAILY
+paņemt	v	взять	to take (perf.)	-	DAILY
+izņemt	v	вынуть, изъять	to take out	-	DAILY
+pamest	v	бросить, покинуть	to leave, abandon	-	MOVEMENT
+rādīt	v	показывать	to show	-	COMMUNICATION
+apskatīt	v	осмотреть	to look at, view	-	PERCEPTION
+uzsākt	v	начать, приступить	to begin, launch	-	CHANGE
+salikt	v	сложить, собрать	to put together	-	DAILY
+pacelt	v	поднять	to lift	-	DAILY
+spiest	v	давить, нажимать	to press	-	DAILY
+izdot	v	издавать, выдавать	to issue, publish	-	COMMERCE
+izvairīties	v	избегать	to avoid	-	STATE
+gatavoties	v	готовиться	to get ready	-	DAILY
+apvienot	v	объединять	to unite, combine	-	WORK
+ietekmēt	v	влиять	to influence	-	CHANGE
+veicināt	v	способствовать	to promote	-	CHANGE
+plašs	a	широкий, обширный	broad, extensive	SIZE	general
+sens	a	древний, давний	ancient, long-standing	QUALITY	general
+spēcīgs	a	сильный	strong, powerful	QUALITY	general
+nozīmīgs	a	значимый	significant	EVALUATION	general
+būtisks	a	существенный	essential	EVALUATION	general
+sociāls	a	социальный	social	QUALITY	general
+politisks	a	политический	political	QUALITY	general
+vienīgs	a	единственный	only, sole	QUALITY	general

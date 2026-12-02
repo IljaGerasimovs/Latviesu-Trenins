@@ -1,0 +1,374 @@
+# 2.8 extension, part C: daily life nouns.
+# ---------- HOME ----------
+mājoklis	n	жильё	housing	BUILDING	daily
+istaba	n	комната	room	PLACE	daily
+guļamistaba	n	спальня	bedroom	PLACE	daily
+vannasistaba	n	ванная комната	bathroom	PLACE	daily
+tualete	n	туалет	toilet	PLACE	daily
+koridors	n	коридор	corridor	PLACE	daily
+balkons	n	балкон	balcony	PLACE	daily
+dārzs	n	сад	garden	PLACE	daily
+pagalms	n	двор	yard	PLACE	daily
+garāža	n	гараж	garage	BUILDING	daily
+durvis	n	дверь	door	PART	daily
+grīda	n	пол	floor	PART	daily
+griesti	n	потолок	ceiling	PART	daily
+kāpnes	n	лестница	stairs	PART	daily
+pakāpiens	n	ступенька	step	PART	daily
+gulta	n	кровать	bed	DEVICE	daily
+dīvāns	n	диван	sofa	DEVICE	daily
+skapis	n	шкаф	cupboard, wardrobe	DEVICE	daily
+atvilktne	n	ящик (стола)	drawer	PART	daily
+spogulis	n	зеркало	mirror	DEVICE	daily
+lampa	n	лампа	lamp	DEVICE	daily
+gaisma	n	свет	light	NATURE	daily
+aizkars	n	занавеска	curtain	PART	daily
+paklājs	n	ковёр	carpet	DEVICE	daily
+spilvens	n	подушка	pillow	DEVICE	daily
+sega	n	одеяло	blanket	DEVICE	daily
+dvielis	n	полотенце	towel	DEVICE	daily
+ledusskapis	n	холодильник	refrigerator	DEVICE	daily
+plīts	n	плита	cooker	DEVICE	daily
+krāsns	n	печь	oven	DEVICE	daily
+tējkanna	n	чайник	kettle	DEVICE	daily
+katls	n	кастрюля, котёл	pot, boiler	DEVICE	daily
+pods	n	горшок	pot	DEVICE	daily
+panna	n	сковорода	pan	DEVICE	daily
+šķīvis	n	тарелка	plate	DEVICE	daily
+krūze	n	кружка	mug	DEVICE	daily
+glāze	n	стакан	glass	DEVICE	daily
+karote	n	ложка	spoon	DEVICE	daily
+dakša	n	вилка	fork	DEVICE	daily
+nazis	n	нож	knife	DEVICE	daily
+pudele	n	бутылка	bottle	DEVICE	daily
+burka	n	банка	jar	DEVICE	daily
+trauks	n	посуда, сосуд	dish, vessel	DEVICE	daily
+tīrīšana	n	уборка	cleaning	PROCESS	daily
+mazgāšana	n	мытьё, стирка	washing	PROCESS	daily
+veļa	n	бельё	laundry	CLOTHES	daily
+veļasmašīna	n	стиральная машина	washing machine	DEVICE	daily
+putekļsūcējs	n	пылесос	vacuum cleaner	DEVICE	daily
+ziepes	n	мыло	soap	MATERIAL	daily
+šampūns	n	шампунь	shampoo	MATERIAL	daily
+zvans	n	звонок	bell, call	EVENT	daily
+adrese	n	адрес	address	DATA	daily
+mājsaimniecība	n	домашнее хозяйство	household	ORGANIZATION	daily
+elektrība	n	электричество	electricity	MATERIAL	daily
+siltumapgāde	n	теплоснабжение	heat supply	PROCESS	daily
+ūdensvads	n	водопровод	water supply	PART	daily
+# ---------- CITY / TRAVEL ----------
+pilsēta	n	город	city	PLACE	daily
+pagasts	n	волость	parish	PLACE	daily
+novads	n	край (адм. единица)	municipality	PLACE	daily
+rajons	n	район	district	PLACE	daily
+apkaime	n	окрестность	neighbourhood	PLACE	daily
+laukums	n	площадь (городская)	square	PLACE	daily
+krustojums	n	перекрёсток	crossroads	PLACE	travel
+gājējs	n	пешеход	pedestrian	PERSON	travel
+pieturvieta	n	остановка	bus stop	PLACE	travel
+pietura	n	остановка	stop	PLACE	travel
+tramvajs	n	трамвай	tram	VEHICLE	travel
+trolejbuss	n	троллейбус	trolleybus	VEHICLE	travel
+taksometrs	n	такси	taxi	VEHICLE	travel
+motocikls	n	мотоцикл	motorcycle	VEHICLE	travel
+kuģis	n	корабль	ship	VEHICLE	travel
+prāmis	n	паром	ferry	VEHICLE	travel
+stāvvieta	n	стоянка	parking	PLACE	travel
+autostāvvieta	n	автостоянка	car park	PLACE	travel
+autoosta	n	автовокзал	bus station	BUILDING	travel
+dzelzceļš	n	железная дорога	railway	PLACE	travel
+perons	n	перрон	platform	PLACE	travel
+lidojums	n	полёт, рейс	flight	EVENT	travel
+bagāža	n	багаж	luggage	GOODS	travel
+koferis	n	чемодан	suitcase	GOODS	travel
+mugursoma	n	рюкзак	backpack	GOODS	travel
+pase	n	паспорт	passport	DOCUMENT	travel
+vīza	n	виза	visa	DOCUMENT	travel
+rezervācija	n	бронирование	reservation	EVENT	travel
+numurs	n	номер (в отеле)	hotel room, number	PLACE	travel
+tūrists	n	турист	tourist	PERSON	travel
+ceļvedis	n	путеводитель, гид	guide	PERSON	travel
+karte	n	карта	map, card	DOCUMENT	travel
+izbraukums	n	выезд	trip	EVENT	travel
+kavēšanās	n	опоздание	being late	EVENT	travel
+atvēršana	n	открытие	opening	EVENT	travel
+tilts	n	мост	bridge	PLACE	travel
+tunelis	n	туннель	tunnel	PLACE	travel
+piekraste	n	побережье	coast	PLACE	nature
+pludmale	n	пляж	beach	PLACE	nature
+sala	n	остров	island	PLACE	nature
+kalns	n	гора	mountain	PLACE	nature
+pakalns	n	холм	hill	PLACE	nature
+pļava	n	луг	meadow	PLACE	nature
+lauks	n	поле	field	PLACE	nature
+purvs	n	болото	bog	PLACE	nature
+koks	n	дерево	tree	NATURE	nature
+zieds	n	цветок	flower	NATURE	nature
+zāle	n	трава	grass	NATURE	nature
+lapa	n	лист	leaf	NATURE	nature
+sēne	n	гриб	mushroom	FOOD	nature
+oga	n	ягода	berry	FOOD	nature
+akmens	n	камень	stone	MATERIAL	nature
+zeme	n	земля	earth, land	NATURE	nature
+debesis	n	небо	sky	NATURE	nature
+mākonis	n	облако	cloud	NATURE	nature
+zvaigzne	n	звезда	star	NATURE	nature
+mēness	n	луна	moon	NATURE	nature
+migla	n	туман	fog	NATURE	nature
+vētra	n	буря	storm	NATURE	nature
+pērkons	n	гром	thunder	NATURE	nature
+sals	n	мороз	frost	NATURE	nature
+ledus	n	лёд	ice	NATURE	nature
+lietusgāze	n	ливень	downpour	NATURE	nature
+klimats	n	климат	climate	NATURE	nature
+vide	n	среда	environment	NATURE	nature
+# ---------- FOOD / SHOPPING FOR FOOD ----------
+brokastis	n	завтрак	breakfast	FOOD	daily
+pusdienas	n	обед	lunch	FOOD	daily
+vakariņas	n	ужин	dinner	FOOD	daily
+uzkoda	n	закуска	snack	FOOD	daily
+zupa	n	суп	soup	FOOD	daily
+salāti	n	салат	salad	FOOD	daily
+putra	n	каша	porridge	FOOD	daily
+miltī	n	мука	flour	FOOD	daily
+ola	n	яйцо	egg	FOOD	daily
+sviests	n	сливочное масло	butter	FOOD	daily
+krējums	n	сметана	sour cream	FOOD	daily
+jogurts	n	йогурт	yogurt	FOOD	daily
+biezpiens	n	творог	curd cheese	FOOD	daily
+desa	n	колбаса	sausage	FOOD	daily
+cūkgaļa	n	свинина	pork	FOOD	daily
+zivs	n	рыба	fish	FOOD	daily
+dārzenis	n	овощ	vegetable	FOOD	daily
+auglis	n	фрукт, плод	fruit	FOOD	daily
+tomāts	n	помидор	tomato	FOOD	daily
+gurķis	n	огурец	cucumber	FOOD	daily
+burkāns	n	морковь	carrot	FOOD	daily
+sīpols	n	лук	onion	FOOD	daily
+ķiploks	n	чеснок	garlic	FOOD	daily
+bumbieris	n	груша	pear	FOOD	daily
+banāns	n	банан	banana	FOOD	daily
+apelsīns	n	апельсин	orange	FOOD	daily
+citrons	n	лимон	lemon	FOOD	daily
+zemene	n	клубника	strawberry	FOOD	daily
+kūka	n	торт	cake	FOOD	daily
+šokolāde	n	шоколад	chocolate	FOOD	daily
+saldējums	n	мороженое	ice cream	FOOD	daily
+medus	n	мёд	honey	FOOD	daily
+garšviela	n	специя	spice	FOOD	daily
+etiķis	n	уксус	vinegar	FOOD	daily
+sula	n	сок	juice	DRINK	daily
+limonāde	n	лимонад	lemonade	DRINK	daily
+ūdens	n	вода	water	DRINK	daily
+tēja	n	чай	tea	DRINK	daily
+kakao	n	какао	cocoa	DRINK	daily
+alus	n	пиво	beer	DRINK	daily
+degvīns	n	водка	vodka	DRINK	daily
+pārtika	n	продукты питания	food products	FOOD	daily
+produkti	n	продукты (мн.)	groceries	FOOD	daily
+recepte	n	рецепт	recipe	DOCUMENT	daily
+ēdienkarte	n	меню	menu	DOCUMENT	daily
+# ---------- CLOTHES ----------
+apģērbs	n	одежда	clothing	CLOTHES	daily
+krekls	n	рубашка	shirt	CLOTHES	daily
+blūze	n	блузка	blouse	CLOTHES	daily
+svārki	n	юбка	skirt	CLOTHES	daily
+kleita	n	платье	dress	CLOTHES	daily
+bikses	n	брюки	trousers	CLOTHES	daily
+džemperis	n	свитер	sweater	CLOTHES	daily
+mētelis	n	пальто	coat	CLOTHES	daily
+cepure	n	шапка	hat	CLOTHES	daily
+cimds	n	перчатка	glove	CLOTHES	daily
+šalle	n	шарф	scarf	CLOTHES	daily
+zeķe	n	носок, чулок	sock	CLOTHES	daily
+zābaks	n	сапог, ботинок	boot	CLOTHES	daily
+apavi	n	обувь	shoes	CLOTHES	daily
+josta	n	пояс, ремень	belt	CLOTHES	daily
+kaklasaite	n	галстук	tie	CLOTHES	daily
+uzvalks	n	костюм	suit	CLOTHES	daily
+brilles	n	очки	glasses	CLOTHES	daily
+pulkstenis	n	часы	watch, clock	DEVICE	daily
+maks	n	кошелёк	wallet	GOODS	daily
+izmērs	n	размер	size	MEASURE	daily
+# ---------- BODY / HEALTH ----------
+ķermenis	n	тело	body	BODY	health
+galva	n	голова	head	BODY	health
+seja	n	лицо	face	BODY	health
+mati	n	волосы (мн.)	hair	BODY	health
+acs	n	глаз	eye	BODY	health
+auss	n	ухо	ear	BODY	health
+deguns	n	нос	nose	BODY	health
+mute	n	рот	mouth	BODY	health
+zobs	n	зуб	tooth	BODY	health
+mēle	n	язык	tongue	BODY	health
+kakls	n	шея	neck	BODY	health
+plecs	n	плечо	shoulder	BODY	health
+krūtis	n	грудь	chest	BODY	health
+vēders	n	живот	stomach	BODY	health
+mugura	n	спина	back	BODY	health
+ceļgals	n	колено	knee	BODY	health
+pirksts	n	палец	finger	BODY	health
+āda	n	кожа	skin	BODY	health
+kauls	n	кость	bone	BODY	health
+asinis	n	кровь	blood	BODY	health
+muskulis	n	мышца	muscle	BODY	health
+sāpes	n	боль	pain	STATE	health
+temperatūra	n	температура	temperature	MEASURE	health
+saaukstēšanās	n	простуда	cold	STATE	health
+klepus	n	кашель	cough	STATE	health
+iesnas	n	насморк	runny nose	STATE	health
+drudzis	n	жар	fever	STATE	health
+trauma	n	травма	injury	STATE	health
+zāles	n	лекарство	medicine	MATERIAL	health
+tablete	n	таблетка	tablet	MATERIAL	health
+recepte	n	рецепт (врача)	prescription	DOCUMENT	health
+ārstēšana	n	лечение	treatment	PROCESS	health
+operācija	n	операция	operation	EVENT	health
+medmāsa	n	медсестра	nurse	PERSON	health
+zobārsts	n	стоматолог	dentist	PERSON	health
+poliklīnika	n	поликлиника	clinic	BUILDING	health
+vakcīna	n	вакцина	vaccine	MATERIAL	health
+miegs	n	сон	sleep	STATE	health
+nogurums	n	усталость	tiredness	STATE	health
+stress	n	стресс	stress	STATE	health
+uzturs	n	питание	nutrition	ABSTRACT	health
+vingrinājums	n	упражнение	exercise	ACTIVITY	health
+treniņš	n	тренировка	training session	ACTIVITY	health
+# ---------- PEOPLE / FAMILY / SOCIAL ----------
+vecāks	n	родитель	parent	FAMILY	people
+mazbērns	n	внук, внучка	grandchild	FAMILY	people
+mazdēls	n	внук	grandson	FAMILY	people
+mazmeita	n	внучка	granddaughter	FAMILY	people
+onkulis	n	дядя	uncle	FAMILY	people
+tante	n	тётя	aunt	FAMILY	people
+brālēns	n	двоюродный брат	cousin (m.)	FAMILY	people
+māsīca	n	двоюродная сестра	cousin (f.)	FAMILY	people
+radinieks	n	родственник	relative	FAMILY	people
+dvīņi	n	близнецы	twins	FAMILY	people
+puika	n	мальчик	boy	PERSON	people
+zēns	n	мальчик	boy	PERSON	people
+pusaudzis	n	подросток	teenager	PERSON	people
+pieaugušais	n	взрослый	adult	PERSON	people
+vecais	n	старик	old man	PERSON	people
+sieviete	n	женщина	woman	PERSON	people
+kundze	n	госпожа	Mrs	PERSON	people
+kungs	n	господин	Mr	PERSON	people
+paziņa	n	знакомый	acquaintance	PERSON	people
+draudzene	n	подруга	girlfriend	PERSON	people
+svešinieks	n	незнакомец	stranger	PERSON	people
+iedzīvotājs	n	житель	resident	PERSON	people
+pilsonis	n	гражданин	citizen	PERSON	people
+latvietis	n	латыш	Latvian (man)	PERSON	people
+latviete	n	латышка	Latvian (woman)	PERSON	people
+krievs	n	русский	Russian (man)	PERSON	people
+krieviete	n	русская	Russian (woman)	PERSON	people
+igaunis	n	эстонец	Estonian	PERSON	people
+lietuvietis	n	литовец	Lithuanian	PERSON	people
+ārzemnieks	n	иностранец	foreigner	PERSON	people
+imigrants	n	иммигрант	immigrant	PERSON	people
+biedrs	n	член, товарищ	member, comrade	PERSON	people
+biedrība	n	общество, ассоциация	society, association	ORGANIZATION	people
+dzimšanasdiena	n	день рождения	birthday	EVENT	people
+svētki	n	праздник	holiday, festival	EVENT	people
+kāzas	n	свадьба	wedding	EVENT	people
+bēres	n	похороны	funeral	EVENT	people
+viesības	n	гости, приём	party, reception	EVENT	people
+ielūgums	n	приглашение	invitation	MESSAGE	people
+apsveikums	n	поздравление	greeting, congratulations	MESSAGE	people
+# ---------- EDUCATION / CULTURE / LEISURE / ABSTRACT ----------
+bērnudārzs	n	детский сад	kindergarten	BUILDING	daily
+ģimnāzija	n	гимназия	grammar school	BUILDING	daily
+klase	n	класс	class, classroom	PLACE	daily
+nodarbība	n	занятие	lesson	EVENT	daily
+stunda	n	урок, час	lesson, hour	EVENT	daily
+eksāmens	n	экзамен	exam	EVENT	daily
+atzīme	n	оценка (школьная)	mark, grade	ABSTRACT	daily
+mājasdarbs	n	домашнее задание	homework	ACTIVITY	daily
+vārdnīca	n	словарь	dictionary	DOCUMENT	daily
+gramatika	n	грамматика	grammar	ABSTRACT	daily
+izruna	n	произношение	pronunciation	ABSTRACT	daily
+akcents	n	акцент	accent	ABSTRACT	daily
+tulkošana	n	перевод (процесс)	translating	PROCESS	daily
+stāsts	n	рассказ, история	story	MESSAGE	daily
+romāns	n	роман	novel	DOCUMENT	daily
+dzejolis	n	стихотворение	poem	DOCUMENT	daily
+teātris	n	театр	theatre	BUILDING	daily
+koncerts	n	концерт	concert	EVENT	daily
+izstāde	n	выставка	exhibition	EVENT	daily
+muzejs	n	музей	museum	BUILDING	daily
+kino	n	кино	cinema	BUILDING	daily
+televizors	n	телевизор	television set	DEVICE	daily
+radio	n	радио	radio	DEVICE	daily
+spēlētājs	n	игрок	player	PERSON	daily
+komanda	n	команда	team	ORGANIZATION	daily
+futbols	n	футбол	football	ACTIVITY	daily
+basketbols	n	баскетбол	basketball	ACTIVITY	daily
+hokejs	n	хоккей	ice hockey	ACTIVITY	daily
+skriešana	n	бег	running	ACTIVITY	daily
+peldēšana	n	плавание	swimming	ACTIVITY	daily
+hobijs	n	хобби	hobby	ACTIVITY	daily
+atpūta	n	отдых	rest, leisure	STATE	daily
+emocija	n	эмоция	emotion	ABSTRACT	general
+garastāvoklis	n	настроение	mood	STATE	general
+bailes	n	страх	fear	STATE	general
+dusmas	n	злость	anger	STATE	general
+bēdas	n	горе	grief	STATE	general
+laime	n	счастье	happiness	STATE	general
+nelaime	n	несчастье	misfortune	EVENT	general
+uzticība	n	доверие, верность	trust, loyalty	ABSTRACT	general
+cieņa	n	уважение	respect	ABSTRACT	general
+pateicība	n	благодарность	gratitude	ABSTRACT	general
+atvainošanās	n	извинение	apology	MESSAGE	general
+attieksme	n	отношение	attitude	ABSTRACT	general
+īpašība	n	свойство, качество	property, quality	ABSTRACT	general
+raksturs	n	характер	character	ABSTRACT	general
+spēks	n	сила	strength	ABSTRACT	general
+vara	n	власть	power, authority	ABSTRACT	general
+brīvība	n	свобода	freedom	ABSTRACT	general
+taisnība	n	правда, правота	rightness, justice	ABSTRACT	general
+patiesība	n	правда	truth	ABSTRACT	general
+meli	n	ложь	lie	ABSTRACT	general
+noslēpums	n	тайна	secret	ABSTRACT	general
+pieredze	n	опыт	experience	ABSTRACT	general
+zinātne	n	наука	science	ABSTRACT	general
+vēsture	n	история	history	ABSTRACT	general
+kultūra	n	культура	culture	ABSTRACT	general
+tradīcija	n	традиция	tradition	ABSTRACT	general
+reliģija	n	религия	religion	ABSTRACT	general
+politika	n	политика	politics	ABSTRACT	general
+valdība	n	правительство	government	ORGANIZATION	general
+vēlēšanas	n	выборы (мн.)	elections	EVENT	general
+sabiedrība	n	общество	society	ORGANIZATION	general
+ekonomika	n	экономика	economy	ABSTRACT	general
+krīze	n	кризис	crisis	EVENT	general
+karš	n	война	war	EVENT	general
+miers	n	мир	peace	STATE	general
+drošība	n	безопасность	safety	ABSTRACT	general
+tiesa	n	суд	court	ORGANIZATION	general
+advokāts	n	адвокат	lawyer	PERSON	general
+notikums	n	событие	event	EVENT	general
+gadījums	n	случай	case, incident	EVENT	general
+situācija	n	ситуация	situation	STATE	general
+nosacījums	n	условие	condition	ABSTRACT	general
+cēlonis	n	причина	cause	ABSTRACT	general
+sekas	n	последствия (мн.)	consequences	ABSTRACT	general
+atšķirība	n	различие	difference	ABSTRACT	general
+līdzība	n	сходство	similarity	ABSTRACT	general
+daudzums	n	количество	quantity	MEASURE	general
+puse	n	половина, сторона	half, side	MEASURE	general
+daļa	n	часть	part	PART	general
+vairākums	n	большинство	majority	MEASURE	general
+vidus	n	середина	middle	PLACE	general
+mala	n	край	edge	PLACE	general
+virziens	n	направление	direction	ABSTRACT	general
+pagātne	n	прошлое	past	TIME	general
+tagadne	n	настоящее	present	TIME	general
+nākotne	n	будущее	future	TIME	general
+gadsimts	n	век	century	TIME	general
+desmitgade	n	десятилетие	decade	TIME	general
+pusdiena	n	полдень	noon	TIME	general
+pusnakts	n	полночь	midnight	TIME	general
+rītausma	n	рассвет	dawn	TIME	general
+saulriets	n	закат	sunset	TIME	general
+datums	n	дата	date	TIME	general
+laikmets	n	эпоха	era	TIME	general

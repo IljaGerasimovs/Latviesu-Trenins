@@ -1,0 +1,383 @@
+# 2.8 extension, part D: verbs. Columns: lemma, v, ru, en, -, verb class.
+# ---------- COMMUNICATION ----------
+runāt	v	говорить	to speak	-	COMMUNICATION
+sarunāties	v	беседовать	to converse	-	COMMUNICATION
+stāstīt	v	рассказывать	to tell	-	COMMUNICATION
+izskaidrot	v	объяснить	to explain	-	COMMUNICATION
+apgalvot	v	утверждать	to claim	-	COMMUNICATION
+apstiprināt	v	подтвердить	to confirm	-	COMMUNICATION
+noliegt	v	отрицать	to deny	-	COMMUNICATION
+brīdināt	v	предупредить	to warn	-	COMMUNICATION
+pieminēt	v	упомянуть	to mention	-	COMMUNICATION
+norādīt	v	указать	to point out, to indicate	-	COMMUNICATION
+precizēt	v	уточнить	to specify	-	COMMUNICATION
+uzdot	v	задать, поручить	to ask (a question), to assign	-	COMMUNICATION
+atbildēt	v	ответить	to answer	-	COMMUNICATION
+atkārtot	v	повторить	to repeat	-	COMMUNICATION
+sazināties	v	связаться	to get in touch	-	COMMUNICATION
+sazvanīt	v	дозвониться	to reach by phone	-	COMMUNICATION
+sapulcēties	v	собраться	to gather	-	COMMUNICATION
+vienoties	v	договориться	to agree	-	COMMUNICATION
+pārrunāt	v	обсудить	to discuss	-	COMMUNICATION
+risināt	v	решать (вопрос), вести (переговоры)	to handle, to negotiate	-	COMMUNICATION
+sūdzēties	v	жаловаться	to complain	-	COMMUNICATION
+pateikt	v	сказать	to say, to tell	-	COMMUNICATION
+nolemt	v	решить	to decide	-	COMMUNICATION
+izlemt	v	решить	to decide	-	COMMUNICATION
+lemt	v	решать	to decide	-	COMMUNICATION
+ieteikt	v	посоветовать	to recommend	-	COMMUNICATION
+pārliecināt	v	убедить	to convince	-	COMMUNICATION
+pārliecināties	v	убедиться	to make sure	-	COMMUNICATION
+pārbaudīties	v	проверяться	to be checked	-	COMMUNICATION
+apsveikt	v	поздравить	to congratulate	-	COMMUNICATION
+pateikties	v	поблагодарить	to thank	-	COMMUNICATION
+atvainot	v	простить, извинить	to excuse	-	COMMUNICATION
+lūgties	v	молиться	to pray	-	COMMUNICATION
+sveicināties	v	здороваться	to greet each other	-	COMMUNICATION
+atvadīties	v	попрощаться	to say goodbye	-	COMMUNICATION
+iesaistīties	v	вовлечься, участвовать	to get involved	-	COMMUNICATION
+paust	v	выразить	to express	-	COMMUNICATION
+sniegt	v	предоставить, подать	to provide, to give	-	COMMUNICATION
+izteikt	v	высказать	to express	-	COMMUNICATION
+formulēt	v	сформулировать	to formulate	-	COMMUNICATION
+komentēt	v	комментировать	to comment	-	COMMUNICATION
+prezentēt	v	презентовать	to present	-	COMMUNICATION
+konsultēt	v	консультировать	to advise	-	COMMUNICATION
+tulkot	v	переводить	to translate	-	COMMUNICATION
+sūtīt	v	отправлять	to send	-	COMMUNICATION
+pārsūtīt	v	переслать	to forward	-	COMMUNICATION
+atsaukties	v	откликнуться	to respond	-	COMMUNICATION
+atsaukt	v	отозвать	to withdraw	-	COMMUNICATION
+# ---------- WORK ----------
+darboties	v	работать (о механизме)	to operate, to work	-	WORK
+nodarboties	v	заниматься	to be engaged in	-	WORK
+vadīt	v	руководить, водить	to manage, to drive	-	WORK
+pārvaldīt	v	управлять	to administer	-	WORK
+kontrolēt	v	контролировать	to control	-	WORK
+uzraudzīt	v	наблюдать, следить	to supervise	-	WORK
+koordinēt	v	координировать	to coordinate	-	WORK
+deleģēt	v	делегировать	to delegate	-	WORK
+uzņemties	v	взять на себя	to undertake	-	WORK
+nodrošināt	v	обеспечить	to ensure	-	WORK
+nodot	v	передать, сдать	to hand over	-	WORK
+pārņemt	v	принять (дела), перенять	to take over	-	WORK
+pieņemt	v	принять	to accept	-	WORK
+nolīgt	v	нанять	to hire	-	WORK
+atlaist	v	уволить	to dismiss	-	WORK
+aiziet	v	уйти	to leave	-	WORK
+atkāpties	v	отступить, уйти в отставку	to step back, to resign	-	WORK
+paaugstināt	v	повысить	to raise, to promote	-	WORK
+samazināt	v	уменьшить	to reduce	-	WORK
+palielināt	v	увеличить	to increase	-	WORK
+uzlabot	v	улучшить	to improve	-	WORK
+optimizēt	v	оптимизировать	to optimise	-	WORK
+automatizēt	v	автоматизировать	to automate	-	WORK
+standartizēt	v	стандартизировать	to standardise	-	WORK
+kontrolēt	v	контролировать	to check	-	WORK
+revidēt	v	ревизовать, проверить	to audit	-	WORK
+inspicēt	v	инспектировать	to inspect	-	WORK
+sertificēt	v	сертифицировать	to certify	-	WORK
+licencēt	v	лицензировать	to license	-	WORK
+deklarēt	v	декларировать	to declare	-	WORK
+importēt	v	импортировать	to import	-	WORK
+eksportēt	v	экспортировать	to export	-	WORK
+muitot	v	растаможить	to clear through customs	-	WORK
+noformēt	v	оформить	to draw up, to process	-	WORK
+izrakstīt	v	выписать	to write out, to issue	-	WORK
+aizpildīt	v	заполнить	to fill in	-	WORK
+parakstīties	v	расписаться	to sign (oneself)	-	WORK
+saskaņot	v	согласовать	to agree on, to coordinate	-	WORK
+apstiprināt	v	утвердить	to approve	-	WORK
+noraidīt	v	отклонить	to reject	-	WORK
+atļaut	v	разрешить	to allow	-	WORK
+aizliegt	v	запретить	to forbid	-	WORK
+ierobežot	v	ограничить	to limit	-	WORK
+pagarināt	v	продлить	to extend	-	WORK
+saīsināt	v	сократить, сделать короче	to shorten	-	WORK
+pārtraukt	v	прервать	to interrupt	-	WORK
+turpināt	v	продолжить	to continue	-	WORK
+atsākt	v	возобновить	to resume	-	WORK
+pabeigt	v	закончить	to finish	-	WORK
+nokārtot	v	уладить, сдать	to settle, to pass	-	WORK
+paveikt	v	сделать, выполнить	to accomplish	-	WORK
+sasniegt	v	достичь	to achieve	-	WORK
+īstenot	v	осуществить	to implement	-	WORK
+realizēt	v	реализовать	to realise	-	WORK
+attīstīt	v	развить	to develop	-	WORK
+attīstīties	v	развиваться	to develop (oneself)	-	WORK
+pilnveidot	v	совершенствовать	to improve, to refine	-	WORK
+ieviest	v	внедрить	to introduce, to implement	-	WORK
+testēt	v	тестировать	to test	-	WORK
+konfigurēt	v	настроить	to configure	-	SOFTWARE
+instalēt	v	установить (ПО)	to install	-	SOFTWARE
+dublēt	v	дублировать	to duplicate	-	SOFTWARE
+sinhronizēt	v	синхронизировать	to synchronise	-	SOFTWARE
+integrēt	v	интегрировать	to integrate	-	SOFTWARE
+programmēt	v	программировать	to programme	-	SOFTWARE
+atkļūdot	v	отладить	to debug	-	SOFTWARE
+atsākt	v	перезапустить	to restart	-	SOFTWARE
+pieslēgt	v	подключить	to connect	-	SOFTWARE
+atslēgt	v	отключить	to disconnect	-	SOFTWARE
+pieslēgties	v	подключиться, войти	to log in, to connect	-	SOFTWARE
+atslēgties	v	отключиться, выйти	to log out	-	SOFTWARE
+ielogoties	v	войти (в систему)	to log in	-	SOFTWARE
+izlogoties	v	выйти (из системы)	to log out	-	SOFTWARE
+noklikšķināt	v	нажать, кликнуть	to click	-	SOFTWARE
+nospiest	v	нажать	to press	-	SOFTWARE
+atlasīt	v	отобрать, выбрать (из списка)	to select, to filter	-	SOFTWARE
+iezīmēt	v	отметить, выделить	to mark, to highlight	-	SOFTWARE
+sakārtot	v	упорядочить	to arrange, to sort	-	SOFTWARE
+filtrēt	v	фильтровать	to filter	-	SOFTWARE
+eksportēt	v	экспортировать	to export	-	SOFTWARE
+importēt	v	импортировать	to import	-	SOFTWARE
+parādīt	v	показать	to show	-	SOFTWARE
+paslēpt	v	скрыть	to hide	-	SOFTWARE
+ielīmēt	v	вставить	to paste	-	SOFTWARE
+izgriezt	v	вырезать	to cut out	-	SOFTWARE
+atcelt	v	отменить	to cancel	-	SOFTWARE
+atjaunināt	v	обновить	to update	-	SOFTWARE
+saglabāt	v	сохранить	to save	-	SOFTWARE
+aizsargāt	v	защитить	to protect	-	SOFTWARE
+šifrēt	v	шифровать	to encrypt	-	SOFTWARE
+bloķēt	v	блокировать	to block	-	SOFTWARE
+atbloķēt	v	разблокировать	to unblock	-	SOFTWARE
+# ---------- COMMERCE ----------
+tirgot	v	торговать	to trade	-	COMMERCE
+pārdot	v	продать	to sell	-	COMMERCE
+iepirkt	v	закупить	to buy in, to procure	-	COMMERCE
+iepirkties	v	делать покупки	to shop	-	COMMERCE
+rezervēt	v	забронировать	to reserve	-	COMMERCE
+apmainīt	v	обменять	to exchange	-	COMMERCE
+atmaksāt	v	вернуть деньги, погасить	to refund, to repay	-	COMMERCE
+atdot	v	отдать, вернуть	to give back	-	COMMERCE
+aizņemties	v	занять (взять в долг)	to borrow	-	COMMERCE
+aizdot	v	одолжить, дать в долг	to lend	-	COMMERCE
+izīrēt	v	сдать в аренду	to rent out	-	COMMERCE
+īrēt	v	арендовать	to rent	-	COMMERCE
+nomāt	v	арендовать	to lease	-	COMMERCE
+pārskaitīt	v	перевести (деньги)	to transfer (money)	-	COMMERCE
+iemaksāt	v	внести (деньги)	to pay in	-	COMMERCE
+izmaksāt	v	выплатить	to pay out	-	COMMERCE
+norēķināties	v	рассчитаться	to settle up	-	COMMERCE
+rēķināt	v	считать, рассчитывать	to calculate	-	COMMERCE
+aprēķināt	v	рассчитать	to calculate	-	COMMERCE
+atlaist	v	сбросить, скинуть (цену)	to discount	-	COMMERCE
+sadārdzināt	v	удорожить	to make more expensive	-	COMMERCE
+ietaupīt	v	сэкономить	to save (money)	-	COMMERCE
+tērēt	v	тратить	to spend	-	COMMERCE
+pelnīt	v	зарабатывать	to earn	-	COMMERCE
+ieguldīt	v	вложить, инвестировать	to invest	-	COMMERCE
+nopelnīt	v	заработать	to earn	-	COMMERCE
+zaudēt	v	потерять, проиграть	to lose	-	COMMERCE
+uzvarēt	v	победить	to win	-	COMMERCE
+iegūt	v	получить, приобрести	to obtain, to gain	-	COMMERCE
+piegādāt	v	поставить	to deliver	-	COMMERCE
+saņemt	v	получить	to receive	-	COMMERCE
+iepakot	v	упаковать	to pack	-	COMMERCE
+izpakot	v	распаковать	to unpack	-	COMMERCE
+nosvērt	v	взвесить	to weigh	-	COMMERCE
+sasaiņot	v	упаковать, связать	to wrap up	-	COMMERCE
+iekraut	v	погрузить	to load	-	COMMERCE
+izkraut	v	разгрузить	to unload	-	COMMERCE
+pārkraut	v	перегрузить	to reload	-	COMMERCE
+uzglabāt	v	хранить	to store	-	COMMERCE
+transportēt	v	перевозить	to transport	-	COMMERCE
+pārvadāt	v	перевозить	to carry, to transport	-	COMMERCE
+izsekot	v	отслеживать	to track	-	COMMERCE
+izsūtīt	v	разослать, отправить	to dispatch	-	COMMERCE
+pretendēt	v	претендовать	to apply for, to claim	-	COMMERCE
+# ---------- MOVEMENT ----------
+braukt	v	ехать	to drive, to ride	-	MOVEMENT
+nobraukt	v	проехать, съехать	to drive off, to cover a distance	-	MOVEMENT
+iebraukt	v	заехать	to drive in	-	MOVEMENT
+izbraukt	v	выехать	to leave (by vehicle)	-	MOVEMENT
+atbraukt	v	приехать	to arrive (by vehicle)	-	MOVEMENT
+aizbraukt	v	уехать	to go away (by vehicle)	-	MOVEMENT
+pabraukt	v	подъехать	to drive up	-	MOVEMENT
+šķērsot	v	пересечь	to cross	-	MOVEMENT
+pārvietoties	v	передвигаться	to move around	-	MOVEMENT
+pārvākties	v	переехать	to move house	-	MOVEMENT
+ienākt	v	войти	to come in	-	MOVEMENT
+iziet	v	выйти	to go out	-	MOVEMENT
+iziet	v	выйти, пройти	to go out, to pass	-	MOVEMENT
+ieiet	v	войти	to enter	-	MOVEMENT
+atiet	v	отойти	to leave, to go away	-	MOVEMENT
+pāriet	v	перейти	to cross over, to change over	-	MOVEMENT
+noiet	v	сойти, уйти	to go down	-	MOVEMENT
+uziet	v	подняться, зайти	to go up	-	MOVEMENT
+piekļūt	v	добраться, получить доступ	to get access, to reach	-	MOVEMENT
+nokļūt	v	попасть	to get to	-	MOVEMENT
+nonākt	v	прийти, попасть	to arrive at, to end up	-	MOVEMENT
+atgriezties	v	вернуться	to return	-	MOVEMENT
+pārsēsties	v	пересесть	to change (transport)	-	MOVEMENT
+iekāpt	v	сесть (в транспорт)	to get on	-	MOVEMENT
+izkāpt	v	выйти (из транспорта)	to get off	-	MOVEMENT
+nolaisties	v	приземлиться, спуститься	to land, to descend	-	MOVEMENT
+pacelties	v	подняться, взлететь	to rise, to take off	-	MOVEMENT
+lidot	v	летать	to fly	-	MOVEMENT
+peldēt	v	плавать	to swim	-	MOVEMENT
+kāpt	v	подниматься, лезть	to climb	-	MOVEMENT
+krist	v	падать	to fall	-	MOVEMENT
+pagriezties	v	повернуться	to turn	-	MOVEMENT
+apstāties	v	остановиться	to stop	-	MOVEMENT
+apturēt	v	остановить	to stop (something)	-	MOVEMENT
+palaist	v	запустить, отпустить	to launch, to let go	-	MOVEMENT
+vilkt	v	тянуть	to pull	-	MOVEMENT
+stumt	v	толкать	to push	-	MOVEMENT
+celt	v	поднимать, строить	to lift, to build	-	MOVEMENT
+nolikt	v	положить, поставить	to put down	-	MOVEMENT
+novietot	v	разместить	to place	-	MOVEMENT
+pārvietot	v	переместить	to move (something)	-	MOVEMENT
+aizvest	v	отвезти	to take away (by vehicle)	-	MOVEMENT
+atvest	v	привезти	to bring (by vehicle)	-	MOVEMENT
+aiznest	v	отнести	to carry away	-	MOVEMENT
+atnest	v	принести	to bring	-	MOVEMENT
+# ---------- COGNITION ----------
+mācēt	v	уметь	to know how to	-	COGNITION
+saprast	v	понимать	to understand	-	COGNITION
+izprast	v	постичь, понять	to comprehend	-	COGNITION
+iemācīties	v	выучить, научиться	to learn	-	COGNITION
+atcerēties	v	помнить	to remember	-	COGNITION
+aizmirst	v	забыть	to forget	-	COGNITION
+iedomāties	v	представить, вообразить	to imagine	-	COGNITION
+apsvērt	v	обдумать, взвесить	to consider	-	COGNITION
+izvērtēt	v	оценить	to evaluate	-	COGNITION
+vērtēt	v	оценивать	to assess	-	COGNITION
+secināt	v	заключить, сделать вывод	to conclude	-	COGNITION
+pierādīt	v	доказать	to prove	-	COGNITION
+pamatot	v	обосновать	to justify	-	COGNITION
+pieļaut	v	допустить	to allow, to assume	-	COGNITION
+uzskatīt	v	считать	to consider	-	COGNITION
+šķist	v	казаться	to seem	-	COGNITION
+likties	v	казаться	to seem	-	COGNITION
+nojaust	v	догадаться, предчувствовать	to sense, to suspect	-	COGNITION
+minēt	v	гадать, упоминать	to guess, to mention	-	COGNITION
+paredzēt	v	предусмотреть, предвидеть	to foresee, to provide for	-	COGNITION
+prognozēt	v	прогнозировать	to forecast	-	COGNITION
+pētīt	v	исследовать	to research	-	COGNITION
+izpētīt	v	изучить	to study thoroughly	-	COGNITION
+izdomāt	v	придумать	to think up	-	COGNITION
+atklāt	v	открыть, обнаружить	to discover, to reveal	-	COGNITION
+konstatēt	v	констатировать, установить	to establish, to ascertain	-	COGNITION
+noskaidrot	v	выяснить	to find out	-	COGNITION
+uzzināt	v	узнать	to find out	-	COGNITION
+pamanīt	v	заметить	to notice	-	COGNITION
+pievērst	v	обратить (внимание)	to turn (attention)	-	COGNITION
+koncentrēties	v	сосредоточиться	to concentrate	-	COGNITION
+mācīt	v	учить, преподавать	to teach	-	COGNITION
+studēt	v	учиться (в вузе)	to study	-	COGNITION
+trenēties	v	тренироваться	to train	-	COGNITION
+# ---------- PERCEPTION ----------
+skatīties	v	смотреть	to watch	-	PERCEPTION
+paskatīties	v	посмотреть	to have a look	-	PERCEPTION
+pamanīt	v	заметить	to notice	-	PERCEPTION
+ieraudzīt	v	увидеть	to catch sight of	-	PERCEPTION
+saskatīt	v	разглядеть	to make out	-	PERCEPTION
+klausīties	v	слушать	to listen	-	PERCEPTION
+noklausīties	v	прослушать	to listen to	-	PERCEPTION
+sadzirdēt	v	услышать	to hear	-	PERCEPTION
+izjust	v	ощутить	to feel	-	PERCEPTION
+sajust	v	почувствовать	to sense	-	PERCEPTION
+pieskarties	v	прикоснуться	to touch	-	PERCEPTION
+smaržot	v	пахнуть	to smell	-	PERCEPTION
+garšot	v	быть вкусным, пробовать	to taste	-	PERCEPTION
+izskatīties	v	выглядеть	to look (like)	-	PERCEPTION
+# ---------- DAILY / STATE / CHANGE ----------
+mosties	v	просыпаться	to wake up	-	DAILY
+celties	v	вставать	to get up	-	DAILY
+mazgāties	v	умываться	to wash oneself	-	DAILY
+ģērbties	v	одеваться	to get dressed	-	DAILY
+saģērbties	v	одеться	to dress	-	DAILY
+nomazgāt	v	вымыть	to wash	-	DAILY
+saslimt	v	заболеть	to fall ill	-	DAILY
+izveseļoties	v	выздороветь	to recover	-	DAILY
+ārstēt	v	лечить	to treat	-	DAILY
+ārstēties	v	лечиться	to be treated	-	DAILY
+sāpēt	v	болеть	to hurt	-	DAILY
+vingrot	v	заниматься гимнастикой	to exercise	-	DAILY
+sportot	v	заниматься спортом	to do sports	-	DAILY
+cept	v	печь, жарить	to bake, to fry	-	DAILY
+vārīt	v	варить	to boil, to cook	-	DAILY
+cepināt	v	жарить	to fry	-	DAILY
+griezt	v	резать	to cut	-	DAILY
+pagaršot	v	попробовать	to taste	-	DAILY
+paēst	v	поесть	to eat	-	DAILY
+iedzert	v	выпить	to have a drink	-	DAILY
+pusdienot	v	обедать	to have lunch	-	DAILY
+brokastot	v	завтракать	to have breakfast	-	DAILY
+vakariņot	v	ужинать	to have dinner	-	DAILY
+uzkopt	v	убрать	to tidy up	-	DAILY
+saslaucīt	v	подмести	to sweep up	-	DAILY
+iztīrīt	v	почистить	to clean	-	DAILY
+izmazgāt	v	вымыть, постирать	to wash out	-	DAILY
+izžāvēt	v	высушить	to dry	-	DAILY
+nolīdzināt	v	выровнять, погладить	to level, to iron	-	DAILY
+salabot	v	починить	to repair	-	DAILY
+pārbūvēt	v	перестроить	to rebuild	-	DAILY
+būvēt	v	строить	to build	-	DAILY
+krāsot	v	красить	to paint	-	DAILY
+urbt	v	сверлить	to drill	-	DAILY
+skrūvēt	v	закручивать	to screw	-	DAILY
+metināt	v	сваривать	to weld	-	DAILY
+slēgt	v	закрывать, заключать	to close, to conclude	-	DAILY
+aizslēgt	v	запереть	to lock	-	DAILY
+iemest	v	бросить	to throw in	-	DAILY
+izmest	v	выбросить	to throw away	-	DAILY
+pazaudēt	v	потерять	to lose	-	DAILY
+pielikt	v	приложить	to attach, to add	-	DAILY
+apsēsties	v	сесть	to sit down	-	DAILY
+piecelties	v	встать	to stand up	-	DAILY
+apgulties	v	лечь	to lie down	-	DAILY
+aizmigt	v	заснуть	to fall asleep	-	DAILY
+gulēt	v	спать	to sleep	-	DAILY
+sapņot	v	мечтать, видеть сны	to dream	-	DAILY
+smieties	v	смеяться	to laugh	-	DAILY
+raudāt	v	плакать	to cry	-	DAILY
+smaidīt	v	улыбаться	to smile	-	DAILY
+priecāties	v	радоваться	to rejoice	-	DAILY
+uztraukties	v	волноваться	to worry	-	DAILY
+baidīties	v	бояться	to be afraid	-	DAILY
+dusmoties	v	злиться	to be angry	-	DAILY
+mīlēt	v	любить	to love	-	DAILY
+patikt	v	нравиться	to like	-	DAILY
+nepatikt	v	не нравиться	to dislike	-	DAILY
+vēlēties	v	желать, хотеть	to wish	-	DAILY
+cerēt	v	надеяться	to hope	-	DAILY
+baudīt	v	наслаждаться	to enjoy	-	DAILY
+pietrūkt	v	не хватить	to lack, to run short	-	STATE
+trūkt	v	не хватать	to be missing	-	STATE
+atrasties	v	находиться	to be located	-	STATE
+palikt	v	остаться	to stay	-	STATE
+pastāvēt	v	существовать	to exist	-	STATE
+saturēt	v	содержать	to contain	-	STATE
+sastāvēt	v	состоять	to consist	-	STATE
+ietvert	v	включать	to include	-	STATE
+attiekties	v	относиться	to concern	-	STATE
+piederēt	v	принадлежать	to belong	-	STATE
+atbilst	v	соответствовать	to correspond	-	STATE
+vajadzēt	v	быть нужным, нужно	to need	-	STATE
+derēt	v	годиться, подходить	to be suitable	-	STATE
+noderēt	v	пригодиться	to come in handy	-	STATE
+izdoties	v	удаться	to succeed	-	STATE
+neizdoties	v	не удаться	to fail	-	STATE
+izrādīties	v	оказаться	to turn out	-	STATE
+kļūt	v	стать	to become	-	CHANGE
+mainīties	v	меняться	to change	-	CHANGE
+palielināties	v	увеличиться	to increase	-	CHANGE
+samazināties	v	уменьшиться	to decrease	-	CHANGE
+pieaugt	v	вырасти	to grow	-	CHANGE
+augt	v	расти	to grow	-	CHANGE
+sākties	v	начаться	to begin	-	CHANGE
+beigties	v	закончиться	to end	-	CHANGE
+notikt	v	произойти	to happen	-	CHANGE
+rasties	v	возникнуть	to arise	-	CHANGE
+pazust	v	исчезнуть	to disappear	-	CHANGE
+parādīties	v	появиться	to appear	-	CHANGE
+saglabāties	v	сохраниться	to be preserved	-	CHANGE
+sabojāt	v	испортить	to spoil	-	CHANGE
+salūzt	v	сломаться	to break down	-	CHANGE
+nolūzt	v	сломаться, отломаться	to break off	-	CHANGE
+bojāt	v	портить	to damage	-	CHANGE
+sagraut	v	разрушить	to destroy	-	CHANGE
+atjaunoties	v	восстановиться	to be restored	-	CHANGE
+izbeigt	v	прекратить, закончить	to end, to terminate	-	CHANGE

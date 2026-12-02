@@ -1,4 +1,4 @@
-﻿; Inno Setup 6:  ISCC.exe /DAppVersion=2.7.2 packaging\installer.iss   (сначала собери dist\LatviesuTrenins через PyInstaller)
+﻿; Inno Setup 6:  ISCC.exe /DAppVersion=2.8.0 packaging\installer.iss   (сначала собери dist\LatviesuTrenins через PyInstaller)
 #ifndef AppVersion
   #define AppVersion "0.0.0"
 #endif

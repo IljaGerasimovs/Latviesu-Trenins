@@ -1,0 +1,210 @@
+# 2.8 extension, part A: shop, logistics, customs, finance, product data, technical goods. Format as in vocab_src.tsv.
+# ---------- SHOP ----------
+grozs	n	корзина	basket	GOODS	shop
+kase	n	касса	checkout, till	PLACE	shop
+kasieris	n	кассир	cashier	PERSON	shop
+plaukts	n	полка	shelf	PART	shop
+vitrīna	n	витрина	display case, shop window	PART	shop
+ražojums	n	изделие, продукция	product, item	GOODS	shop
+sortiments	n	ассортимент	range of goods	ABSTRACT	shop
+kupons	n	купон	coupon	DOCUMENT	shop
+dāvana	n	подарок	gift	GOODS	shop
+patērētājs	n	потребитель	consumer	PERSON	shop
+iepirkšanās	n	покупки, шопинг	shopping	ACTIVITY	shop
+iepirkums	n	закупка	purchase, procurement	ACTIVITY	shop
+etiķete	n	этикетка	label	PART	shop
+artikuls	n	артикул	article number, SKU	DATA	shop
+atlikums	n	остаток	remainder, balance	MEASURE	shop
+pakalpojums	n	услуга	service	ABSTRACT	shop
+garantija	n	гарантия	guarantee	DOCUMENT	shop
+tirdzniecība	n	торговля	trade	PROCESS	shop
+tirgotava	n	торговая точка	shop, outlet	BUILDING	shop
+veikaliņš	n	магазинчик	small shop	BUILDING	shop
+piedāvājums	n	предложение	offer	MESSAGE	shop
+pārdevēja	n	продавщица	saleswoman	PERSON	shop
+pircēja	n	покупательница	female buyer	PERSON	shop
+vairumtirdzniecība	n	оптовая торговля	wholesale	PROCESS	shop
+mazumtirdzniecība	n	розничная торговля	retail	PROCESS	shop
+vairumtirgotājs	n	оптовик	wholesaler	PERSON	shop
+izpārdošana	n	распродажа	sale, clearance	EVENT	shop
+apmaiņa	n	обмен	exchange	PROCESS	shop
+atgriezums	n	возврат (товара)	return (of goods)	PROCESS	shop
+trūkums	n	недостаток, нехватка	shortage, lack	ABSTRACT	shop
+pārpalikums	n	излишек	surplus	ABSTRACT	shop
+izpārdots	a	распродан	sold out	STATE	shop
+pieprasīts	a	востребованный	in demand	EVALUATION	shop
+# ---------- LOGISTICS ----------
+izsekošana	n	отслеживание	tracking	PROCESS	logistics
+pārvadātājs	n	перевозчик	carrier	PERSON	logistics
+ekspeditors	n	экспедитор	freight forwarder	PERSON	logistics
+transports	n	транспорт	transport	VEHICLE	logistics
+krava	n	груз	cargo	GOODS	logistics
+konteiners	n	контейнер	container	GOODS	logistics
+palete	n	паллета	pallet	GOODS	logistics
+iepakošana	n	упаковка (процесс)	packing	PROCESS	logistics
+marķējums	n	маркировка	marking	DATA	logistics
+tilpums	n	объём	volume	MEASURE	logistics
+kravnesība	n	грузоподъёмность	load capacity	MEASURE	logistics
+adresāts	n	адресат, получатель	addressee	PERSON	logistics
+nosūtītājs	n	отправитель	sender	PERSON	logistics
+saņēmējs	n	получатель	recipient	PERSON	logistics
+pasts	n	почта	post, mail	ORGANIZATION	logistics
+pārvadājums	n	перевозка	transportation	PROCESS	logistics
+loģistika	n	логистика	logistics	ABSTRACT	logistics
+inventarizācija	n	инвентаризация	stocktaking	PROCESS	logistics
+svītrkods	n	штрихкод	barcode	DATA	logistics
+piekabe	n	прицеп	trailer	VEHICLE	logistics
+rampa	n	рампа	loading ramp	PLACE	logistics
+iekraušana	n	погрузка	loading	PROCESS	logistics
+izkraušana	n	разгрузка	unloading	PROCESS	logistics
+uzglabāšana	n	хранение	storage	PROCESS	logistics
+rezerve	n	запас, резерв	reserve, spare	MEASURE	logistics
+kavējums	n	задержка	delay	EVENT	logistics
+bojājums	n	повреждение	damage	EVENT	logistics
+sūtītājs	n	отправитель	sender	PERSON	logistics
+pasūtītājs	n	заказчик	customer, orderer	PERSON	logistics
+maršruts	n	маршрут	route	ABSTRACT	logistics
+attālums	n	расстояние	distance	MEASURE	logistics
+ceļazīme	n	путевой лист	waybill	DOCUMENT	logistics
+kuģis	n	корабль, судно	ship	VEHICLE	logistics
+reiss	n	рейс	trip, run	EVENT	logistics
+degviela	n	топливо	fuel	MATERIAL	logistics
+riepa	n	шина	tyre	PART	logistics
+# ---------- CUSTOMS ----------
+muita	n	таможня	customs	ORGANIZATION	logistics
+muitnieks	n	таможенник	customs officer	PERSON	logistics
+deklarācija	n	декларация	declaration	DOCUMENT	logistics
+deklarants	n	декларант	declarant	PERSON	logistics
+imports	n	импорт	import	PROCESS	logistics
+eksports	n	экспорт	export	PROCESS	logistics
+importētājs	n	импортёр	importer	PERSON	logistics
+eksportētājs	n	экспортёр	exporter	PERSON	logistics
+tarifs	n	тариф	tariff	MONEY	logistics
+nodeva	n	пошлина	duty	MONEY	logistics
+akcīze	n	акциз	excise duty	MONEY	logistics
+licence	n	лицензия	licence	DOCUMENT	work
+atļauja	n	разрешение	permit	DOCUMENT	work
+izcelsme	n	происхождение	origin	ABSTRACT	logistics
+inspekcija	n	инспекция	inspection	ORGANIZATION	work
+tranzīts	n	транзит	transit	PROCESS	logistics
+karantīna	n	карантин	quarantine	STATE	health
+kontrabanda	n	контрабанда	smuggling	ACTIVITY	logistics
+nomenklatūra	n	номенклатура	nomenclature	DATA	logistics
+klasifikators	n	классификатор	classifier	DATA	logistics
+klasifikācija	n	классификация	classification	PROCESS	logistics
+pārbaudījums	n	проверка, испытание	test, trial	EVENT	work
+lūgums	n	просьба	request	MESSAGE	work
+paraugs	n	образец	sample	GOODS	logistics
+atbilstība	n	соответствие	conformity	ABSTRACT	work
+norādījums	n	указание	instruction	MESSAGE	work
+priekšraksts	n	предписание	regulation	DOCUMENT	work
+likums	n	закон	law	DOCUMENT	work
+regula	n	регламент	regulation	DOCUMENT	work
+direktīva	n	директива	directive	DOCUMENT	work
+pants	n	статья (закона)	article, clause	PART	work
+sankcija	n	санкция	sanction	EVENT	work
+# ---------- FINANCE ----------
+faktūrrēķins	n	счёт-фактура	invoice	DOCUMENT	finance
+kvīts	n	квитанция	receipt	DOCUMENT	finance
+pārskaitījums	n	перевод (денег)	bank transfer	PAYMENT	finance
+kredīts	n	кредит	loan, credit	MONEY	finance
+procents	n	процент	percent	MEASURE	finance
+aizdevums	n	заём	loan	MONEY	finance
+kapitāls	n	капитал	capital	MONEY	finance
+ienākums	n	доход	income	MONEY	finance
+izdevums	n	расход	expense	MONEY	finance
+ieņēmums	n	выручка, поступление	revenue	MONEY	finance
+vērtība	n	ценность, стоимость	value	MEASURE	finance
+vērtējums	n	оценка	assessment	ABSTRACT	general
+atlīdzība	n	вознаграждение	compensation	MONEY	finance
+kompensācija	n	компенсация	compensation	MONEY	finance
+sods	n	штраф, наказание	fine, penalty	MONEY	finance
+maksātājs	n	плательщик	payer	PERSON	finance
+kreditors	n	кредитор	creditor	PERSON	finance
+debitors	n	дебитор	debtor	PERSON	finance
+grāmatvedība	n	бухгалтерия	accounting	ABSTRACT	finance
+revīzija	n	ревизия, аудит	audit	PROCESS	finance
+revidents	n	аудитор	auditor	PERSON	finance
+aprēķins	n	расчёт	calculation	PROCESS	finance
+ieguldījums	n	вложение, вклад	investment, contribution	MONEY	finance
+investīcija	n	инвестиция	investment	MONEY	finance
+investors	n	инвестор	investor	PERSON	finance
+akcionārs	n	акционер	shareholder	PERSON	finance
+dividende	n	дивиденд	dividend	MONEY	finance
+valūta	n	валюта	currency	MONEY	finance
+kurss	n	курс	exchange rate	MEASURE	finance
+darījums	n	сделка	transaction, deal	EVENT	finance
+nauda	n	деньги	money	MONEY	finance
+bankomāts	n	банкомат	ATM	DEVICE	finance
+norēķins	n	расчёт, оплата	settlement	PAYMENT	finance
+priekšapmaksa	n	предоплата	prepayment	PAYMENT	finance
+pēcapmaksa	n	оплата после получения	payment on delivery	PAYMENT	finance
+nokavējums	n	просрочка	late payment, delay	EVENT	finance
+iemaksa	n	взнос	deposit, instalment	PAYMENT	finance
+izmaksa	n	выплата	payout	PAYMENT	finance
+bilance	n	баланс	balance sheet	DOCUMENT	finance
+pārskats	n	отчёт, обзор	report	DOCUMENT	finance
+uzskaite	n	учёт	bookkeeping, records	PROCESS	finance
+kase	n	касса	cash desk	PLACE	finance
+depozīts	n	депозит, залог	deposit	MONEY	finance
+galvojums	n	поручительство	guarantee, surety	DOCUMENT	finance
+nodrošinājums	n	обеспечение	security, provision	ABSTRACT	finance
+apdrošināšana	n	страхование	insurance	ABSTRACT	finance
+polise	n	полис	insurance policy	DOCUMENT	finance
+# ---------- TECHNICAL GOODS / PRODUCT DATA ----------
+vārsts	n	клапан	valve	PART	tech
+flanša	n	фланец	flange	PART	tech
+skrūve	n	винт, шуруп	screw	PART	tech
+uzgrieznis	n	гайка	nut	PART	tech
+blīve	n	прокладка	gasket	PART	tech
+stiprinājums	n	крепление	fastening	PART	tech
+rāmis	n	рама	frame	PART	tech
+režģis	n	решётка	grille	PART	tech
+siltummainis	n	теплообменник	heat exchanger	DEVICE	tech
+rekuperators	n	рекуператор	heat recovery unit	DEVICE	tech
+krāsns	n	печь	stove	DEVICE	tech
+kamīns	n	камин	fireplace	DEVICE	tech
+katls	n	котёл	boiler	DEVICE	tech
+radiators	n	радиатор	radiator	DEVICE	tech
+apkure	n	отопление	heating	PROCESS	tech
+ventilācija	n	вентиляция	ventilation	PROCESS	tech
+vads	n	провод	wire	PART	tech
+slēdzis	n	выключатель	switch	DEVICE	tech
+drošinātājs	n	предохранитель	fuse	PART	tech
+spriegums	n	напряжение	voltage	MEASURE	tech
+jauda	n	мощность	power	MEASURE	tech
+strāva	n	ток, течение	current	MEASURE	tech
+ātrums	n	скорость	speed	MEASURE	tech
+temperatūra	n	температура	temperature	MEASURE	tech
+spiediens	n	давление	pressure	MEASURE	tech
+plūsma	n	поток	flow	MEASURE	tech
+troksnis	n	шум	noise	ABSTRACT	tech
+biezums	n	толщина	thickness	MEASURE	tech
+diametrs	n	диаметр	diameter	MEASURE	tech
+dziļums	n	глубина	depth	MEASURE	tech
+laukums	n	площадь	area	MEASURE	tech
+mitrums	n	влажность	humidity	MEASURE	tech
+siltumizolācija	n	теплоизоляция	thermal insulation	MATERIAL	tech
+skrūvgriezis	n	отвёртка	screwdriver	DEVICE	tech
+āmurs	n	молоток	hammer	DEVICE	tech
+urbis	n	дрель, сверло	drill	DEVICE	tech
+zāģis	n	пила	saw	DEVICE	tech
+stikls	n	стекло	glass	MATERIAL	tech
+plastmasa	n	пластмасса	plastic	MATERIAL	tech
+koks	n	дерево	wood, tree	MATERIAL	tech
+betons	n	бетон	concrete	MATERIAL	tech
+ķieģelis	n	кирпич	brick	MATERIAL	tech
+krāsa	n	краска, цвет	paint, colour	MATERIAL	tech
+līme	n	клей	glue	MATERIAL	tech
+eļļa	n	масло (техническое)	oil	MATERIAL	tech
+gāze	n	газ	gas	MATERIAL	tech
+atribūts	n	атрибут	attribute	DATA	it
+parametrs	n	параметр	parameter	DATA	it
+raksturlielums	n	характеристика	characteristic	DATA	tech
+tehnika	n	техника	equipment, technology	DEVICE	tech
+aprīkojums	n	оборудование	equipment	DEVICE	tech
+komponents	n	компонент	component	PART	tech
+mezgls	n	узел	assembly, knot	PART	tech
+mehānisms	n	механизм	mechanism	DEVICE	tech
+motors	n	двигатель	motor	DEVICE	tech
+sūknis	n	насос	pump	DEVICE	tech

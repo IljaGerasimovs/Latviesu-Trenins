@@ -1,4 +1,4 @@
-built: 343 nouns, 63 adjectives, 140 verbs; source rows 548, already present 0
+built: 1061 nouns, 228 adjectives, 518 verbs; source rows 2493, already present 586
 SKIPPED  vecāks             no Tezaurs paradigm | not found
 NOTE     lietotājs          forms from plain lemma lookup (no Tezaurs paradigm)
 NOTE     ēka                forms from plain lemma lookup (no Tezaurs paradigm)
@@ -50,5 +50,214 @@ NOTE     skaists            forms from plain lemma lookup (no Tezaurs paradigm)
 NOTE     interesants        forms from plain lemma lookup (no Tezaurs paradigm)
 NOTE     privāts            forms from plain lemma lookup (no Tezaurs paradigm)
 NOTE     digitāls           forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  iepirkšanās        no Tezaurs paradigm | not found
+SKIPPED  veikaliņš          no Tezaurs paradigm | not found
+NOTE     pārdevēja          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     pircēja            forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  izpārdots          no Tezaurs paradigm | not found
+SKIPPED  pieprasīts         no Tezaurs paradigm | not found
+NOTE     izsekošana         forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     pārvadātājs        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     iepakošana         forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     nosūtītājs         forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     svītrkods          forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  iekraušana         no Tezaurs paradigm | not found
+SKIPPED  izkraušana         no Tezaurs paradigm | not found
+NOTE     uzglabāšana        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     sūtītājs           forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  deklarants         no Tezaurs paradigm | not found
+NOTE     importētājs        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     eksportētājs       forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     faktūrrēķins       forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     maksātājs          forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  investors          no Tezaurs paradigm | not found
+SKIPPED  bankomāts          no Tezaurs paradigm | not found
+NOTE     priekšapmaksa      forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     pēcapmaksa         forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  flanša             no Tezaurs paradigm | not found
+NOTE     aprīkojums         forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     pārlūkprogramma    forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     meklētājprogramma  forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     meklēšana          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     atslēgvārds        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     domēns             forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     programmatūra      forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     operētājsistēma    forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  lietotājvārds      no Tezaurs paradigm | not found
+NOTE     opcija             forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  cilne              no Tezaurs paradigm | not found
+SKIPPED  planšetdators      no Tezaurs paradigm | not found
+SKIPPED  lādētājs           no Tezaurs paradigm | not found
+NOTE     zibatmiņa          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     kārtošana          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     izklājlapa         forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  skripts            no Tezaurs paradigm | not found
+SKIPPED  makro              no Tezaurs paradigm | not found
+NOTE     pārsūtīšana        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     instalēšana        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     dublēšana          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     šifrēšana          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     piekļuve           forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     izstrādātājs       forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     reklāmkarogs       forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     lejupielāde        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     augšupielāde       forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  atslēgšana         no Tezaurs paradigm | not found
+SKIPPED  ieslēgšana         no Tezaurs paradigm | not found
+SKIPPED  izslēgšana         no Tezaurs paradigm | not found
+NOTE     atkārtošana        forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  pieteikšanās       no Tezaurs paradigm | singular paradigm incomplete or ambiguous ['pieteikšanās', 'pieteikšanās', None, 'pieteikšanos', None, None]
+SKIPPED  padotais           no Tezaurs paradigm | not found
+SKIPPED  vienošanās         singular paradigm incomplete or ambiguous ['vienošanās', 'vienošanās', None, 'vienošanos', None, None] | singular paradigm incomplete or ambiguous ['vienošanās', 'vienošanās', None, 'vienošanos', None, None]
+NOTE     atlaišana          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     sekretāre          forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  tikšanās           no Tezaurs paradigm | singular paradigm incomplete or ambiguous ['tikšanās', 'tikšanās', None, 'tikšanos', None, None]
+SKIPPED  printēšana         no Tezaurs paradigm | not found
+NOTE     skeneris           forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     kontaktpersona     forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  griesti            no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  kāpnes             no Tezaurs paradigm | plural-only noun (skipped)
+NOTE     aizkars            forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     tīrīšana           forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     mazgāšana          forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  ziepes             no Tezaurs paradigm | not found
+NOTE     autostāvvieta      forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     rezervācija        forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  kavēšanās          singular paradigm incomplete or ambiguous ['kavēšanās', 'kavēšanās', None, 'kavēšanos', None, None] | singular paradigm incomplete or ambiguous ['kavēšanās', 'kavēšanās', None, 'kavēšanos', None, None]
+NOTE     atvēršana          forms from plain lemma lookup (no Tezaurs paradigm)
+DIFF     piekraste          paradigm-mode and lemma-mode forms differ: ('sieviešu', ['piekraste', 'piekrastes', 'piekrastei', 'piekrasti', 'piekrastē', 'piekraste!'], ['piekrastes', 'piekrastu', 'piekrastēm', 'piekrastes', 'piekrastēs', 'piekrastes!'])  vs  ('sieviešu', ['piekraste', 'piekrastes', 'piekrastei', 'piekrasti', 'piekrastē', 'piekraste!'], ['piekrastes', 'piekrasšu', 'piekrastēm', 'piekrastes', 'piekrastēs', 'piekrastes!'])
+NOTE     sēne               forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     ledus              singular-only (no plural in the lexeme)
+SKIPPED  pusdienas          no Tezaurs paradigm | not found
+SKIPPED  vakariņas          no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  salāti             no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  miltī              no Tezaurs paradigm | not found
+NOTE     medus              singular-only (no plural in the lexeme)
+SKIPPED  kakao              no Tezaurs paradigm | indeclinable noun (no case/number forms), skipped
+SKIPPED  produkti           no Tezaurs paradigm | not found
+SKIPPED  svārki             no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  bikses             no Tezaurs paradigm | plural-only noun (skipped)
+NOTE     zeķe               forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  apavi              no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  brilles            no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  mati               no Tezaurs paradigm | not found
+DIFF     mute               paradigm-mode and lemma-mode forms differ: ('sieviešu', ['mute', 'mutes', 'mutei', 'muti', 'mutē', 'mute!'], ['mutes', 'mutu', 'mutēm', 'mutes', 'mutēs', 'mutes!'])  vs  ('sieviešu', ['mute', 'mutes', 'mutei', 'muti', 'mutē', 'mute!'], ['mutes', 'mušu', 'mutēm', 'mutes', 'mutēs', 'mutes!'])
+SKIPPED  krūtis             no Tezaurs paradigm | not found
+SKIPPED  sāpes              no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  saaukstēšanās      singular paradigm incomplete or ambiguous ['saaukstēšanās', 'saaukstēšanās', None, 'saaukstēšanos', None, None] | singular paradigm incomplete or ambiguous ['saaukstēšanās', 'saaukstēšanās', None, 'saaukstēšanos', None, None]
+NOTE     klepus             singular-only (no plural in the lexeme)
+SKIPPED  iesnas             no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  zāles              no Tezaurs paradigm | not found
+SKIPPED  dvīņi              no Tezaurs paradigm | not found
+SKIPPED  pieaugušais        no Tezaurs paradigm | not found
+SKIPPED  vecais             no Tezaurs paradigm | not found
+NOTE     paziņa             forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     iedzīvotājs        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     latvietis          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     latviete           forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     krieviete          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     igaunis            forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     lietuvietis        forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  dzimšanasdiena     no Tezaurs paradigm | not found
+SKIPPED  svētki             no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  kāzas              no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  bēres              no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  viesības           no Tezaurs paradigm | plural-only noun (skipped)
+NOTE     tulkošana          forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  kino               no Tezaurs paradigm | indeclinable noun (no case/number forms), skipped
+SKIPPED  radio              no Tezaurs paradigm | indeclinable noun (no case/number forms), skipped
+NOTE     emocija            forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  bailes             no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  dusmas             no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  bēdas              no Tezaurs paradigm | not found
+SKIPPED  atvainošanās       no Tezaurs paradigm | singular paradigm incomplete or ambiguous ['atvainošanās', 'atvainošanās', None, 'atvainošanos', None, None]
+SKIPPED  meli               no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  vēlēšanas          no Tezaurs paradigm | plural-only noun (skipped)
+NOTE     miers              singular-only (no plural in the lexeme)
+SKIPPED  sekas              no Tezaurs paradigm | plural-only noun (skipped)
+NOTE     vidus              singular-only (no plural in the lexeme)
+DIFF     uzdot              paradigm-mode and lemma-mode forms differ: {'present': ['uzdodu', 'uzdod', 'uzdod', 'uzdodam', 'uzdodat', 'uzdod'], 'past': ['uzdevu', 'uzdevi', 'uzdeva', 'uzdevām', 'uzdevāt', 'uzdeva'], 'future': ['uzdošu', 'uzdosi', 'uzdos', 'uzdosim', 'uzdosiet', 'uzdos']}  vs  {'present': ['uzdoju', 'uzdo', 'uzdo', 'uzdojam', 'uzdojat', 'uzdo'], 'past': ['uzdoju', 'uzdoji', 'uzdoja', 'uzdojām', 'uzdojāt', 'uzdoja'], 'future': ['uzdošu', 'uzdosi', 'uzdos', 'uzdosim', 'uzdosiet', 'uzdos']}
+NOTE     sertificēt         forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  licencēt           no Tezaurs paradigm | not found
+SKIPPED  konfigurēt         no Tezaurs paradigm | not found
+SKIPPED  atkļūdot           no Tezaurs paradigm | not found
+SKIPPED  atslēgties         no Tezaurs paradigm | not found
+SKIPPED  ielogoties         no Tezaurs paradigm | not found
+SKIPPED  izlogoties         no Tezaurs paradigm | not found
+NOTE     aizsargāt          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     atbloķēt           forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     pelnīt             forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     nopelnīt           forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     pētīt              forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     izpētīt            forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  nepatikt           no Tezaurs paradigm | not found
+SKIPPED  neizdoties         no Tezaurs paradigm | not found
+DIFF     izrādīties         paradigm-mode and lemma-mode forms differ: {'present': ['izrādos', 'izrādies', 'izrādās', 'izrādāmies', 'izrādāties', 'izrādās'], 'past': ['izrādījos', 'izrādījies', 'izrādījās', 'izrādījāmies', 'izrādījāties', 'izrādījās'], 'future': ['izrādīšos', 'izrādīsies', 'izrādīsies', 'izrādīsimies', 'izrādīsieties', 'izrādīsies']}  vs  {'present': ['izrādījos', 'izrādījies', 'izrādījas', 'izrādījamies', 'izrādījaties', 'izrādījas'], 'past': ['izrādījos', 'izrādījies', 'izrādījās', 'izrādījāmies', 'izrādījāties', 'izrādījās'], 'future': ['izrādīšos', 'izrādīsies', 'izrādīsies', 'izrādīsimies', 'izrādīsieties', 'izrādīsies']}
+SKIPPED  pieredzējis        no Tezaurs paradigm | not found
+NOTE     kompetents         forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     steidzams          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     obligāts           forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  nederīgs           no Tezaurs paradigm | not found
+NOTE     noteikts           forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     nenoteikts         forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     neiespējams        forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  trūkstošs          no Tezaurs paradigm | not found
+SKIPPED  bojāts             no Tezaurs paradigm | not found
+NOTE     nerūsējošs         forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  cinkots            no Tezaurs paradigm | not found
+NOTE     mīksts             forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  novecojis          no Tezaurs paradigm | not found
+NOTE     energoefektīvs     forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  siltumizolēts      no Tezaurs paradigm | not found
+NOTE     ugunsdrošs         forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     nepieejams         forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  neaktīvs           no Tezaurs paradigm | not found
+NOTE     bīstams            forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  atvērts            no Tezaurs paradigm | not found
+NOTE     slēgts             forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  bloķēts            no Tezaurs paradigm | not found
+SKIPPED  pārslogots         no Tezaurs paradigm | not found
+NOTE     apmierinošs        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     neapmierinošs      forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     nevajadzīgs        forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     parasts            forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     neparasts          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     neskaidrs          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     īsts               forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  noguris            no Tezaurs paradigm | not found
+SKIPPED  izsalcis           no Tezaurs paradigm | not found
+SKIPPED  izslāpis           no Tezaurs paradigm | not found
+NOTE     negaidīts          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     rūgts              forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     sniegots           forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     violets            forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  miris              no Tezaurs paradigm | not found
+SKIPPED  pieaudzis          no Tezaurs paradigm | not found
+SKIPPED  precējies          no Tezaurs paradigm | not found
+SKIPPED  neprecējies        no Tezaurs paradigm | not found
+SKIPPED  nezināms           no Tezaurs paradigm | not found
+NOTE     bagāts             forms from plain lemma lookup (no Tezaurs paradigm)
+DIFF     cepeškrāsns        paradigm-mode and lemma-mode forms differ: ('sieviešu', ['cepeškrāsns', 'cepeškrāsns', 'cepeškrāsnij', 'cepeškrāsni', 'cepeškrāsnī', 'cepeškrāsns!'], ['cepeškrāsnis', 'cepeškrāšņu', 'cepeškrāsnīm', 'cepeškrāsnis', 'cepeškrāsnīs', 'cepeškrāsnis!'])  vs  ('vīriešu', ['cepeškrāsns', 'cepeškrāsna', 'cepeškrāsnam', 'cepeškrāsnu', 'cepeškrāsnā', 'cepeškrāsn!'], ['cepeškrāsni', 'cepeškrāsnu', 'cepeškrāsniem', 'cepeškrāsnus', 'cepeškrāsnos', 'cepeškrāsni!'])
+NOTE     kaimiņiene         forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  galvassāpes        no Tezaurs paradigm | plural-only noun (skipped)
+SKIPPED  vēlēšanās          no Tezaurs paradigm | singular paradigm incomplete or ambiguous ['vēlēšanās', 'vēlēšanās', None, 'vēlēšanos', None, None]
+NOTE     lielveikals        forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  salāts             no Tezaurs paradigm | not found
+SKIPPED  čips               no Tezaurs paradigm | not found
+NOTE     glīts              forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     neglīts            forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     ciets              forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  satraukts          no Tezaurs paradigm | not found
+NOTE     pārsteigts         forms from plain lemma lookup (no Tezaurs paradigm)
+SKIPPED  vietējais          no Tezaurs paradigm | not found
+SKIPPED  pēdējais           incomplete adjective paradigm (m) | not found
+SKIPPED  nākamais           no Tezaurs paradigm | not found
+SKIPPED  iepriekšējais      no Tezaurs paradigm | not found
+SKIPPED  atkritums          no Tezaurs paradigm | not found
+NOTE     zelts              singular-only (no plural in the lexeme)
+NOTE     aktrise            forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     dziedātāja         forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     skolotāja          forms from plain lemma lookup (no Tezaurs paradigm)
+NOTE     vienīgs            forms from plain lemma lookup (no Tezaurs paradigm)
 
-LVTB corpus frequency 0 (informational): kurjers, praktikants, montieris, atgriešana, analogs, alumīnijs, dūmvads, rasējums, diagramma, izvēlne, atjauninājums, iestatījums, lejupielādēt, augšupielādēt, aizņemts, sarežģīts
+LVTB corpus frequency 0 (informational): kurjers, praktikants, montieris, atgriešana, analogs, alumīnijs, dūmvads, rasējums, diagramma, izvēlne, atjauninājums, iestatījums, lejupielādēt, augšupielādēt, aizņemts, sarežģīts, kupons, etiķete, artikuls, tirgotava, vairumtirgotājs, izpārdošana, atgriezums, ekspeditors, kravnesība, nosūtītājs, inventarizācija, svītrkods, rampa, muitnieks, nomenklatūra, klasifikators, faktūrrēķins, debitors, grāmatvedība, revidents, dividende, pēcapmaksa, depozīts, polise, vārsts, uzgrieznis, blīve, siltummainis, rekuperators, drošinātājs, siltumizolācija, skrūvgriezis, raksturlielums, pārlūkprogramma, meklētājprogramma, atslēgvārds, korektūra, opcija, ekrānuzņēmums, monitors, viedtālrunis, zibatmiņa, rokasgrāmata, datne, dublikāts, izklājlapa, sinhronizācija, automatizācija, ievade, izvade, instalēšana, dublēšana, glabātuve, šifrēšana, programmētājs, dizaineris, reklāmkarogs, lejupielāde, augšupielāde, atkārtošana, darbalaiks, kopētājs, skeneris, kontaktpersona, vizītkarte, veļasmašīna, putekļsūcējs, šampūns, ceļvedis, debesis, asinis, tablete, poliklīnika, mazdēls, krieviete, sveicināties, inspicēt, muitot, instalēt, sinhronizēt, programmēt, noklikšķināt, filtrēt, ielīmēt, atjaunināt, šifrēt, atbloķēt, iepakot, izpakot, sasaiņot, izkraut, cepināt, brokastot, nolīdzināt, skrūvēt, metināt, steidzams, noteikts, nenoteikts, manuāls, nerūsējošs, energoefektīvs, ugunsdrošs, ūdensizturīgs, nepieejams, konfidenciāls, slēgts, apmierinošs, neapmierinošs, bezvērtīgs, negaidīts, mākoņains, vējains, neizdevīgs, izlietne, lietussargs, neglīts, saldens, pārsteigts, atveseļoties

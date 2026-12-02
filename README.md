@@ -46,7 +46,7 @@ The same "Your version / Better / Why" format is used everywhere, and the progra
 - **A textbook before every topic** — the rule, tables, examples with translation, typical mistakes and a step-by-step algorithm.
 - **Hundreds of exercise variants** in most topics: fixed tasks plus a generator built from the dictionary and the rules, so tasks do not repeat. Prepositions use **typed frames** (a noun is only put into a frame where it makes sense, so you do not get "*bez lifts*") and **64 real sentences from the Latvian treebank LVTB**.
 - **Every mistake is explained**: your answer, the correct answer, *why*, the rule, how to reason, and the whole correct sentence. Explanations also appear after correct answers, so you cannot just guess.
-- **Dictionary of about 680 words** for work, e-commerce, office, IT and daily life, each with meaning (Russian/English), level and **every form** (declension, conjugation, tenses, imperative, conditional, participles). The extended part is generated from the Tēzaurs morphology and cross-checked against LVTB, not typed by hand.
+- **Dictionary of about 1,900 words**: everyday life (home, food, family, health, weather, city, feelings) plus work, e-commerce, office, IT and logistics, each with meaning (Russian/English), level and **every form** (declension, conjugation, tenses, imperative, conditional, participles). The extended part is generated from the Tēzaurs morphology and cross-checked against LVTB, not typed by hand.
 - **Spaced repetition** of your mistakes, mistake log, statistics per topic and per skill with grades A–E.
 - **"My teacher"** — offline analysis of your error patterns: knowledge map, recurring mistakes, recommendations and a 15-minute plan for today. Nothing leaves your computer.
 - **Work situations and interview practice** for the e-commerce / office context, with a ready-made prompt you can paste into any chat assistant for a free check.
@@ -131,7 +131,7 @@ python launch.py --screenshots=shots             # screenshots of the real windo
 - **18 тем в 3 этапа**: основа (падежи, согласование, предлоги, спряжение, времена, отрицание, базовый рабочий язык) → B1–B2 (*vajag* и *jā-*, модальные глаголы и условное наклонение, *lai*, сложные предложения, относительные местоимения, числительные) → B2–C1 (причастия, страдательный залог, определённые/неопределённые формы, стиль и подбор слов и др.).
 - **Учебник перед каждой темой**: правило, таблицы, примеры с переводом, типичные ошибки, алгоритм решения.
 - **Сотни вариантов заданий** и генератор из словаря и правил; в предлогах — «типизированные рамки» (без бессмыслицы вроде *bez lifts*) и **64 настоящих предложения из латышского трибанка LVTB**.
-- **Словарь примерно на 680 слов** (работа, интернет-магазин, офис, IT, быт): перевод на русский и английский, уровень и **все формы**. Расширенная часть сгенерирована морфологией Tēzaurs и сверена с LVTB.
+- **Словарь примерно на 1900 слов** (быт: дом, еда, семья, здоровье, погода, город, чувства; плюс работа, интернет-магазин, офис, IT, логистика): перевод на русский и английский, уровень и **все формы**. Расширенная часть сгенерирована морфологией Tēzaurs и сверена с LVTB.
 - **Интервальное повторение** ошибок, журнал ошибок, статистика по темам и навыкам, оценки A–E.
 - **«Мой учитель»** — офлайн-анализ твоих ошибок: карта знаний, повторяющиеся ошибки, рекомендации, план на 15 минут. Ничего не уходит с компьютера.
 - **Рабочие ситуации и собеседование** с готовым запросом, который можно вставить в любой чат для бесплатной проверки.

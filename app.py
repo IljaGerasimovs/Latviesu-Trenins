@@ -45,7 +45,7 @@ from teacher import TeacherEngine
 from services import morpho_analyze, morpho_inflect, tezaurs_word, tezaurs_examples, HttpError, fetch_letonika
 from letonika_api import last_html
 
-APP_VERSION='2.7.2'
+APP_VERSION='2.8.0'
 
 ERROR_LOG=APP_DIR/'error.log'
 _ERR_SEEN=set()
@@ -593,7 +593,7 @@ class App(QMainWindow):
         s=self.db.stats(); self.review_info.setText(_('Всего карточек ошибок: {n}\nСейчас уже пора: {due}').format(n=s['mistakes'],due=s['due']))
 
     def page_dictionary(self):
-        w=QWidget(); l=QVBoxLayout(w); l.addWidget(self.head(_('Словарь'),_('Локальная рабочая лексика + онлайн Tēzaurs. Поиск работает и по переводу.')))
+        w=QWidget(); l=QVBoxLayout(w); l.addWidget(self.head(_('Словарь'),_('Локальный словарь (~1900 слов) + онлайн Tēzaurs. Поиск работает и по переводу.')))
         top=QHBoxLayout(); self.dict_search=QLineEdit(); self.dict_search.setPlaceholderText(_('например: klientiem / uzņēmumā / документ')); self.dict_search.returnPressed.connect(self.search_dictionary); top.addWidget(self.dict_search); b=QPushButton(_('Найти')); b.clicked.connect(self.search_dictionary); top.addWidget(b); l.addLayout(top)
         buttons=QHBoxLayout();
         for txt,fn in [(_('Добавить слово'),'add_word_dialog'),(_('Импорт CSV'),'import_csv'),(_('Экспорт JSON'),'export_all')]:

@@ -1,0 +1,551 @@
+# 2.8 extension, part F: everyday life (home, food, family, feelings, weather, hobbies, city, errands). Columns: lemma, pos, ru, en, class, domain.
+# ---------- HOME / HOUSEHOLD ----------
+virtuve	n	кухня	kitchen	PLACE	daily
+vannasistaba	n	ванная комната	bathroom	PLACE	daily
+tualete	n	туалет	toilet	PLACE	daily
+viesistaba	n	гостиная	living room	PLACE	daily
+gaitenis	n	коридор, прихожая	hallway	PLACE	daily
+balkons	n	балкон	balcony	PLACE	daily
+pagalms	n	двор	yard, courtyard	PLACE	daily
+dārzs	n	сад, огород	garden	PLACE	daily
+logs	n	окно	window	PART	daily
+siena	n	стена	wall	PART	daily
+grīda	n	пол	floor	PART	daily
+jumts	n	крыша	roof	PART	daily
+galds	n	стол	table	GOODS	daily
+krēsls	n	стул	chair	GOODS	daily
+dīvāns	n	диван	sofa	GOODS	daily
+gulta	n	кровать	bed	GOODS	daily
+skapis	n	шкаф	cupboard, wardrobe	GOODS	daily
+plaukts	n	полка	shelf	GOODS	daily
+spogulis	n	зеркало	mirror	GOODS	daily
+lampa	n	лампа	lamp	GOODS	daily
+aizkars	n	штора	curtain	GOODS	daily
+paklājs	n	ковёр	carpet	GOODS	daily
+spilvens	n	подушка	pillow	GOODS	daily
+sega	n	одеяло	blanket	GOODS	daily
+dvielis	n	полотенце	towel	GOODS	daily
+šampūns	n	шампунь	shampoo	GOODS	daily
+duša	n	душ	shower	PROCESS	daily
+vanna	n	ванна	bathtub	GOODS	daily
+izlietne	n	раковина	sink	GOODS	daily
+plīts	n	плита	stove	GOODS	daily
+cepeškrāsns	n	духовка	oven	GOODS	daily
+ledusskapis	n	холодильник	fridge	GOODS	daily
+putekļsūcējs	n	пылесос	vacuum cleaner	GOODS	daily
+tējkanna	n	чайник	kettle	GOODS	daily
+televizors	n	телевизор	television	GOODS	daily
+pulkstenis	n	часы	clock, watch	GOODS	daily
+atslēga	n	ключ	key	GOODS	daily
+slēdzene	n	замок	lock	GOODS	daily
+trauks	n	посуда, сосуд	dish	GOODS	daily
+šķīvis	n	тарелка	plate	GOODS	daily
+krūze	n	кружка	mug	GOODS	daily
+glāze	n	стакан	glass	GOODS	daily
+karote	n	ложка	spoon	GOODS	daily
+dakša	n	вилка	fork	GOODS	daily
+nazis	n	нож	knife	GOODS	daily
+katls	n	кастрюля, котёл	pot	GOODS	daily
+maiss	n	мешок, пакет	bag, sack	GOODS	daily
+soma	n	сумка	bag	GOODS	daily
+mugursoma	n	рюкзак	backpack	GOODS	daily
+maks	n	кошелёк	wallet	GOODS	daily
+lietussargs	n	зонт	umbrella	GOODS	daily
+tīrīšana	n	уборка	cleaning	PROCESS	daily
+mazgāšana	n	стирка, мытьё	washing	PROCESS	daily
+remonts	n	ремонт	repair, renovation	PROCESS	daily
+īrnieks	n	арендатор, жилец	tenant	PERSON	daily
+saimnieks	n	хозяин	owner, host	PERSON	daily
+kaimiņš	n	сосед	neighbour	PERSON	daily
+īre	n	аренда (жилья)	rent (of housing)	MONEY	daily
+dzīvoklis	n	квартира	flat, apartment	BUILDING	daily
+# ---------- FOOD ----------
+maize	n	хлеб	bread	FOOD	daily
+sviests	n	масло сливочное	butter	FOOD	daily
+siers	n	сыр	cheese	FOOD	daily
+piens	n	молоко	milk	FOOD	daily
+biezpiens	n	творог	curd cheese	FOOD	daily
+krējums	n	сметана	sour cream	FOOD	daily
+jogurts	n	йогурт	yoghurt	FOOD	daily
+ola	n	яйцо	egg	FOOD	daily
+gaļa	n	мясо	meat	FOOD	daily
+vista	n	курица	chicken	FOOD	daily
+cūkgaļa	n	свинина	pork	FOOD	daily
+desa	n	колбаса	sausage	FOOD	daily
+zivs	n	рыба	fish	FOOD	daily
+reņģe	n	салака, сельдь	herring	FOOD	daily
+lasis	n	лосось	salmon	FOOD	daily
+cukurs	n	сахар	sugar	FOOD	daily
+sāls	n	соль	salt	FOOD	daily
+eļļa	n	масло растительное	oil	FOOD	daily
+mērce	n	соус	sauce	FOOD	daily
+zupa	n	суп	soup	FOOD	daily
+kartupelis	n	картофель	potato	FOOD	daily
+burkāns	n	морковь	carrot	FOOD	daily
+sīpols	n	лук	onion	FOOD	daily
+ķiploks	n	чеснок	garlic	FOOD	daily
+tomāts	n	помидор	tomato	FOOD	daily
+gurķis	n	огурец	cucumber	FOOD	daily
+kāposts	n	капуста	cabbage	FOOD	daily
+biete	n	свёкла	beetroot	FOOD	daily
+dārzenis	n	овощ	vegetable	FOOD	daily
+auglis	n	фрукт	fruit	FOOD	daily
+ābols	n	яблоко	apple	FOOD	daily
+banāns	n	банан	banana	FOOD	daily
+apelsīns	n	апельсин	orange	FOOD	daily
+citrons	n	лимон	lemon	FOOD	daily
+zemene	n	клубника	strawberry	FOOD	daily
+mellene	n	черника	blueberry	FOOD	daily
+sēne	n	гриб	mushroom	FOOD	daily
+rieksts	n	орех	nut	FOOD	daily
+medus	n	мёд	honey	FOOD	daily
+ievārījums	n	варенье	jam	FOOD	daily
+šokolāde	n	шоколад	chocolate	FOOD	daily
+konfekte	n	конфета	sweet, candy	FOOD	daily
+kūka	n	торт, пирог	cake	FOOD	daily
+saldējums	n	мороженое	ice cream	FOOD	daily
+našķis	n	лакомство, перекус	snack	FOOD	daily
+sviestmaize	n	бутерброд	sandwich	FOOD	daily
+kafija	n	кофе	coffee	DRINK	daily
+tēja	n	чай	tea	DRINK	daily
+ūdens	n	вода	water	DRINK	daily
+sula	n	сок	juice	DRINK	daily
+alus	n	пиво	beer	DRINK	daily
+vīns	n	вино	wine	DRINK	daily
+limonāde	n	лимонад	lemonade	DRINK	daily
+# ---------- FAMILY / PEOPLE ----------
+brālis	n	брат	brother	FAMILY	people
+vecmāmiņa	n	бабушка	grandmother	FAMILY	people
+vectēvs	n	дедушка	grandfather	FAMILY	people
+mazbērns	n	внук	grandchild	FAMILY	people
+tante	n	тётя	aunt	FAMILY	people
+onkulis	n	дядя	uncle	FAMILY	people
+brālēns	n	двоюродный брат	cousin	FAMILY	people
+vīrs	n	муж	husband	FAMILY	people
+sieva	n	жена	wife	FAMILY	people
+bērns	n	ребёнок	child	FAMILY	people
+mazulis	n	малыш	baby	FAMILY	people
+puika	n	мальчик	boy	PERSON	people
+meitene	n	девочка	girl	PERSON	people
+vīrietis	n	мужчина	man	PERSON	people
+sieviete	n	женщина	woman	PERSON	people
+cilvēks	n	человек	person	PERSON	people
+pusaudzis	n	подросток	teenager	PERSON	people
+pensionārs	n	пенсионер	pensioner	PERSON	people
+draudzene	n	подруга	girlfriend (friend)	PERSON	people
+puisis	n	парень	guy, boyfriend	PERSON	people
+viesis	n	гость	guest	PERSON	people
+svešinieks	n	незнакомец	stranger	PERSON	people
+kaimiņiene	n	соседка	neighbour (f.)	PERSON	people
+# ---------- BODY / HEALTH ----------
+galva	n	голова	head	BODY	health
+seja	n	лицо	face	BODY	health
+acs	n	глаз	eye	BODY	health
+auss	n	ухо	ear	BODY	health
+deguns	n	нос	nose	BODY	health
+mute	n	рот	mouth	BODY	health
+zobs	n	зуб	tooth	BODY	health
+mati	n	волосы	hair	BODY	health
+kakls	n	шея	neck	BODY	health
+plecs	n	плечо	shoulder	BODY	health
+roka	n	рука	hand, arm	BODY	health
+pirksts	n	палец	finger	BODY	health
+mugura	n	спина	back	BODY	health
+vēders	n	живот	stomach, belly	BODY	health
+kāja	n	нога	leg, foot	BODY	health
+celis	n	колено	knee	BODY	health
+sirds	n	сердце	heart	BODY	health
+āda	n	кожа	skin	BODY	health
+slimība	n	болезнь	illness	STATE	health
+klepus	n	кашель	cough	STATE	health
+drudzis	n	жар, температура	fever	STATE	health
+galvassāpes	n	головная боль	headache	STATE	health
+tablete	n	таблетка	pill	GOODS	health
+zāles	n	лекарство	medicine	GOODS	health
+recepte	n	рецепт	prescription, recipe	DOCUMENT	health
+slimnīca	n	больница	hospital	BUILDING	health
+aptieka	n	аптека	pharmacy	BUILDING	health
+poliklīnika	n	поликлиника	clinic	BUILDING	health
+zobārsts	n	стоматолог	dentist	PERSON	health
+medmāsa	n	медсестра	nurse	PERSON	health
+pacients	n	пациент	patient	PERSON	health
+miegs	n	сон	sleep	STATE	health
+nogurums	n	усталость	tiredness	STATE	health
+veselība	n	здоровье	health	STATE	health
+# ---------- FEELINGS / ABSTRACT DAILY ----------
+prieks	n	радость	joy, pleasure	STATE	people
+mīlestība	n	любовь	love	STATE	people
+draudzība	n	дружба	friendship	STATE	people
+laime	n	счастье	happiness	STATE	people
+cerība	n	надежда	hope	STATE	people
+sapnis	n	сон, мечта	dream	ABSTRACT	people
+doma	n	мысль	thought	ABSTRACT	people
+ideja	n	идея	idea	ABSTRACT	people
+atmiņa	n	память, воспоминание	memory	ABSTRACT	people
+noskaņojums	n	настроение	mood	STATE	people
+vēlēšanās	n	желание	wish	ABSTRACT	people
+nepieciešamība	n	необходимость	need	ABSTRACT	general
+iespēja	n	возможность	possibility, chance	ABSTRACT	general
+nauda	n	деньги	money	MONEY	daily
+laime	n	счастье	happiness	STATE	people
+dzīve	n	жизнь	life	ABSTRACT	people
+vārds	n	имя, слово	name, word	ABSTRACT	people
+valoda	n	язык	language	ABSTRACT	people
+patiesība	n	правда	truth	ABSTRACT	people
+brīvība	n	свобода	freedom	ABSTRACT	people
+# ---------- TIME ----------
+rīts	n	утро	morning	TIME	daily
+diena	n	день	day	TIME	daily
+vakars	n	вечер	evening	TIME	daily
+nakts	n	ночь	night	TIME	daily
+nedēļa	n	неделя	week	TIME	daily
+mēnesis	n	месяц	month	TIME	daily
+gads	n	год	year	TIME	daily
+sezona	n	сезон	season	TIME	daily
+pavasaris	n	весна	spring	TIME	nature
+vasara	n	лето	summer	TIME	nature
+rudens	n	осень	autumn	TIME	nature
+ziema	n	зима	winter	TIME	nature
+brīvdiena	n	выходной	day off	TIME	daily
+atvaļinājums	n	отпуск	holiday, leave	TIME	daily
+ballīte	n	вечеринка	party	EVENT	daily
+# ---------- WEATHER / NATURE ----------
+laiks	n	погода, время	weather, time	NATURE	nature
+saule	n	солнце	sun	NATURE	nature
+mēness	n	луна	moon	NATURE	nature
+zvaigzne	n	звезда	star	NATURE	nature
+mākonis	n	облако	cloud	NATURE	nature
+lietus	n	дождь	rain	NATURE	nature
+sniegs	n	снег	snow	NATURE	nature
+vējš	n	ветер	wind	NATURE	nature
+migla	n	туман	fog	NATURE	nature
+pērkons	n	гром	thunder	NATURE	nature
+vētra	n	буря, шторм	storm	NATURE	nature
+ledus	n	лёд	ice	NATURE	nature
+sals	n	мороз	frost	NATURE	nature
+karstums	n	жара	heat	NATURE	nature
+temperatūra	n	температура	temperature	MEASURE	nature
+jūra	n	море	sea	NATURE	nature
+ezers	n	озеро	lake	NATURE	nature
+upe	n	река	river	NATURE	nature
+pludmale	n	пляж	beach	PLACE	nature
+mežs	n	лес	forest	NATURE	nature
+parks	n	парк	park	PLACE	nature
+pļava	n	луг	meadow	NATURE	nature
+kalns	n	гора, холм	mountain, hill	NATURE	nature
+akmens	n	камень	stone	NATURE	nature
+zāle	n	трава	grass	NATURE	nature
+koks	n	дерево	tree	NATURE	nature
+puķe	n	цветок	flower	NATURE	nature
+lapa	n	лист	leaf	NATURE	nature
+suns	n	собака	dog	ANIMAL	nature
+kaķis	n	кошка (кот)	cat	ANIMAL	nature
+zirgs	n	лошадь	horse	ANIMAL	nature
+govs	n	корова	cow	ANIMAL	nature
+putns	n	птица	bird	ANIMAL	nature
+zivtiņa	n	рыбка	little fish	ANIMAL	nature
+pele	n	мышь	mouse	ANIMAL	nature
+# ---------- CITY / ERRANDS ----------
+laukums	n	площадь	square	PLACE	daily
+tilts	n	мост	bridge	PLACE	daily
+krustojums	n	перекрёсток	crossroads	PLACE	daily
+ceļš	n	дорога, путь	road, way	PLACE	daily
+luksofors	n	светофор	traffic light	GOODS	daily
+pietura	n	остановка	stop (bus)	PLACE	daily
+stacija	n	станция, вокзал	station	PLACE	daily
+lidosta	n	аэропорт	airport	PLACE	daily
+autobuss	n	автобус	bus	VEHICLE	daily
+tramvajs	n	трамвай	tram	VEHICLE	daily
+trolejbuss	n	троллейбус	trolleybus	VEHICLE	daily
+vilciens	n	поезд	train	VEHICLE	daily
+taksometrs	n	такси	taxi	VEHICLE	daily
+velosipēds	n	велосипед	bicycle	VEHICLE	daily
+motocikls	n	мотоцикл	motorcycle	VEHICLE	daily
+automašīna	n	автомобиль	car	VEHICLE	daily
+bērnudārzs	n	детский сад	kindergarten	BUILDING	daily
+skola	n	школа	school	BUILDING	daily
+universitāte	n	университет	university	BUILDING	daily
+bibliotēka	n	библиотека	library	BUILDING	daily
+baznīca	n	церковь	church	BUILDING	daily
+muzejs	n	музей	museum	BUILDING	daily
+teātris	n	театр	theatre	BUILDING	daily
+kino	n	кино	cinema	BUILDING	daily
+restorāns	n	ресторан	restaurant	BUILDING	daily
+kafejnīca	n	кафе	cafe	BUILDING	daily
+bārs	n	бар	bar	BUILDING	daily
+viesnīca	n	гостиница	hotel	BUILDING	travel
+pasts	n	почта	post office	BUILDING	daily
+frizētava	n	парикмахерская	hairdresser's	BUILDING	daily
+tirgus	n	рынок	market	PLACE	daily
+lielveikals	n	супермаркет	supermarket	BUILDING	shop
+maiznīca	n	пекарня	bakery	BUILDING	shop
+rinda	n	очередь, ряд	queue, row	ABSTRACT	daily
+čeks	n	чек	receipt	DOCUMENT	shop
+atlaide	n	скидка	discount	MONEY	shop
+cena	n	цена	price	MONEY	shop
+maiņa	n	смена, обмен	change, shift	PROCESS	daily
+sīknauda	n	мелочь (монеты)	small change	MONEY	daily
+# ---------- LEISURE / EDUCATION / CULTURE ----------
+grāmata	n	книга	book	GOODS	daily
+avīze	n	газета	newspaper	GOODS	daily
+žurnāls	n	журнал	magazine	GOODS	daily
+filma	n	фильм	film	EVENT	daily
+mūzika	n	музыка	music	ABSTRACT	daily
+dziesma	n	песня	song	ABSTRACT	daily
+spēle	n	игра	game	ACTIVITY	daily
+sports	n	спорт	sport	ACTIVITY	daily
+futbols	n	футбол	football	ACTIVITY	daily
+basketbols	n	баскетбол	basketball	ACTIVITY	daily
+peldēšana	n	плавание	swimming	ACTIVITY	daily
+skriešana	n	бег	running	ACTIVITY	daily
+pastaiga	n	прогулка	walk	ACTIVITY	daily
+ceļojums	n	путешествие	journey, trip	EVENT	travel
+brauciens	n	поездка	trip, ride	EVENT	travel
+hobijs	n	хобби	hobby	ACTIVITY	daily
+stunda	n	урок, час	lesson, hour	TIME	daily
+eksāmens	n	экзамен	exam	EVENT	daily
+uzdevums	n	задание	task, exercise	ABSTRACT	daily
+jautājums	n	вопрос	question	MESSAGE	daily
+atbilde	n	ответ	answer	MESSAGE	daily
+piezīme	n	заметка	note	MESSAGE	daily
+vēstule	n	письмо	letter	MESSAGE	daily
+dāvana	n	подарок	gift	GOODS	daily
+# ---------- CLOTHES ----------
+jaka	n	куртка, жакет	jacket	CLOTHES	daily
+mētelis	n	пальто	coat	CLOTHES	daily
+krekls	n	рубашка	shirt	CLOTHES	daily
+svārki	n	юбка	skirt	CLOTHES	daily
+kleita	n	платье	dress	CLOTHES	daily
+džemperis	n	свитер	sweater	CLOTHES	daily
+cepure	n	шапка, шляпа	hat	CLOTHES	daily
+šalle	n	шарф	scarf	CLOTHES	daily
+josta	n	ремень	belt	CLOTHES	daily
+# ---------- extra singular forms of plural-only everyday words ----------
+zābaks	n	сапог, ботинок	boot	CLOTHES	daily
+salāts	n	салат	salad	FOOD	daily
+čips	n	чипс	crisp	FOOD	daily
+# ---------- ADJECTIVES: everyday ----------
+liels	a	большой	big	SIZE	general
+mazs	a	маленький	small	SIZE	general
+garš	a	длинный	long	SIZE	general
+īss	a	короткий	short	SIZE	general
+augsts	a	высокий	tall, high	SIZE	general
+zems	a	низкий	low	SIZE	general
+plats	a	широкий	wide	SIZE	general
+šaurs	a	узкий	narrow	SIZE	general
+dziļš	a	глубокий	deep	SIZE	general
+resns	a	толстый	thick	SIZE	general
+plāns	a	тонкий	thin	SIZE	general
+smags	a	тяжёлый	heavy	QUALITY	general
+viegls	a	лёгкий	light, easy	QUALITY	general
+jauns	a	новый, молодой	new, young	QUALITY	general
+vecs	a	старый	old	QUALITY	general
+labs	a	хороший	good	EVALUATION	general
+slikts	a	плохой	bad	EVALUATION	general
+skaists	a	красивый	beautiful	EVALUATION	general
+glīts	a	симпатичный	pretty	EVALUATION	general
+neglīts	a	некрасивый	ugly	EVALUATION	general
+jauks	a	приятный, славный	nice, lovely	EVALUATION	general
+lielisks	a	отличный	excellent	EVALUATION	general
+briesmīgs	a	ужасный	terrible	EVALUATION	general
+interesants	a	интересный	interesting	EVALUATION	general
+garlaicīgs	a	скучный	boring	EVALUATION	general
+svarīgs	a	важный	important	EVALUATION	general
+dārgs	a	дорогой	expensive, dear	EVALUATION	shop
+lēts	a	дешёвый	cheap	EVALUATION	shop
+bagāts	a	богатый	rich	QUALITY	people
+nabadzīgs	a	бедный	poor	QUALITY	people
+tīrs	a	чистый	clean	STATE	daily
+netīrs	a	грязный	dirty	STATE	daily
+slapjš	a	мокрый	wet	STATE	daily
+sauss	a	сухой	dry	STATE	daily
+pilns	a	полный	full	STATE	daily
+tukšs	a	пустой	empty	STATE	daily
+slēgts	a	закрытый	closed	STATE	daily
+mīksts	a	мягкий	soft	QUALITY	daily
+ciets	a	твёрдый	hard	QUALITY	daily
+ass	a	острый	sharp	QUALITY	daily
+gluds	a	гладкий	smooth	QUALITY	daily
+skaļš	a	громкий	loud	QUALITY	daily
+kluss	a	тихий	quiet	QUALITY	daily
+ātrs	a	быстрый	fast	QUALITY	general
+lēns	a	медленный	slow	QUALITY	general
+tuvs	a	близкий	near, close	QUALITY	general
+tāls	a	далёкий	far	QUALITY	general
+karsts	a	горячий	hot	TEMPERATURE	daily
+auksts	a	холодный	cold	TEMPERATURE	daily
+silts	a	тёплый	warm	TEMPERATURE	daily
+vēss	a	прохладный	cool	TEMPERATURE	daily
+saulains	a	солнечный	sunny	STATE	nature
+mākoņains	a	облачный	cloudy	STATE	nature
+lietains	a	дождливый	rainy	STATE	nature
+vējains	a	ветреный	windy	STATE	nature
+balts	a	белый	white	COLOUR	general
+melns	a	чёрный	black	COLOUR	general
+sarkans	a	красный	red	COLOUR	general
+zils	a	синий, голубой	blue	COLOUR	general
+zaļš	a	зелёный	green	COLOUR	general
+dzeltens	a	жёлтый	yellow	COLOUR	general
+brūns	a	коричневый	brown	COLOUR	general
+pelēks	a	серый	grey	COLOUR	general
+saldens	a	сладкий	sweet	QUALITY	daily
+sāļš	a	солёный	salty	QUALITY	daily
+skābs	a	кислый	sour	QUALITY	daily
+rūgts	a	горький	bitter	QUALITY	daily
+garšīgs	a	вкусный	tasty	EVALUATION	daily
+svaigs	a	свежий	fresh	QUALITY	daily
+izsalcis	a	голодный	hungry	STATE	health
+noguris	a	уставший	tired	STATE	health
+vesels	a	здоровый	healthy	STATE	health
+priecīgs	a	радостный	glad, cheerful	STATE	people
+bēdīgs	a	грустный	sad	STATE	people
+dusmīgs	a	злой, сердитый	angry	STATE	people
+laimīgs	a	счастливый	happy	STATE	people
+mierīgs	a	спокойный	calm	STATE	people
+nervozs	a	нервный	nervous	STATE	people
+satraukts	a	взволнованный	excited, anxious	STATE	people
+pārsteigts	a	удивлённый	surprised	STATE	people
+vientuļš	a	одинокий	lonely	STATE	people
+draudzīgs	a	дружелюбный	friendly	QUALITY	people
+laipns	a	любезный, добрый	kind, polite	QUALITY	people
+rupjš	a	грубый	rude, coarse	QUALITY	people
+gudrs	a	умный	clever	QUALITY	people
+muļķīgs	a	глупый	foolish	QUALITY	people
+mīļš	a	милый, любимый	dear, sweet	QUALITY	people
+drosmīgs	a	смелый	brave	QUALITY	people
+slinks	a	ленивый	lazy	QUALITY	people
+jautrs	a	весёлый	merry, fun	QUALITY	people
+nopietns	a	серьёзный	serious	QUALITY	people
+vietējais	a	местный	local	ORIGIN	general
+pēdējais	a	последний	last	QUALITY	general
+nākamais	a	следующий	next	QUALITY	general
+iepriekšējais	a	предыдущий	previous	QUALITY	general
+vienkāršs	a	простой	simple	QUALITY	general
+grūts	a	трудный	difficult	QUALITY	general
+# ---------- VERBS: everyday ----------
+būt	v	быть	to be	-	STATE
+dzīvot	v	жить	to live	-	DAILY
+mīlēt	v	любить	to love	-	STATE
+gribēt	v	хотеть	to want	-	STATE
+vēlēties	v	желать	to wish	-	STATE
+spēt	v	мочь, уметь	to be able	-	STATE
+mācēt	v	уметь	to know how	-	COGNITION
+zināt	v	знать	to know	-	COGNITION
+saprast	v	понимать	to understand	-	COGNITION
+domāt	v	думать	to think	-	COGNITION
+aizmirst	v	забывать	to forget	-	COGNITION
+atcerēties	v	помнить	to remember	-	COGNITION
+mācīties	v	учиться	to study	-	COGNITION
+mācīt	v	учить, преподавать	to teach	-	COGNITION
+lasīt	v	читать	to read	-	COGNITION
+rakstīt	v	писать	to write	-	COMMUNICATION
+runāt	v	говорить	to speak	-	COMMUNICATION
+sacīt	v	сказать	to say	-	COMMUNICATION
+jautāt	v	спрашивать	to ask	-	COMMUNICATION
+atbildēt	v	отвечать	to answer	-	COMMUNICATION
+stāstīt	v	рассказывать	to tell	-	COMMUNICATION
+smieties	v	смеяться	to laugh	-	DAILY
+raudāt	v	плакать	to cry	-	DAILY
+dziedāt	v	петь	to sing	-	DAILY
+dejot	v	танцевать	to dance	-	DAILY
+spēlēt	v	играть	to play	-	DAILY
+skatīties	v	смотреть	to watch	-	PERCEPTION
+redzēt	v	видеть	to see	-	PERCEPTION
+dzirdēt	v	слышать	to hear	-	PERCEPTION
+klausīties	v	слушать	to listen	-	PERCEPTION
+ost	v	нюхать	to smell	-	PERCEPTION
+just	v	чувствовать	to feel	-	PERCEPTION
+justies	v	чувствовать себя	to feel (oneself)	-	PERCEPTION
+ēst	v	есть	to eat	-	DAILY
+dzert	v	пить	to drink	-	DAILY
+gatavot	v	готовить	to cook	-	DAILY
+cept	v	печь, жарить	to bake, fry	-	DAILY
+vārīt	v	варить	to boil	-	DAILY
+griezt	v	резать	to cut	-	DAILY
+mazgāt	v	мыть	to wash	-	DAILY
+mazgāties	v	мыться	to wash oneself	-	DAILY
+tīrīt	v	чистить, убирать	to clean	-	DAILY
+slaucīt	v	вытирать, подметать	to wipe, sweep	-	DAILY
+gludināt	v	гладить	to iron	-	DAILY
+šūt	v	шить	to sew	-	DAILY
+pirkt	v	покупать	to buy	-	COMMERCE
+pārdot	v	продавать	to sell	-	COMMERCE
+maksāt	v	платить, стоить	to pay, to cost	-	COMMERCE
+aizņemties	v	занимать (деньги)	to borrow	-	COMMERCE
+aizdot	v	одолжить, дать взаймы	to lend	-	COMMERCE
+atdot	v	отдавать	to give back	-	COMMERCE
+dot	v	давать	to give	-	DAILY
+ņemt	v	брать	to take	-	DAILY
+nest	v	нести	to carry	-	DAILY
+likt	v	класть, ставить	to put	-	DAILY
+turēt	v	держать	to hold	-	DAILY
+atrast	v	находить	to find	-	DAILY
+meklēt	v	искать	to look for	-	DAILY
+pazaudēt	v	потерять	to lose	-	DAILY
+mest	v	бросать	to throw	-	DAILY
+celt	v	поднимать, строить	to lift, build	-	DAILY
+vilkt	v	тянуть, надевать	to pull, wear	-	DAILY
+apģērbties	v	одеваться	to get dressed	-	DAILY
+noģērbties	v	раздеваться	to undress	-	DAILY
+mosties	v	просыпаться	to wake up	-	DAILY
+celties	v	вставать	to get up	-	DAILY
+iet	v	идти, ходить	to go, walk	-	MOVEMENT
+skriet	v	бежать	to run	-	MOVEMENT
+braukt	v	ехать	to drive, ride	-	MOVEMENT
+lidot	v	летать	to fly	-	MOVEMENT
+peldēt	v	плавать	to swim	-	MOVEMENT
+nākt	v	приходить	to come	-	MOVEMENT
+atnākt	v	прийти	to arrive (on foot)	-	MOVEMENT
+aiziet	v	уйти	to leave	-	MOVEMENT
+atgriezties	v	возвращаться	to return	-	MOVEMENT
+palikt	v	оставаться	to stay	-	MOVEMENT
+gaidīt	v	ждать	to wait	-	MOVEMENT
+sēdēt	v	сидеть	to sit	-	STATE
+stāvēt	v	стоять	to stand	-	STATE
+gulēt	v	спать, лежать	to sleep, lie	-	STATE
+apsēsties	v	садиться	to sit down	-	MOVEMENT
+piecelties	v	вставать	to stand up	-	MOVEMENT
+satikt	v	встретить	to meet	-	COMMUNICATION
+iepazīties	v	познакомиться	to get acquainted	-	COMMUNICATION
+viesoties	v	гостить	to visit	-	COMMUNICATION
+sveicināt	v	приветствовать	to greet	-	COMMUNICATION
+pateikties	v	поблагодарить	to thank	-	COMMUNICATION
+lūgt	v	просить	to ask for	-	COMMUNICATION
+atvainoties	v	извиняться	to apologise	-	COMMUNICATION
+piedot	v	простить	to forgive	-	COMMUNICATION
+palīdzēt	v	помогать	to help	-	COMMUNICATION
+dāvināt	v	дарить	to give as a gift	-	COMMUNICATION
+aicināt	v	приглашать	to invite	-	COMMUNICATION
+svinēt	v	праздновать	to celebrate	-	DAILY
+strādāt	v	работать	to work	-	WORK
+atpūsties	v	отдыхать	to rest	-	DAILY
+ceļot	v	путешествовать	to travel	-	MOVEMENT
+pastaigāties	v	гулять	to take a walk	-	MOVEMENT
+nopirkt	v	купить	to buy (perf.)	-	COMMERCE
+sāpēt	v	болеть (о боли)	to hurt	-	STATE
+slimot	v	болеть	to be ill	-	STATE
+ārstēt	v	лечить	to treat	-	STATE
+atveseļoties	v	выздороветь	to recover	-	STATE
+bīties	v	бояться	to be afraid	-	STATE
+priecāties	v	радоваться	to rejoice	-	STATE
+uztraukties	v	волноваться	to worry	-	STATE
+sapņot	v	мечтать, видеть сны	to dream	-	STATE
+cerēt	v	надеяться	to hope	-	STATE
+ticēt	v	верить	to believe	-	STATE
+patikt	v	нравиться	to like (be pleasing)	-	STATE
+vajadzēt	v	быть нужным	to need	-	STATE
+rūpēties	v	заботиться	to care	-	STATE
+snigt	v	идти (о снеге)	to snow	-	CHANGE
+līt	v	идти (о дожде)	to rain	-	CHANGE
+spīdēt	v	светить	to shine	-	CHANGE
+sākt	v	начинать	to begin	-	CHANGE
+beigt	v	заканчивать	to finish	-	CHANGE
+beigties	v	заканчиваться	to end	-	CHANGE
+turpināt	v	продолжать	to continue	-	CHANGE
+mainīt	v	менять	to change	-	CHANGE
+kļūt	v	становиться	to become	-	CHANGE
+augt	v	расти	to grow	-	CHANGE
+atvērt	v	открывать	to open	-	CHANGE
+aizvērt	v	закрывать	to close	-	CHANGE
+ieslēgt	v	включать	to switch on	-	CHANGE
+izslēgt	v	выключать	to switch off	-	CHANGE
