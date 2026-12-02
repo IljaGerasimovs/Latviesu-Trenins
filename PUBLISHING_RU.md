@@ -7,10 +7,10 @@
 
 ## Каждый выпуск
 1. Поменяй `APP_VERSION` в `app.py` (например, `2.6.1`) и добавь запись в `CHANGELOG.md`.
-2. Закоммить и поставь тег с тем же номером: `git tag v2.6.1 && git push --tags`
-   (или в веб-интерфейсе GitHub: Releases → Draft a new release → тег `v2.6.1`).
+2. Закоммить и поставь тег с тем же номером: `git tag v2.7.2 && git push --tags`
+   (или в веб-интерфейсе GitHub: Releases → Draft a new release → тег `v2.7.2`).
 3. Во вкладке **Actions** пойдёт сборка: тесты → exe → самопроверка exe → установщик. Через ~10 минут в **Releases** появятся:
-   `LatviesuTrenins-Setup-2.6.1.exe` (для людей), `LatviesuTrenins-portable-2.6.1.zip`, `SHA256SUMS.txt`.
+   `LatviesuTrenins-Setup-2.7.2.exe` (для людей), `LatviesuTrenins-portable-2.7.2.zip`, `SHA256SUMS.txt`.
 4. Дай людям ссылку на страницу Releases. Программа сама покажет «Доступна новая версия», когда ты выпустишь следующую.
 
 ## Если сборка упала
