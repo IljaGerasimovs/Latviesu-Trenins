@@ -16,5 +16,5 @@ and **share your adaptation under the same licence**.
 
 `vocab_x.py` and `data_lvtb.py` derive from Tēzaurs and the Latvian UD treebank LVTB (both CC BY-SA 4.0), which is why the whole content set uses the same licence.
 
-Everything else (the program code) is under the MIT licence, see `LICENSE`.
+Everything else (the program code: all other `*.py` files, `tools/`, `packaging/`, `patch_tools/`, `.github/` and the build scripts) is under the MIT licence, see `LICENSE`.
 The Latvian text has not been reviewed by a native speaker. This is a plain description, not legal advice.
