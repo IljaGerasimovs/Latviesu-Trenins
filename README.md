@@ -77,7 +77,7 @@ First start: choose the interface language (English or Russian), open **Learn**,
 
 ## Status
 
-Version **2.7.2**, the first public release. Tested automatically (hundreds of unit tests, a self-check of the built exe, screenshots of every page on a real Windows runner), but:
+The current version is on the [Releases page](../../releases/latest) (see [CHANGELOG](CHANGELOG.md); the first public release was 2.7.2). Tested automatically (hundreds of unit tests, a self-check of the built exe, screenshots of every page on a real Windows runner), but:
 
 - **The Latvian examples and the English/Russian wording have not been reviewed by a native speaker.** Corrections are very welcome, see below.
 - There is no human click-through log on every Windows version yet.
@@ -148,7 +148,7 @@ python launch.py --screenshots=shots             # screenshots of the real windo
 Windows 10/11 x64, Python не нужен. Программа пока без цифровой подписи (сертификат платный): если SmartScreen предупреждает — «Подробнее → Выполнить в любом случае». Контрольные суммы — в `SHA256SUMS.txt` у каждого релиза.
 
 ### Статус
-Версия **2.7.2**, первый публичный релиз. Автоматически проверен (сотни тестов, самопроверка собранного exe, скриншоты всех страниц на настоящем Windows), **но латышские примеры и формулировки не проверял носитель языка** — исправления очень приветствуются (шаблон «Language correction» в [issues](../../issues/new/choose)). Только Windows, мобильной версии нет. Сознательно не делаем: ИИ-интеграцию, озвучку (бесплатные латышские голоса ставят неверные ударения), игровую мотивацию.
+Актуальная версия — на странице [Releases](../../releases/latest) (изменения — в [CHANGELOG](CHANGELOG.md); первый публичный релиз был 2.7.2). Автоматически проверен (сотни тестов, самопроверка собранного exe, скриншоты всех страниц на настоящем Windows), **но латышские примеры и формулировки не проверял носитель языка** — исправления очень приветствуются (шаблон «Language correction» в [issues](../../issues/new/choose)). Только Windows, мобильной версии нет. Сознательно не делаем: ИИ-интеграцию, озвучку (бесплатные латышские голоса ставят неверные ударения), игровую мотивацию.
 
 ### Лицензия и источники
 Код — MIT, тексты и данные — CC BY-SA 4.0, свободно использовать с указанием авторства. © 2026 Iļja Gerasimovs. Источники: Tēzaurs (LUMII AiLab), латышский трибанк LVTB (Universal Dependencies), Qt/PySide6 и другие — полный список в [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) и в «Настройки → Источники и лицензии». Подробнее для пользователей и разработчиков: [README_RU.md](README_RU.md).
